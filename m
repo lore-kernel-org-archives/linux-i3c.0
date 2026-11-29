@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FD3606A32F
-	for <linux-i3c@archiver.kernel.org>; Sun, 29 Nov 2026 09:05:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEBAF606A696
+	for <linux-i3c@archiver.kernel.org>; Sun, 29 Nov 2026 09:05:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n63PrZJr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BChogz1C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PSk/XrN1HRyYEcw5M/ybozemRmzovNYKY8k3Jk1U+GQ=; b=n63PrZJr/NvxK8GXQu/wrKFTwg
-	UlrwLZaXWSOrKYGwgSf9PWO///3jPKUFqkvkNemUIY7aVBrV/1rUTqp1cWtKIOJ0pbsIxnbrHWu6t
-	KTYkZL0HVu2Ymq02G7+TxnVTSXPLEz9FXkmwEyiqDrX4ibc1SM2w17XS8zIPQxLFvTtr6eNT4EbFP
-	l1VF5HxtV7rVGdgz5kaCW1tPI8KIftvQyqIbHQBZop1NvkTIiGtzLkjuC/piPDEAVNcvfCKr3QbiE
-	gO1CANwiuG/xtSZcoM8u+scxym76faf9l60rcxByzuBov1vEyCHF51HVOD74AyqA465eW4qWf3Nsa
-	3upN5acw==;
+	bh=crDvmmrfqQ/v6+MfFYxmuKeoC59rSTPrL2CODfl/9rQ=; b=BChogz1CDXiWFnZKCfdmhAWDld
+	LorS+k/RkJLLP5KRawW2OCar1JoF+USx73ynATJo+/XQtEil4L3ZBnHDB8MI3FU4S/Djdmg1oiQC4
+	X+1ZxI22dim0l+aBXb6R/mVNST7MFVIbPhvj/i3e5kQzQ1cTPlHwaMs8L1mGm7o6ufxR64ioXwTtR
+	13364W4i5w3V2FsSjKhFxgphU+dEx0myd9kRhEnD41Imv7vBMwbIyzl8ZWcXbA733ffbpqFwSpzqd
+	6dmkGz8LhNe82hnaGsiEQcGaGM86r2HAB0OHiNyveRi1Nx6Dp97/oGDc2vCiIIRWYm4Via3DQejDP
+	VKmwSC2A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXaqV-00000001iUJ-2LhX;
-	Sun, 29 Nov 2026 09:05:19 +0000
+	id 1xXaqW-00000001iUa-2gdA;
+	Sun, 29 Nov 2026 09:05:20 +0000
 Received: from inva020.nxp.com ([92.121.34.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXaqR-00000001iTI-1CYL
+	id 1xXaqT-00000001iTJ-25Rq
 	for linux-i3c@lists.infradead.org;
-	Sun, 29 Nov 2026 09:05:17 +0000
+	Sun, 29 Nov 2026 09:05:19 +0000
 Received: from inva020.nxp.com (localhost [127.0.0.1])
-	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 728831A0006;
-	Sun, 29 Nov 2026 10:05:11 +0100 (CET)
+	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id B98DA1A000C;
+	Sun, 29 Nov 2026 10:05:13 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 3D3201A0002;
-	Sun, 29 Nov 2026 10:05:11 +0100 (CET)
+	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 5A9601A0002;
+	Sun, 29 Nov 2026 10:05:13 +0100 (CET)
 Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id D305918000B5;
-	Sun, 29 Nov 2026 17:05:09 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 2DD7518000B1;
+	Sun, 29 Nov 2026 17:05:12 +0800 (+08)
 From: Lakshay Piplani <lakshay.piplani@nxp.com>
 To: linux-kernel@vger.kernel.org,
 	linux-i3c@lists.infradead.org,
@@ -50,16 +50,18 @@ Cc: vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
 	aman.kumarpandey@nxp.com,
 	Lakshay Piplani <lakshay.piplani@nxp.com>
-Subject: [PATCH v23 0/5] Add support for NXP P3H2x4x I3C hub driver
-Date: Sun, 29 Nov 2026 14:35:01 +0530
-Message-Id: <20261129090506.101213-1-lakshay.piplani@nxp.com>
+Subject: [PATCH v23 1/5] i3c: hub: Fix downstream address reservations on parent bus
+Date: Sun, 29 Nov 2026 14:35:02 +0530
+Message-Id: <20261129090506.101213-2-lakshay.piplani@nxp.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261129090506.101213-1-lakshay.piplani@nxp.com>
+References: <20261129090506.101213-1-lakshay.piplani@nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Virus-Scanned: ClamAV using ClamSMTP
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_010515_608698_6C0DFE54 
-X-CRM114-Status: GOOD (  13.39  )
+X-CRM114-CacheID: sfid-20261129_010517_947840_7E88426C 
+X-CRM114-Status: GOOD (  34.38  )
 X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,172 +77,392 @@ Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds the MFD parent, regulator and hub drivers for NXP's
-four-port and eight-port P3H2x4x I3C hubs. With an I3C host, the hub
-driver exposes I3C ports as virtual controllers. SMBus ports appear
-as I2C adapters with either an I2C or an I3C host.
+Downstream I3C devices share the physical parent bus address space but are
+managed by virtual hub controllers. Marking their DT-assigned addresses as
+I3C_ADDR_SLOT_I3C_DEV causes the parent controller to incorrectly probe and
+register them during address reconciliation.
 
-The I3C core helpers, DT binding and generic hub support from v20
-(patches 1-3 and 6) are already in mainline. This revision updates
-the generic I3C address-slot fix to address the Sashiko findings
-and review feedback reported against v22. The series is rebased
-onto v7.4-rc4.
+Mark DT-assigned addresses as desired to prevent their allocation during
+the first pass of the parent address allocator.
 
-The earlier v20 Sashiko reports concerning the location of p3h2840.h
-in the MFD and regulator patches appear to be false positives.
+Track parent bus address ownership per downstream device. Reserve the
+address during attach before SETDASA or SETAASA, update the reservation
+during reattach when the dynamic address changes, and release only the
+device-owned address during detach.
 
+Use I3C_ADDR_SLOT_RSVD for occupied downstream addresses to prevent their
+allocation in both allocator passes without triggering parent address
+reconciliation. Preserve the I3C_ADDR_SLOT_EXT_DESIRED marking when
+claiming and releasing addresses.
+
+Keep ENTDAA discovery and boardinfo matching within the parent controller
+to simplify address management across the physical and virtual buses.
+For ENTDAA-only devices, the desired address marking prevents allocation
+during the first pass of the parent allocator.
+
+Fixes: b0cfe49a2e3b ("i3c: hub: Add support for the I3C interface in the I3C hub")
+Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+
+---
 Changes in v23:
-
-Sashiko fixes and review feedback
-
-- Track parent bus address ownership per downstream I3C device.
-- Reserve downstream addresses during attach before SETDASA or
-  SETAASA and update reservations during reattach.
-- Use I3C_ADDR_SLOT_RSVD to prevent occupied downstream addresses
-  from being allocated or treated as orphaned parent-bus devices.
-- Release only device-owned parent address reservations during detach.
-- Document the parent-owned ENTDAA discovery and address assignment
-  design.
-- Add the missing Fixes tag.
-
-Additional changes
-
-- Rebase onto v7.4-rc4.
-- Keep patches 2-5 unchanged apart from the rebase, as no new
-  issues were reported against them in v22.
+ - Track parent bus address ownership per downstream I3C device.
+ - Reserve addresses during attach before SETDASA or SETAASA.
+ - Update parent address reservations during reattach.
+ - Use I3C_ADDR_SLOT_RSVD to prevent occupied downstream addresses
+   from being allocated or treated as orphaned parent-bus devices.
+ - Release only device-owned parent address reservations during detach.
+ - Document parent-owned ENTDAA discovery and address assignment.
+ - Add the Fixes tag.
+ - Rebase onto v7.4-rc4.
 
 Changes in v22:
+ - Add a generic I3C core fix for downstream DT-assigned address handling
+   on the parent bus.
+ - Introduce i3c_bus_set_addr_slot_desired() to set
+   I3C_ADDR_SLOT_EXT_DESIRED without changing slot occupancy.
+ - Avoid treating downstream addresses as orphaned parent-bus devices
+   during DAA reconciliation.
+ - Preserve downstream address preferences across parent DAA.
+---
+---
+ drivers/i3c/hub.c          | 185 ++++++++++++++++++++++++++++++++++---
+ drivers/i3c/master.c       |  20 ++++
+ include/linux/i3c/master.h |   2 +
+ 3 files changed, 196 insertions(+), 11 deletions(-)
 
-Sashiko fixes and review feedback
-
-- Factor the common I2C and I3C MFD probe initialization into a shared
-  helper, leaving transport-specific validation and regmap setup in
-  the respective probe functions.
-- Replace the generic I2C device ID "nxp-i3c-hub" with "p3h2x4x".
-- Use platform_device_set_of_node_from_dev() in the regulator driver
-  to avoid leaking the inherited Device Tree node reference.
-- Initialize TP_NET_CON_CONF to a known disconnected state during
-  probe, preventing stale routing state from connecting unintended
-  target ports.
-- Mark downstream DT-assigned addresses as I3C_ADDR_SLOT_EXT_DESIRED
-  instead of I3C_ADDR_SLOT_I3C_DEV on the parent bus. This prevents
-  DAA reconciliation from treating downstream devices as orphaned
-  parent-bus devices and probing them again.
-- Connect each I3C target port before registering its virtual
-  controller, rather than connecting all ports after registration.
-  Keep the ports connected to prevent downstream device probes
-  and IBI operations from accessing disconnected targets.
-- Advertise supported SMBus emulation operations and reject
-  I2C_M_RECV_LEN, avoiding unsupported variable-length block reads.
-- Add combined write-then-read adapter quirks and reject transfers
-  exceeding the shared controller-agent payload capacity.
-- Reject empty SMBus receive buffers before reading their address
-  or delivering slave callbacks.
-- Clear pending SMBus receive and overflow flags before enabling
-  the slave IBI, without clearing the controller transaction-finish
-  flag.
-- Reject unsupported 10-bit I2C slave address registration.
-
-Additional changes
-
-- Add managed cleanup to disconnect I3C target ports after virtual
-  controller teardown.
-- Keep port routing updates serialized under the hub routing mutex,
-  marking ports permanently connected only after successful writes.
-- Document SETDASA/ENTDAA handling and the shared parent dynamic
-  address space.
-
-Changes in v21:
-
-Sashiko fixes
-
-- Keep I3C routing callbacks active during virtual controller
-  registration. Serialize routing updates under the hub mutex and
-  mark ports permanently connected only after successful routing.
-- Filter both DT parsing passes to "i3c" and "smbus" target-port
-  nodes, preventing unrelated child nodes from claiming ports.
-- Process pending SMBus receive buffers independently and clear
-  only the overflow flag after servicing them, preserving new
-  buffer-refill events.
-
-Additional fixes
-
-- Reject duplicate target-port indices in Device Tree.
-- Reserve DT-assigned addresses for all I3C target ports before
-  the first virtual controller starts DAA.
-- Clear only the SMBus controller transaction-finish flag before
-  starting a transfer, preserving pending RX and overflow flags.
-- Initialize optional IBI support without holding the routing
-  mutex, avoiding an error path that could leave it locked.
-
-Previous posting (v22)
-https://lore.kernel.org/linux-i3c/20261119095449.555593-1-lakshay.piplani@nxp.com/
-
-Previous posting (v21)
-https://lore.kernel.org/linux-i3c/20261112124437.3367252-1-lakshay.piplani@nxp.com/
-
-Previously merged upstream patches from v20
-
-[1/8] I3C core hub support
-https://git.kernel.org/i3c/c/9d60a0eafae1
-
-[2/8] I3C controller-only operations
-https://git.kernel.org/i3c/c/8d0008260c32
-
-[3/8] NXP P3H2x4x Device Tree binding
-https://git.kernel.org/i3c/c/58c018414635
-
-[6/8] Generic I3C hub support
-https://git.kernel.org/i3c/c/b0cfe49a2e3b
-
-Aman Kumar Pandey (3):
-  mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub and on-die regulator
-  regulator: p3h2x4x: Add driver for on-die regulators in NXP P3H2x4x
-    i3c hub
-  i3c: hub: p3h2x4x: Add support for NXP P3H2x4x I3C hub functionality
-
-Lakshay Piplani (2):
-  i3c: hub: Fix downstream address reservations on parent bus
-  i3c: hub: p3h2x4x: Add SMBus slave mode support
-
- MAINTAINERS                                   |   6 +
- drivers/i3c/Kconfig                           |   1 +
- drivers/i3c/Makefile                          |   1 +
- drivers/i3c/hub.c                             | 185 ++++-
- drivers/i3c/hub/Kconfig                       |  11 +
- drivers/i3c/hub/Makefile                      |   4 +
- drivers/i3c/hub/p3h2840_i3c_hub.h             | 358 +++++++++
- drivers/i3c/hub/p3h2840_i3c_hub_common.c      | 437 +++++++++++
- drivers/i3c/hub/p3h2840_i3c_hub_i3c.c         | 247 +++++++
- drivers/i3c/hub/p3h2840_i3c_hub_smbus.c       | 685 ++++++++++++++++++
- drivers/i3c/master.c                          |  20 +
- drivers/mfd/Kconfig                           |  13 +
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/p3h2840.c                         | 156 ++++
- drivers/regulator/Kconfig                     |  10 +
- drivers/regulator/Makefile                    |   1 +
- drivers/regulator/p3h2840_i3c_hub_regulator.c | 289 ++++++++
- include/linux/i3c/device.h                    |   2 +
- include/linux/i3c/master.h                    |   2 +
- include/linux/mfd/p3h2840.h                   |  41 ++
- 20 files changed, 2459 insertions(+), 11 deletions(-)
- create mode 100644 drivers/i3c/hub/Kconfig
- create mode 100644 drivers/i3c/hub/Makefile
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub.h
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_common.c
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_i3c.c
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_smbus.c
- create mode 100644 drivers/mfd/p3h2840.c
- create mode 100644 drivers/regulator/p3h2840_i3c_hub_regulator.c
- create mode 100644 include/linux/mfd/p3h2840.h
-
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+diff --git a/drivers/i3c/hub.c b/drivers/i3c/hub.c
+index 539028768084..c05881895be0 100644
+--- a/drivers/i3c/hub.c
++++ b/drivers/i3c/hub.c
+@@ -14,6 +14,7 @@
+  * @parent_desc: Permanent parent-facing descriptor whose master points at the
+  *		 physical parent controller, used to forward controller-specific
+  *		 operations there.
++ * @parent_addr: Parent bus address reserved for this device, or 0 if none.
+  *
+  * The logical descriptor on the virtual hub bus keeps its master aimed at the
+  * virtual hub controller and is never modified. This separate descriptor lets
+@@ -22,8 +23,64 @@
+  */
+ struct i3c_hub_dev_data {
+ 	struct i3c_dev_desc parent_desc;
++	u8 parent_addr;
+ };
+ 
++/**
++ * i3c_hub_claim_parent_addr() - Reserve a parent bus address
++ * @parent: Physical parent controller whose address space the hub shares.
++ * @addr: Dynamic address a downstream device uses on the parent bus.
++ *
++ * Mark @addr as I3C_ADDR_SLOT_RSVD so that the parent does not assign it to
++ * another device. A reserved slot is skipped by both passes of the parent
++ * address allocator and ignored by address reconciliation, which would treat
++ * an I3C_ADDR_SLOT_I3C_DEV slot with no parent descriptor as an orphaned
++ * device and register it on the parent bus. Any I3C_ADDR_SLOT_EXT_DESIRED
++ * marking is preserved.
++ *
++ * Context: The caller must hold the parent bus maintenance lock.
++ *
++ * Return: 0 on success, -EINVAL if @addr is not a valid dynamic address, or
++ *	   -EBUSY if it is already in use.
++ */
++static int i3c_hub_claim_parent_addr(struct i3c_master_controller *parent,
++				     u8 addr)
++{
++	lockdep_assert_held_write(&parent->bus.lock);
++
++	if (!addr || addr > I3C_MAX_ADDR)
++		return -EINVAL;
++
++	if (i3c_bus_get_addr_slot_status(&parent->bus, addr) !=
++	    I3C_ADDR_SLOT_FREE)
++		return -EBUSY;
++
++	i3c_bus_set_addr_slot_status(&parent->bus, addr, I3C_ADDR_SLOT_RSVD);
++
++	return 0;
++}
++
++/**
++ * i3c_hub_release_parent_addr() - Release a reserved parent bus address
++ * @parent: Physical parent controller whose address space the hub shares.
++ * @addr: Address reserved by i3c_hub_claim_parent_addr(), or 0 for none.
++ *
++ * Return the slot to I3C_ADDR_SLOT_FREE so that the parent can assign @addr
++ * again. Any I3C_ADDR_SLOT_EXT_DESIRED marking is preserved.
++ *
++ * Context: The caller must hold the parent bus maintenance lock.
++ */
++static void i3c_hub_release_parent_addr(struct i3c_master_controller *parent,
++					u8 addr)
++{
++	lockdep_assert_held_write(&parent->bus.lock);
++
++	if (!addr || addr > I3C_MAX_ADDR)
++		return;
++
++	i3c_bus_set_addr_slot_status(&parent->bus, addr, I3C_ADDR_SLOT_FREE);
++}
++
+ /*
+  * All i3c_bus rw_semaphores are initialized from a single call site in the
+  * I3C core, so lockdep assigns them one shared class. When a hub forwards an
+@@ -132,6 +189,18 @@ static void i3c_hub_master_bus_cleanup(struct i3c_master_controller *controller)
+ 	controller->this = NULL;
+ }
+ 
++/**
++ * i3c_hub_attach_i3c_dev() - Attach a downstream device to the parent
++ * @dev: Downstream device descriptor on a virtual hub bus.
++ *
++ * Allocate the parent-facing state for @dev, reserve the address @dev uses on
++ * the parent bus and forward the attach to the parent controller. The address
++ * is reserved before the core assigns it with SETDASA or SETAASA, so that a
++ * conflict is reported while it is still unused. A device without an address
++ * reserves one later in i3c_hub_reattach_i3c_dev().
++ *
++ * Return: 0 on success, or a negative error code.
++ */
+ static int i3c_hub_attach_i3c_dev(struct i3c_dev_desc *dev)
+ {
+ 	struct i3c_master_controller *controller = i3c_dev_get_master(dev);
+@@ -139,6 +208,7 @@ static int i3c_hub_attach_i3c_dev(struct i3c_dev_desc *dev)
+ 	struct i3c_hub_dev_data *data;
+ 	struct i3c_master_controller *parent;
+ 	struct i3c_hub *hub;
++	u8 addr;
+ 	int ret;
+ 
+ 	hub_controller = dev_get_drvdata(&controller->dev);
+@@ -164,26 +234,70 @@ static int i3c_hub_attach_i3c_dev(struct i3c_dev_desc *dev)
+ 	data->parent_desc.common.master = parent;
+ 	data->parent_desc.info = dev->info;
+ 
++	/*
++	 * An existing dynamic address stays in use; otherwise the core is about
++	 * to apply init_dyn_addr, which for SETAASA is the static address.
++	 */
++	addr = dev->info.dyn_addr;
++	if (!addr && dev->boardinfo)
++		addr = dev->boardinfo->init_dyn_addr;
++
+ 	i3c_bus_maintenance_lock(&parent->bus);
++	if (addr) {
++		ret = i3c_hub_claim_parent_addr(parent, addr);
++		if (ret) {
++			i3c_bus_maintenance_unlock(&parent->bus);
++			dev_err(&controller->dev,
++				"address 0x%02x is already in use on the parent bus\n",
++				addr);
++			goto err_free_data;
++		}
++	}
++
+ 	ret = i3c_master_attach_i3c_dev_controller_locked(&data->parent_desc);
+-	i3c_bus_maintenance_unlock(&parent->bus);
+ 	if (ret) {
+-		mutex_destroy(&data->parent_desc.ibi_lock);
+-		kfree(data);
+-		return ret;
++		/* Nothing was sent yet, so the address is still unused. */
++		if (addr)
++			i3c_hub_release_parent_addr(parent, addr);
++		i3c_bus_maintenance_unlock(&parent->bus);
++		goto err_free_data;
+ 	}
+ 
++	data->parent_addr = addr;
++	i3c_bus_maintenance_unlock(&parent->bus);
++
+ 	/* Link the hub-private data (see struct i3c_hub_dev_data). */
+ 	i3c_dev_set_master_data(dev, data);
+ 
+ 	return 0;
++
++err_free_data:
++	mutex_destroy(&data->parent_desc.ibi_lock);
++	kfree(data);
++
++	return ret;
+ }
+ 
++/**
++ * i3c_hub_reattach_i3c_dev() - Follow a downstream address change
++ * @dev: Downstream device descriptor on a virtual hub bus.
++ * @old_dyn_addr: Address the device used before the change, or 0.
++ *
++ * Called after @dev has been assigned a new dynamic address. Move the parent
++ * bus reservation to the new address, reserving it before the old one is
++ * released. If the new address is already in use on the parent bus, the old
++ * reservation is kept and the error is returned; it is released when @dev is
++ * detached.
++ *
++ * Return: 0 on success, or a negative error code.
++ */
+ static int i3c_hub_reattach_i3c_dev(struct i3c_dev_desc *dev,
+ 				    u8 old_dyn_addr)
+ {
+ 	struct i3c_hub_dev_data *data = i3c_dev_get_master_data(dev);
+ 	struct i3c_master_controller *parent;
++	int claim_ret = 0;
++	u8 new_addr;
+ 	int ret;
+ 
+ 	if (!data)
+@@ -209,6 +323,32 @@ static int i3c_hub_reattach_i3c_dev(struct i3c_dev_desc *dev,
+ 	 */
+ 	i3c_bus_maintenance_lock(&parent->bus);
+ 	data->parent_desc.info = dev->info;
++
++	new_addr = dev->info.dyn_addr;
++	if (new_addr != data->parent_addr) {
++		if (new_addr)
++			claim_ret = i3c_hub_claim_parent_addr(parent, new_addr);
++
++		if (claim_ret) {
++			/*
++			 * The device already answers at new_addr, which is in
++			 * use on the parent bus. Keep the reservation of the
++			 * old address and report the conflict.
++			 */
++			dev_err(&parent->dev,
++				"downstream device %llx moved to in-use parent address 0x%02x (%d)\n",
++				dev->info.pid, new_addr, claim_ret);
++			i3c_bus_maintenance_unlock(&parent->bus);
++
++			return claim_ret;
++		}
++
++		/* Release the old address after reserving the new one. */
++		if (data->parent_addr)
++			i3c_hub_release_parent_addr(parent, data->parent_addr);
++		data->parent_addr = new_addr;
++	}
++
+ 	ret = i3c_master_reattach_i3c_dev_controller_locked(&data->parent_desc,
+ 							    old_dyn_addr);
+ 	i3c_bus_maintenance_unlock(&parent->bus);
+@@ -216,6 +356,14 @@ static int i3c_hub_reattach_i3c_dev(struct i3c_dev_desc *dev,
+ 	return ret;
+ }
+ 
++/**
++ * i3c_hub_detach_i3c_dev() - Detach a downstream device from the parent
++ * @dev: Downstream device descriptor on a virtual hub bus.
++ *
++ * Forward the detach to the parent controller and release the parent bus
++ * address reserved for @dev. No RSTDAA is sent, so a powered target may still
++ * answer at the released address until it is reset.
++ */
+ static void i3c_hub_detach_i3c_dev(struct i3c_dev_desc *dev)
+ {
+ 	struct i3c_hub_dev_data *data = i3c_dev_get_master_data(dev);
+@@ -237,6 +385,8 @@ static void i3c_hub_detach_i3c_dev(struct i3c_dev_desc *dev)
+ 	if (parent) {
+ 		i3c_bus_maintenance_lock(&parent->bus);
+ 		i3c_master_detach_i3c_dev_controller_locked(&data->parent_desc);
++		i3c_hub_release_parent_addr(parent, data->parent_addr);
++		data->parent_addr = 0;
+ 		i3c_bus_maintenance_unlock(&parent->bus);
+ 	}
+ 
+@@ -763,10 +913,17 @@ EXPORT_SYMBOL_GPL(i3c_hub_init);
+  * @hubc: I3C hub controller for a target-port virtual bus.
+  * @node: Target-port bus Device Tree node.
+  *
+- * Reserve parent bus address slots for the assigned dynamic address of each
+- * downstream I3C device described in the Device Tree, so that parent DAA does
+- * not hand the same address to another device. Downstream devices behind hub
+- * target ports share the parent controller's dynamic address space.
++ * Mark the assigned dynamic address of each downstream I3C device described in
++ * the Device Tree as desired on the parent bus, so that parent DAA avoids
++ * handing the same address to another device while it is still free.
++ * Downstream devices behind hub target ports share the parent controller's
++ * dynamic address space.
++ *
++ * A desired address is only a preference: the slot stays free, so the parent
++ * does not report it as occupied and address reconciliation does not mistake
++ * it for an orphaned device that has to be probed. A slot that is not free is
++ * left unchanged: it is already unavailable to the allocator, and the status
++ * bits do not record who reserved it.
+  *
+  * The reservations describe a fixed Device Tree topology and are kept for the
+  * lifetime of the parent bus; they are not released when a target port is
+@@ -780,6 +937,13 @@ EXPORT_SYMBOL_GPL(i3c_hub_init);
+  * would also require tracking ownership of these reservations and releasing
+  * them when a hub is removed.
+  *
++ * Downstream devices with static addresses are configured by their
++ * virtual controllers using the corresponding Device Tree entries.
++ * ENTDAA discovery and boardinfo matching are handled by the parent
++ * controller to simplify address management. For ENTDAA-only devices,
++ * marking an address as desired keeps it unavailable during the first
++ * pass of the parent address allocator.
++ *
+  * Return: 0 on success, or a negative error code.
+  */
+ int i3c_hub_reserve_parent_addrslots_from_dt(struct i3c_hub_controller *hubc,
+@@ -816,9 +980,8 @@ int i3c_hub_reserve_parent_addrslots_from_dt(struct i3c_hub_controller *hubc,
+ 		status = i3c_bus_get_addr_slot_status(&parent->bus,
+ 						      assigned_addr);
+ 		if (status == I3C_ADDR_SLOT_FREE)
+-			i3c_bus_set_addr_slot_status(&parent->bus,
+-						     assigned_addr,
+-						     I3C_ADDR_SLOT_I3C_DEV);
++			i3c_bus_set_addr_slot_desired(&parent->bus,
++						      assigned_addr);
+ 		i3c_bus_maintenance_unlock(&parent->bus);
+ 	}
+ 	return 0;
+diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
+index 9928c5dffb5b..146edbc279a3 100644
+--- a/drivers/i3c/master.c
++++ b/drivers/i3c/master.c
+@@ -448,6 +448,26 @@ void i3c_bus_set_addr_slot_status(struct i3c_bus *bus, u16 addr,
+ }
+ EXPORT_SYMBOL_GPL(i3c_bus_set_addr_slot_status);
+ 
++/**
++ * i3c_bus_set_addr_slot_desired() - Mark an I3C address as desired
++ * @bus: I3C bus.
++ * @addr: I3C address preferred by a device.
++ *
++ * Record that a device would like @addr without claiming that a device
++ * already uses it. Dynamic address assignment then avoids @addr while it
++ * is still free, but address reconciliation does not treat it as an
++ * orphaned device.
++ *
++ * The caller must hold the bus maintenance lock.
++ */
++void i3c_bus_set_addr_slot_desired(struct i3c_bus *bus, u16 addr)
++{
++	/* Narrow mask: set the desired flag without touching the status. */
++	i3c_bus_set_addr_slot_status_mask(bus, addr, I3C_ADDR_SLOT_EXT_DESIRED,
++					  I3C_ADDR_SLOT_EXT_DESIRED);
++}
++EXPORT_SYMBOL_GPL(i3c_bus_set_addr_slot_desired);
++
+ static bool i3c_bus_dev_addr_is_avail(struct i3c_bus *bus, u8 addr)
+ {
+ 	enum i3c_addr_slot_status status;
+diff --git a/include/linux/i3c/master.h b/include/linux/i3c/master.h
+index d58070a72a49..6c90ccb41e49 100644
+--- a/include/linux/i3c/master.h
++++ b/include/linux/i3c/master.h
+@@ -793,6 +793,8 @@ i3c_bus_get_addr_slot_status(struct i3c_bus *bus, u16 addr);
+ void i3c_bus_set_addr_slot_status(struct i3c_bus *bus, u16 addr,
+ 				  enum i3c_addr_slot_status status);
+ 
++void i3c_bus_set_addr_slot_desired(struct i3c_bus *bus, u16 addr);
++
+ void i3c_bus_maintenance_lock(struct i3c_bus *bus);
+ void i3c_bus_maintenance_unlock(struct i3c_bus *bus);
+ #endif /* I3C_MASTER_H */
 -- 
 2.25.1
 
