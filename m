@@ -2,152 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CA5606A324
-	for <linux-i3c@archiver.kernel.org>; Fri, 27 Nov 2026 14:03:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FD3606A32F
+	for <linux-i3c@archiver.kernel.org>; Sun, 29 Nov 2026 09:05:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MF5C5bG4;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=SJk80CWj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n63PrZJr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cycrX+LhZVpFcqqIPzYl4EEg0OBhOiwB+1fM9fgUI0M=; b=MF5C5bG4EwMK4OKuAB5kq3QGJp
-	la9vAyBg9bPg2ehRgqcOgwPiGgh49beaqbYodOWyG0nwoVu+vmygYj9hEEuPAwEfvk0NjBYmswgHm
-	P+ZNN6Ry0xRgT8JDVfQE11yBHZMbhaJeMNwZndcsx6oH8BINncS4VwEu/O7rYuzhsQd77ktJsxQVO
-	sGiOxf8QdTRgFWF84n+iFZyuIfWbfNxE2VA7f+xoqlRgwXw9L3MpdYLEyraslJGX7qsqHrj7qvPMS
-	q3BDzMTxEeS6wHeHvqws49Q5Yw+9NN4QlOYTgSVvVoTtLv9DiYwpedM/VjORcAswFG9LJxvuYttTN
-	hGORiw7Q==;
+	bh=PSk/XrN1HRyYEcw5M/ybozemRmzovNYKY8k3Jk1U+GQ=; b=n63PrZJr/NvxK8GXQu/wrKFTwg
+	UlrwLZaXWSOrKYGwgSf9PWO///3jPKUFqkvkNemUIY7aVBrV/1rUTqp1cWtKIOJ0pbsIxnbrHWu6t
+	KTYkZL0HVu2Ymq02G7+TxnVTSXPLEz9FXkmwEyiqDrX4ibc1SM2w17XS8zIPQxLFvTtr6eNT4EbFP
+	l1VF5HxtV7rVGdgz5kaCW1tPI8KIftvQyqIbHQBZop1NvkTIiGtzLkjuC/piPDEAVNcvfCKr3QbiE
+	gO1CANwiuG/xtSZcoM8u+scxym76faf9l60rcxByzuBov1vEyCHF51HVOD74AyqA465eW4qWf3Nsa
+	3upN5acw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xWwY8-0000000GKOg-43hB;
-	Fri, 27 Nov 2026 14:03:40 +0000
-Received: from mail-japaneastazon11011010.outbound.protection.outlook.com ([52.101.125.10] helo=TYVP286CU001.outbound.protection.outlook.com)
+	id 1xXaqV-00000001iUJ-2LhX;
+	Sun, 29 Nov 2026 09:05:19 +0000
+Received: from inva020.nxp.com ([92.121.34.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xWwY6-0000000GKOG-00hl
+	id 1xXaqR-00000001iTI-1CYL
 	for linux-i3c@lists.infradead.org;
-	Fri, 27 Nov 2026 14:03:39 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZXDzPELxi84KZfyXwXxq34wshgyxdQle7fZlC9QwMeeGBazQyh/alb3rtS56uFTQHjpTxmcP2Voe0KangfoF09XQNpVzjZeZ8w0XuzeMknaMcwJc5PvVaJh49eQU3EUM42JVYqWgDt4NUdaKWR0RHkQDnPT1BDSfGimaB7+gnwHmLYicJw7Ps/aJMuM5mGLf+ijEjXRbBQCktm7IjnA9LtG6eX5qBmPCZ2i6SRNvi48YHQI6sQ1agqEAaLRgyVettN9uyV/Jlu8MVxdS/iTUpXYr7GjjQ1XUXA958Pz/2pNdKSQj8ZkVQc6++r3OkkPfDh6+JGRew11VwxPp6C/YbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zw3BDxoUMUSM4pfTd8rHkBLWzaP8G9KucdYmFlLZ+Ek=;
- b=FMzNBfcKQ7oNj70c+l1Yq4vEoSWrxayf9M5vbqhJvL3Cxxr+wZnEZN28nalIqyN02+oSBuiIq+/dcV/Qv+GIXcHdXJHUrggfqCfdEhQJQ/jpd7DXA1U3hPmE0rMJWGptxNkNe5wsFEQGfVYbYNiK8iDhifvPrOn2dSQzsjQgQHnCZIBJYnSu2Kiuwndn0uGT6IFkc2+Kj+rK1Xwtc8jB5PQkS5kK/Hx8pgLWEFmZrjyU4z9ty/gItLw5LzKVJZMdmKspwtewb5rY6tKQ39s3U0wD/IJSItwRcuiuvhid9pVT1C5xjaEURmK8AkdHVPsS2/rb0ZLVK0rLg0w9iuj2xw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
- dkim=pass header.d=renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zw3BDxoUMUSM4pfTd8rHkBLWzaP8G9KucdYmFlLZ+Ek=;
- b=SJk80CWjzYqNfCzIYXI6n0qL8F9XIDSUZTTDxPNzLoCggysrLHm5kKeqJujZT93k6+2fzDsP64tY+NBaNIVyJ0JzHNnBxIC6EiojWYY7gLFafXCEuAOStosWkIamw3nRz/wMpLW9fWmLiVja/lTyjB3MU2E3jUIHQT9TsPH5oGs=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=renesas.com;
-Received: from TYYPR01MB15118.jpnprd01.prod.outlook.com
- (2603:1096:405:1a1::11) by TYYPR01MB16055.jpnprd01.prod.outlook.com
- (2603:1096:405:2e0::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.4; Fri, 27 Nov
- 2026 14:03:31 +0000
-Received: from TYYPR01MB15118.jpnprd01.prod.outlook.com
- ([fe80::1116:d56:8164:63b4]) by TYYPR01MB15118.jpnprd01.prod.outlook.com
- ([fe80::1116:d56:8164:63b4%6]) with mapi id 15.21.0662.007; Fri, 27 Nov 2026
- 14:03:31 +0000
-Message-ID: <5689301f-f7b0-43ce-9555-22faa7af965d@renesas.com>
-Date: Fri, 27 Nov 2026 15:03:18 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/7] pinctrl: renesas: rzg2l: Split SoC-specific masks
- in struct rzg2l_register_masks
-To: claudiu beznea <claudiu.beznea@tuxon.dev>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org
-References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com>
- <20261026-divo-ssgrlpcsrc-2966-i3c-v2-5-2e76b87209bb@renesas.com>
- <121cc552-86b6-40de-ba9d-0ae40f8a1ed2@tuxon.dev>
-Content-Language: en-US
-From: Diogo Ivo <diogo.ivo.sx@renesas.com>
-In-Reply-To: <121cc552-86b6-40de-ba9d-0ae40f8a1ed2@tuxon.dev>
-X-ClientProxiedBy: FR4P281CA0137.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:b8::17) To TYYPR01MB15118.jpnprd01.prod.outlook.com
- (2603:1096:405:1a1::11)
+	Sun, 29 Nov 2026 09:05:17 +0000
+Received: from inva020.nxp.com (localhost [127.0.0.1])
+	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 728831A0006;
+	Sun, 29 Nov 2026 10:05:11 +0100 (CET)
+Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
+	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 3D3201A0002;
+	Sun, 29 Nov 2026 10:05:11 +0100 (CET)
+Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id D305918000B5;
+	Sun, 29 Nov 2026 17:05:09 +0800 (+08)
+From: Lakshay Piplani <lakshay.piplani@nxp.com>
+To: linux-kernel@vger.kernel.org,
+	linux-i3c@lists.infradead.org,
+	alexandre.belloni@bootlin.com,
+	broonie@kernel.org,
+	mfd@lists.linux.dev,
+	lee@kernel.org,
+	Frank.Li@nxp.com,
+	lgirdwood@gmail.com
+Cc: vikash.bansal@nxp.com,
+	priyanka.jain@nxp.com,
+	aman.kumarpandey@nxp.com,
+	Lakshay Piplani <lakshay.piplani@nxp.com>
+Subject: [PATCH v23 0/5] Add support for NXP P3H2x4x I3C hub driver
+Date: Sun, 29 Nov 2026 14:35:01 +0530
+Message-Id: <20261129090506.101213-1-lakshay.piplani@nxp.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TYYPR01MB15118:EE_|TYYPR01MB16055:EE_
-X-MS-Office365-Filtering-Correlation-Id: c5ca39c4-92ef-429a-5d42-08df4c8f37b7
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|921020|261022105027099003|10067099003|56012099006|261026140227099003|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: LTITDroOsYtdAb6wcjDELNEinz8oPVGGIG1jmW5V4muWHQUzL8U+UdYKlXeev2QcRwfcISRZAYHqFufuRndMOyKgXVWPUjCYaM5RffNmvi+3dTKLyUtU0mXrfVqI23QZfpLJM3ffMdokDNjO2TDoYaW6bZDKNSXZW2ZqJaRYnfJ4Nt60/DVIUWtXBgxLXp77jo4IPSHRV6VVDI9Cf00nzcwoJ9aC2A2WFXD8jv4TeM+n8oNqbd1nNm+Nur4/ERw5GXbo1Sk20M3d/B8Dkf9+fMTrfgB/7MLkaF1e60c3b/5wmP977dgD+lJVf1rpsXj5Avl5cILtKn/VJebRCzQiNJsUf4rgg5um6HkBDTElAML3iiwntnvuTnA9Tp6JmRYp5cdmY20dylBKmN4V7b6522SA0nTH/HyZ37tXAeArN4azItUA09Eg1PBQDZdM6Ip0Bt19yzZpbsDrXgf8gZSLuM5tR/Cm+sMkfDJtZES/sYL4oEf/9XP1tcWu5X3XSLMebL9aHXYIJaiDQ6MXrFkOi7Vbkp3YEuAgmdTb0WyWK7HHdUlAURvitW5qBt7Y2MBU/M7xPJFMZXakr1+fMtMWZ24Vo63gurckFZDFA1Py2xQBmA8EqMat5RqutOAVxOjU+h5+D3Kx06wKt63rMGHs7RkrreG1NU4sBRhw+n5RcDUhqxqPpmVOIFUCZ5WhK8Gpho3yMlQgvWO8IY4Q2IVM5A==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB15118.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(921020)(261022105027099003)(10067099003)(56012099006)(261026140227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UjFwUlB1MlJGUXFudFJ6UjQ2emxJc0ZaUGtweXBMK1N5bS9oMjdObzdnYkxw?=
- =?utf-8?B?clRpMWV6TWYycnZaSFpBNlo5NnJlVEtISE9ZNFRUckIwK0hpRGtZK1ZmUy9F?=
- =?utf-8?B?TEhzcDNjdS9OemxpY1hFWEsxWk4xMFVtRW9SMk5nV0hrNnpqVG12ZWh4T2t5?=
- =?utf-8?B?Z1Q0VjRWRndzOXJaUjA5U0JPdUU4QTBwanl1OW9PTzVVTjVBOHk0NUt3REo4?=
- =?utf-8?B?RG40UTh6QlZONENyd0V0SUcvNitoYnp2QmtweTZrSFRPcUlrUnNQd0xDaGFN?=
- =?utf-8?B?Z21kb0l1YWJxR0tycVZLVjJZT0lrTVgyQVEyN29Sakx4QkJ0dHNPaU5hdjNj?=
- =?utf-8?B?NjNjS3ZudnFvblhQNFAxSGZmWnZ0ekVQYkJlajdGQnEvR0FNcTZCd0RVVUJk?=
- =?utf-8?B?U3lMNk5kWklaUVAzdXFkT2xpRFR0MlBjZVZpdS9SVXp0Mnk5QW5zL1FUTjJO?=
- =?utf-8?B?cUh3eG1SbVNUcktFWXRkOHhFMXBrNjBvb3BVTWFpKzVtYUNKazdobTd1bXB2?=
- =?utf-8?B?QXNtenJZWlZtWUNVOHJrQlZKN0J1Um5zV2tkNEdxVmlub3hDeFJreFJpUHZQ?=
- =?utf-8?B?a0wxWFFnbXN6RWozWnhVS0pTVUNHQXROTnM2RjJOYkNHcE9XRTkvSzJDRmU1?=
- =?utf-8?B?bE9rTGNPOU5OWm1NR004M0hwQ0pHOFZIREs3aVdNL1R2Qk9QOHgvdytVN0hP?=
- =?utf-8?B?SzJhdDBFbE93dlBLLzAzbzhrRkhqUUViMkhRK1k2clNlckpyZFg2WUh6aDgw?=
- =?utf-8?B?WHl6b2QrR2d3bmhXS3ZoZ2xPd2RQbVE0dWhiZnBmUHJ1WDVPU0JBVHFuNlI2?=
- =?utf-8?B?K0p1clQ5NVlxcUp5S0p6SW5jWEJpbU13L0VodlgrUEhobFQ0ZHpHaDZkb1Ax?=
- =?utf-8?B?NlZqZEZYVXpvcDBKUEdiUGpvSEZSWUxaOU83d01nOFpTbXdmYUNlRGc3OXQv?=
- =?utf-8?B?RXh1aVhjNzlBWmVYNE5pOXNaazRJcWZ1TXdodTJuTnpSVTdjaFUrd0lxd3Y5?=
- =?utf-8?B?Q0VtSzBNZG5GREpEc0tGRG5pa05tUWQ4bXBBeHFDc3MyM1lBSXluazg3YVd5?=
- =?utf-8?B?WXdROEJRYmJjLzlwUFBvbFRLdWx4UEw3bTdFRmtWSVA1bk51eXJKNytqSUZl?=
- =?utf-8?B?N2Jlc2l2MlZFVy8rR0c3MnNFREN2dWJZSzZ2SmlsWDNweStEZDZITTA2MCti?=
- =?utf-8?B?eGN1WmliQ0hoQVRIcnR5ejFVOHQ1Q0NPZCttNktBOCtBTTlVdlhKQ0FTMmFl?=
- =?utf-8?B?VzVsaVYzVzZHNnRWVjhleUtKK3VJYWROVmJmTDBETVpDdU9FREg1bU1Vakh3?=
- =?utf-8?B?UEE0VXJMWnpodEp0YW5rUTJhaCtmK0txc3VDMkFBOUY1Vkt5cDE4Q3ZobVhW?=
- =?utf-8?B?NWhuQTQyNWpGVWVMZStLNFBQbDhMMTZCUDFoUnc3OElzMktFMHliQ21vMnFD?=
- =?utf-8?B?YmdmTTFBd05YZnRQZUFkblNLSjdrT0hqZlh6YW56Z1V5V0lFS2pLbUY3ZTRj?=
- =?utf-8?B?TkFjUCt1YmVaWWFFdjdENkNLN0R0VHkrczA2UjFzTi8zR0tBMmdocEVRUVlT?=
- =?utf-8?B?MVdXM3gxTGwzV1pxV21oNFlIa2hMMHZOaE9XYlR6Mk52cGprVXgxb0QreW84?=
- =?utf-8?B?V2lOWEVGUGxtY1lTNFVmWithR2J6NE4yY1RPMUpXSkUxL0hUNVZJK09YNExw?=
- =?utf-8?B?bXdrLzhzWEtXQ3dKcTFkMWJSOU9IdVEzWm9USXhSbkNIMXJWck80MVFORzg0?=
- =?utf-8?B?bnR2RGtVanBKVnJWTjgzT2F6QU93bHkzSWlkaDNlUFRobnh1Z2VNVzBVR1Rl?=
- =?utf-8?B?dGdxREloQmZBVSs1VUVlZGNOZCtYY3pzK2hLbVl4TURhdXFDczJiNUZXK2Nm?=
- =?utf-8?B?MERBaE5SN2trTS9jUDBoampMd1hZNmt4MkFCOEx3eWNYN1FvTTNHZXZoZ04z?=
- =?utf-8?B?YlRUVlNPcnlVOGczcWZ4SThFOGdtNHlTTTZtak5TSVlLeHJCTFdkZVNRcWNM?=
- =?utf-8?B?ZFJQNXVCU3dISE5MZkVlL1E5ZlhBTElSaGdLNHE4Sm9vMkJnTnE4dUp2bjBE?=
- =?utf-8?B?NjVBR29rckNBMmFJaVFwaUlPYkx5alpVWUxDZWpocHpHak45SEs2R0RhZ2dR?=
- =?utf-8?B?dG0xQmRLMEFrdmJUMzlQV29JL1EzZDUydy94UHNtQmo3Z1QrL3drS0puY2c3?=
- =?utf-8?B?eHQvcnN0SHdaTDhIWHFGS2ZacEdab0FGR0pmeW5LcEdvMkV2VU9STUltMGpZ?=
- =?utf-8?B?TjhiczUxeCtNcUdQNTRGcU5wQng1Znh0UUVnTWpwTFhVcGhUelFjQ2JRWlAy?=
- =?utf-8?B?cGlORW92WTZEMG92RTc4Qk1jd3JjUzZueHFBbzAvZWlIWW1MaHMvZz09?=
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c5ca39c4-92ef-429a-5d42-08df4c8f37b7
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB15118.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Nov 2026 14:03:31.2062
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vn4fSjUB66P2wYqn85XL2U43uqcpAZr+V4fNWIpc9sRlGJ4UdEHaYlDpwOFMd+L3IY5Dmr1c5De2UVLP6MJfZ0Myzbgfsjgak0dvRT2G1uU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYPR01MB16055
+X-Virus-Scanned: ClamAV using ClamSMTP
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261127_060338_073727_103826C6 
-X-CRM114-Status: GOOD (  23.43  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_010515_608698_6C0DFE54 
+X-CRM114-Status: GOOD (  13.39  )
+X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -157,74 +70,182 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgQ2xhdWRpdSwKCk9uIDExLzI3LzIwMjYgMTA6MTYgQU0sIGNsYXVkaXUgYmV6bmVhIHdyb3Rl
-Ogo+IEhpLCBEaW9nbywKPiAKPiBPbiAxMC8yNi8yNiAxMzozNSwgRGlvZ28gSXZvIHdyb3RlOgo+
-PiBzdHJ1Y3QgcnpnMmxfcmVnaXN0ZXJfbWFza3MgZGVjbGFyZXMgdGhlIG1hc2tzIG9mIHRoZSBP
-VEhFUl9QT0MgcmVnaXN0ZXIKPj4gb2YgUlovRzNMIGFuZCBvZiB0aGUgSTNDX1NFVF9QT0MgcmVn
-aXN0ZXIgb2YgUlovRzNTIGluIHR3byBicmFuY2hlcyBvZiBhbgo+PiBhbm9ueW1vdXMgdW5pb24u
-IEFzIGJvdGggYnJhbmNoZXMgc2hhcmUgdGhlIHNhbWUgc3RvcmFnZSwgaW5pdGlhbGl6aW5nIAo+
-PiBib3RoCj4+IG90aGVyX3BvY19wdmRkMTgzM19vdGhfYXdvX3BvYyBhbmQgaTNjX3NldF9wb2Mg
-b24gUlovRzNMIHdvdWxkIGhhdmUgdGhlCj4+IGRlc2lnbmF0ZWQgaW5pdGlhbGl6ZXJzIG92ZXJy
-aWRlIGVhY2ggb3RoZXIsIGVuZGluZyB1cCB3aXRoIHRoZSAKPj4gSTNDX1NFVF9QT0MKPj4gdmFs
-dWUgaW4gdGhlIFBWREQxODMzX09USF9BV09fUE9DIG1hc2suCj4+Cj4+IFNwbGl0IHRoZSB1bmlv
-biBpbnRvIGEgY29tbW9uIGFyZWEsIGZvciBtYXNrcyBzaGFyZWQgYnkgbXVsdGlwbGUgU29Dcywg
-Cj4+IGFuZAo+PiBwZXItU29DIGFyZWFzOiB0aGUgUlovRzNTIGFuZCBSWi9HM0wgSTNDX1NFVF9Q
-T0MgbWFzayBtb3ZlcyB0byB0aGUgY29tbW9uCj4+IGFyZWEsIGFuZCB0aGUgUlovRzNMIE9USEVS
-X1BPQyBtYXNrcyBzdGF5IGluIGEgZGVkaWNhdGVkIFJaL0czTCBhcmVhLiAKPj4gVGhpcwo+PiB3
-YXkgZXZlcnkgbWFzayBnZXRzIGl0cyBvd24gbWVtYmVyLAo+IAo+ICA+IGFuZCBuZXcgU29DcyBj
-YW4gYmUgZGVzY3JpYmVkIGJ5PiBhZGRpbmcgdGhlaXIgb3duIHN0cnVjdAo+PiAocG9zc2libHkg
-aW5zaWRlIGEgdW5pb24pLgo+IAo+IFRoYXQgbWF5IGJlIG1pc3NlZCBieSB0aGUgbmV4dCBwZXJz
-b24gYWRkaW5nIGl0Li4uCgpBY2ssIHRoYXQgaXMgYSBnb29kIHBvaW50LiBJIHdpbGwgYWRkIGl0
-IHRvIHYyIGlmIEdlZXJ0IGlzIG9rIHdpdGggdGhpcyAKYXBwcm9hY2guCgo+Pgo+PiBUaGUgZXhp
-c3RpbmcgUlovRzNTIGRhdGEgb25seSBpbml0aWFsaXplcyBpM2Nfc2V0X3BvYywgc28gaXQgaXMg
-bm90Cj4+IGFmZmVjdGVkIGJ5IHRoaXMgY2hhbmdlLgo+Pgo+PiBTaWduZWQtb2ZmLWJ5OiBEaW9n
-byBJdm8gPGRpb2dvLml2by5zeEByZW5lc2FzLmNvbT4KPj4gLS0tCj4+IENoYW5nZXMgaW4gdjI6
-Cj4+IMKgIC0gTm8gY2hhbmdlcwo+PiAtLS0KPj4gwqAgZHJpdmVycy9waW5jdHJsL3JlbmVzYXMv
-cGluY3RybC1yemcybC5jIHwgMjAgKysrKysrKystLS0tLS0tLS0tLS0KPj4gwqAgMSBmaWxlIGNo
-YW5nZWQsIDggaW5zZXJ0aW9ucygrKSwgMTIgZGVsZXRpb25zKC0pCj4+Cj4+IGRpZmYgLS1naXQg
-YS9kcml2ZXJzL3BpbmN0cmwvcmVuZXNhcy9waW5jdHJsLXJ6ZzJsLmMgYi9kcml2ZXJzLyAKPj4g
-cGluY3RybC9yZW5lc2FzL3BpbmN0cmwtcnpnMmwuYwo+PiBpbmRleCA5YmYzNzQzZGMxY2UuLmY3
-M2QyNzNkZjM2MiAxMDA2NDQKPj4gLS0tIGEvZHJpdmVycy9waW5jdHJsL3JlbmVzYXMvcGluY3Ry
-bC1yemcybC5jCj4+ICsrKyBiL2RyaXZlcnMvcGluY3RybC9yZW5lc2FzL3BpbmN0cmwtcnpnMmwu
-Ywo+PiBAQCAtMjc4LDE4ICsyNzgsMTQgQEAgc3RydWN0IHJ6ZzJsX3JlZ2lzdGVyX29mZnNldHMg
-ewo+PiDCoMKgICogQGkzY19zZXRfcG9jOiBJM0NfU0VUX1BPQyBtYXNrCj4+IMKgwqAgKi8KPj4g
-wqAgc3RydWN0IHJ6ZzJsX3JlZ2lzdGVyX21hc2tzIHsKPj4gLcKgwqDCoCB1bmlvbiB7Cj4+IC3C
-oMKgwqDCoMKgwqDCoCAvKiBSWi9HM0wgbWFza3MgKi8KPj4gLcKgwqDCoMKgwqDCoMKgIHN0cnVj
-dCB7Cj4+IC3CoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHU4IG90aGVyX3BvY19wdmRkMTgzM19vdGhf
-YXdvX3BvYzsKPj4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgdTggb3RoZXJfcG9jX3B2ZGQxODMz
-X290aF9pc29fcG9jOwo+PiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB1OCBvdGhlcl9wb2Nfd2R0
-b3ZmX25fcG9jOwo+PiAtwqDCoMKgwqDCoMKgwqAgfTsKPj4gLQo+PiAtwqDCoMKgwqDCoMKgwqAg
-LyogUlovRzNTIG1hc2tzICovCj4+IC3CoMKgwqDCoMKgwqDCoCBzdHJ1Y3Qgewo+PiAtwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoCB1OCBpM2Nfc2V0X3BvYzsKPj4gLcKgwqDCoMKgwqDCoMKgIH07Cj4+
-ICvCoMKgwqAgLyogTWFza3MgY29tbW9uIHRvIG11bHRpcGxlIFNvQ3MgKi8KPj4gK8KgwqDCoCB1
-OCBpM2Nfc2V0X3BvYzsgLyogUlovRzNTLCBSWi9HM0wgKi8KPiAKPiBJIHdvdWxkIGRyb3AgdGhl
-IG5hbWVzIG9mIHRoZSBTb0NzIGNsb3NlIHRvIHRoZSBpM2Nfc2V0X3BvYy4gVGhhdCBoYXZlIAo+
-IHRoZSBvcHBvcnR1bml0eSB0byBncm93IG92ZXIgdGltZS4gQXMgR2VlcnQgY29uc2lkZXJzIGJl
-dHRlci4KCk9rLCBJIHdpbGwgd2FpdCBmb3IgZmVlZGJhY2sgaGVyZSB0aGVuIGJ1dCBJIGFtIG9r
-IHdpdGggZHJvcHBpbmcgdGhlIFNvQyAKbmFtZXMuCgo+PiArCj4+ICvCoMKgwqAgLyogUlovRzNM
-IG1hc2tzICovCj4+ICvCoMKgwqAgc3RydWN0IHsKPj4gK8KgwqDCoMKgwqDCoMKgIHU4IG90aGVy
-X3BvY19wdmRkMTgzM19vdGhfYXdvX3BvYzsKPj4gK8KgwqDCoMKgwqDCoMKgIHU4IG90aGVyX3Bv
-Y19wdmRkMTgzM19vdGhfaXNvX3BvYzsKPj4gK8KgwqDCoMKgwqDCoMKgIHU4IG90aGVyX3BvY193
-ZHRvdmZfbl9wb2M7Cj4+IMKgwqDCoMKgwqAgfTsKPiAKPiBPSywgd2UgY2FuIGRyb3AgdGhlIHVu
-aW9uIGJ1dCB0aGUgbmV4dCBTb0MgYWRkaXRpb24gbWF5IGJlOgo+IAo+IC8qIE5ldyBTb0MgbWFz
-a3MgKi8KPiBzdHJ1Y3Qgewo+ICDCoMKgwqDCoHU4IHg7Cj4gIMKgwqDCoMKgdTggeTsKPiB9Owo+
-IAo+IElmIHdlIHdhbnQgdG8ga2VlcCB0aGUgaW5pdGlhbCBmb3JtIHdlIG1heSBuZWVkIHRvIHBh
-eSBhdHRlbnRpb24uCj4gCj4gUGF0Y2ggaXMgT0sgZm9yIG1lLCBqdXN0IHdpdGggdGhlIG1lbnRp
-b24gdGhhdCB3ZSBuZWVkIHRvIHBheSBhdHRlbnRpb24gCj4gaWYgd2Ugd2FudCB0byBrZWVwLCBm
-b3IgdGhlIGZ1dHVyZSwgdGhlIGFwcHJvYWNoIGJlZm9yZSB0aGlzIHBhdGNoLgoKT2ssIHRoZW4g
-aWYgR2VlcnQgaXMgb2sgd2l0aCByZW1vdmluZyB0aGUgdW5pb24gZm9yIG5vdyBhbmQgcG9zc2li
-bHkgCnJldml2aW5nIGl0IGxhdGVyIEkgd2lsbCBzdGF0ZSB0aGlzIGNsZWFybHkgaW4gdGhlIGNv
-bW1pdCBtZXNzYWdlLgoKPiAKPiBUaGFuayB5b3UsCj4gQ2xhdWRpdQoKCi0tIApsaW51eC1pM2Mg
-bWFpbGluZyBsaXN0CmxpbnV4LWkzY0BsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5p
-bmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtaTNjCg==
+This series adds the MFD parent, regulator and hub drivers for NXP's
+four-port and eight-port P3H2x4x I3C hubs. With an I3C host, the hub
+driver exposes I3C ports as virtual controllers. SMBus ports appear
+as I2C adapters with either an I2C or an I3C host.
+
+The I3C core helpers, DT binding and generic hub support from v20
+(patches 1-3 and 6) are already in mainline. This revision updates
+the generic I3C address-slot fix to address the Sashiko findings
+and review feedback reported against v22. The series is rebased
+onto v7.4-rc4.
+
+The earlier v20 Sashiko reports concerning the location of p3h2840.h
+in the MFD and regulator patches appear to be false positives.
+
+Changes in v23:
+
+Sashiko fixes and review feedback
+
+- Track parent bus address ownership per downstream I3C device.
+- Reserve downstream addresses during attach before SETDASA or
+  SETAASA and update reservations during reattach.
+- Use I3C_ADDR_SLOT_RSVD to prevent occupied downstream addresses
+  from being allocated or treated as orphaned parent-bus devices.
+- Release only device-owned parent address reservations during detach.
+- Document the parent-owned ENTDAA discovery and address assignment
+  design.
+- Add the missing Fixes tag.
+
+Additional changes
+
+- Rebase onto v7.4-rc4.
+- Keep patches 2-5 unchanged apart from the rebase, as no new
+  issues were reported against them in v22.
+
+Changes in v22:
+
+Sashiko fixes and review feedback
+
+- Factor the common I2C and I3C MFD probe initialization into a shared
+  helper, leaving transport-specific validation and regmap setup in
+  the respective probe functions.
+- Replace the generic I2C device ID "nxp-i3c-hub" with "p3h2x4x".
+- Use platform_device_set_of_node_from_dev() in the regulator driver
+  to avoid leaking the inherited Device Tree node reference.
+- Initialize TP_NET_CON_CONF to a known disconnected state during
+  probe, preventing stale routing state from connecting unintended
+  target ports.
+- Mark downstream DT-assigned addresses as I3C_ADDR_SLOT_EXT_DESIRED
+  instead of I3C_ADDR_SLOT_I3C_DEV on the parent bus. This prevents
+  DAA reconciliation from treating downstream devices as orphaned
+  parent-bus devices and probing them again.
+- Connect each I3C target port before registering its virtual
+  controller, rather than connecting all ports after registration.
+  Keep the ports connected to prevent downstream device probes
+  and IBI operations from accessing disconnected targets.
+- Advertise supported SMBus emulation operations and reject
+  I2C_M_RECV_LEN, avoiding unsupported variable-length block reads.
+- Add combined write-then-read adapter quirks and reject transfers
+  exceeding the shared controller-agent payload capacity.
+- Reject empty SMBus receive buffers before reading their address
+  or delivering slave callbacks.
+- Clear pending SMBus receive and overflow flags before enabling
+  the slave IBI, without clearing the controller transaction-finish
+  flag.
+- Reject unsupported 10-bit I2C slave address registration.
+
+Additional changes
+
+- Add managed cleanup to disconnect I3C target ports after virtual
+  controller teardown.
+- Keep port routing updates serialized under the hub routing mutex,
+  marking ports permanently connected only after successful writes.
+- Document SETDASA/ENTDAA handling and the shared parent dynamic
+  address space.
+
+Changes in v21:
+
+Sashiko fixes
+
+- Keep I3C routing callbacks active during virtual controller
+  registration. Serialize routing updates under the hub mutex and
+  mark ports permanently connected only after successful routing.
+- Filter both DT parsing passes to "i3c" and "smbus" target-port
+  nodes, preventing unrelated child nodes from claiming ports.
+- Process pending SMBus receive buffers independently and clear
+  only the overflow flag after servicing them, preserving new
+  buffer-refill events.
+
+Additional fixes
+
+- Reject duplicate target-port indices in Device Tree.
+- Reserve DT-assigned addresses for all I3C target ports before
+  the first virtual controller starts DAA.
+- Clear only the SMBus controller transaction-finish flag before
+  starting a transfer, preserving pending RX and overflow flags.
+- Initialize optional IBI support without holding the routing
+  mutex, avoiding an error path that could leave it locked.
+
+Previous posting (v22)
+https://lore.kernel.org/linux-i3c/20261119095449.555593-1-lakshay.piplani@nxp.com/
+
+Previous posting (v21)
+https://lore.kernel.org/linux-i3c/20261112124437.3367252-1-lakshay.piplani@nxp.com/
+
+Previously merged upstream patches from v20
+
+[1/8] I3C core hub support
+https://git.kernel.org/i3c/c/9d60a0eafae1
+
+[2/8] I3C controller-only operations
+https://git.kernel.org/i3c/c/8d0008260c32
+
+[3/8] NXP P3H2x4x Device Tree binding
+https://git.kernel.org/i3c/c/58c018414635
+
+[6/8] Generic I3C hub support
+https://git.kernel.org/i3c/c/b0cfe49a2e3b
+
+Aman Kumar Pandey (3):
+  mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub and on-die regulator
+  regulator: p3h2x4x: Add driver for on-die regulators in NXP P3H2x4x
+    i3c hub
+  i3c: hub: p3h2x4x: Add support for NXP P3H2x4x I3C hub functionality
+
+Lakshay Piplani (2):
+  i3c: hub: Fix downstream address reservations on parent bus
+  i3c: hub: p3h2x4x: Add SMBus slave mode support
+
+ MAINTAINERS                                   |   6 +
+ drivers/i3c/Kconfig                           |   1 +
+ drivers/i3c/Makefile                          |   1 +
+ drivers/i3c/hub.c                             | 185 ++++-
+ drivers/i3c/hub/Kconfig                       |  11 +
+ drivers/i3c/hub/Makefile                      |   4 +
+ drivers/i3c/hub/p3h2840_i3c_hub.h             | 358 +++++++++
+ drivers/i3c/hub/p3h2840_i3c_hub_common.c      | 437 +++++++++++
+ drivers/i3c/hub/p3h2840_i3c_hub_i3c.c         | 247 +++++++
+ drivers/i3c/hub/p3h2840_i3c_hub_smbus.c       | 685 ++++++++++++++++++
+ drivers/i3c/master.c                          |  20 +
+ drivers/mfd/Kconfig                           |  13 +
+ drivers/mfd/Makefile                          |   1 +
+ drivers/mfd/p3h2840.c                         | 156 ++++
+ drivers/regulator/Kconfig                     |  10 +
+ drivers/regulator/Makefile                    |   1 +
+ drivers/regulator/p3h2840_i3c_hub_regulator.c | 289 ++++++++
+ include/linux/i3c/device.h                    |   2 +
+ include/linux/i3c/master.h                    |   2 +
+ include/linux/mfd/p3h2840.h                   |  41 ++
+ 20 files changed, 2459 insertions(+), 11 deletions(-)
+ create mode 100644 drivers/i3c/hub/Kconfig
+ create mode 100644 drivers/i3c/hub/Makefile
+ create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub.h
+ create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_common.c
+ create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_i3c.c
+ create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_smbus.c
+ create mode 100644 drivers/mfd/p3h2840.c
+ create mode 100644 drivers/regulator/p3h2840_i3c_hub_regulator.c
+ create mode 100644 include/linux/mfd/p3h2840.h
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.25.1
+
+
+-- 
+linux-i3c mailing list
+linux-i3c@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-i3c
