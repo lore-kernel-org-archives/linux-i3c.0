@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB10606A32C
-	for <linux-i3c@archiver.kernel.org>; Tue,  1 Dec 2026 20:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 512C0606A32A
+	for <linux-i3c@archiver.kernel.org>; Tue,  1 Dec 2026 20:47:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j7PtyIqn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fCj6Znmc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SUFzscRB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=XuOQCRPC;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SuUNIFSi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,118 +15,133 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M1Dy59ohg4qsx+Um+WNOTMfJun20fstRMsQAwPcPDE0=; b=j7PtyIqnZy9Gp2j5HbGOBCuGXL
-	+7LuYM85ASgX9doyiZwdJsLt+k0KMoy7SQ8Iycm/VxfxaBxq7yyp6BewYhneVGKs5nLmWO01nVQ86
-	o8Woj92k+IQyKwmga+lzgzJbBUn6nAE7JLgmHqeBa1WXXKTlfgoqmdpl9z+2UH/abm0/EKDQPDNcM
-	rRWojxe5vd5bXp5gquFKGseWL8DzxHVJTm0lYzt3tpm+ivIClD/1O0vIH0rpRhW/3da7ey/Ne3Uea
-	qt0q5611kGwVJZnNQ21j4hmF8uMsu2HCvGORGUsKfCTmKdwH++zy6av6TQsGxftrUPpA5DWiN8ySN
-	UbBYiOuQ==;
+	bh=XNXqKLLoxxIttA+qrube2w1K9CMPzlyNPMbQZ4t8dYc=; b=SUFzscRBf7O1UsVlkzixYbS9e+
+	Oil+FeziAd931aPo0w6onjMVng64iG+IKKglq2yExd2hknALpCrw0RgzawCgpS6rE8N1K+tnBNnIp
+	EDatSYFSnAeUOZMgfAQalBGXX9NqcF3lVXLYUxMRVyXq42x7ZIU3mvohRqjvXz0ptuinT2yc3mjnA
+	Eagth6CL871E+pIlyTZeWdAhBA1nUhDII5pOM5HIXDaUgmla7RQiPekH/Ju9ifpRX0AJcQ3dqspeE
+	Tkqi5KwSAK0P31MHSTZBR2K8pGRHOsaD3EZEggjavzDI937eGnkezqns4ucE5ZoA+KlUjFLDiT5bJ
+	9BUZsJjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUel-00000009Nw6-2kA4;
-	Tue, 01 Dec 2026 20:40:55 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xYUkX-00000009Pwe-1dCQ;
+	Tue, 01 Dec 2026 20:46:58 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUei-00000009Nvj-3p20
+	id 1xYUkQ-00000009Pl0-1fhb
+	for linux-i3c@bombadil.infradead.org;
+	Tue, 01 Dec 2026 20:46:46 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=MIME-Version:In-Reply-To:Content-Type:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=9zrF6hzMPspUqc3x2/EeiKVNiPrkSGKFyc2LvlcS58o=; b=XuOQCRPC7xUm8wJvpPMqBZ/mrC
+	DFvW1UmGYTckJ1R5CyHR7zqHjG9CPj7DfvXkqRMrocdAYedoSKZxD7URWLkQm2Idg4BJamy6mvRwM
+	hlvmI2p+uggB/N2UpQ6q6IR8esLBDPJOSpmrjDGPIYQMZcy7XbNlDFTAP04v34D9GF1ND6Zav9BD4
+	hNIAqyVUJvaNaZHPyaaIfht0IcUPBifOTZ5md3kqwf923/4DFaLuz15yWJYuaNfL3iCkOSDqt595k
+	jNLOHSMD3b81Hc4y+3bbY9ST6gzaoseOrpsf9Gp+0tSo03q+Gv5scu7C7IxmrdGk8jW1jEjhVxGAD
+	2OUKgjtg==;
+Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYUkK-0000000Fso4-1jew
 	for linux-i3c@lists.infradead.org;
-	Tue, 01 Dec 2026 20:40:54 +0000
+	Tue, 01 Dec 2026 20:46:45 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aYyAVeQzb5BX1z53GpVWG3HVznwFNTjvOzKt7lT1KAZKTsqaXmNs0jgP6Z7wWJ623RUaDsAVJ8uJPF1a3pLE5ucET/+2Xi8Dp66jRM4ibpuCZduHFQLgfXvFUy4gEk486EHUO/yzMiusLGIOKIeBAny95FakoTQD7xSWhSU+CXv9YKcmFeK1ChEaD8EAPmXZjVZtyaytEptJGftLEKujMY2tNFDYlB8IAuiADt2W0+5FNrHlc9vSreWjfGBKePH0gRhVSetijNdRf/G8GSJSLs3MVN5Ids3ohEsQ2VSi8PU0PvigrOgYVvMShYMdvnDVBoCxVlPR2jeXjppSiPcnOQ==
+ b=rC8kL8XE+jtVfvpTCLHU17YmzrUY8w3jdK0SOCZdeeZEIEhz1l2WWjWcTQ41DGvhSR7/q3Yq5Xm/ZT/s5E4bNg2xDVqRAUeAKWRGC1S+2AF/AYBdWi84yyVoCB2nlA+6vuO81BiMMpQZIg7uwuijtNi6xFOslcAOCZgZA16eCDnfshRupa2vPfpXIdLH/FMq1zRv0HP99NC7LZmfGsKsboOubzltUec0eaoKqPeQyx6pV8UhRy/8pl0hLx4R0/es2NMTTbnDVNi2HZ/Uu4IsSclWo2Ifib3AO6VhxIy+qY9zwJDqKddxY0nLdmpfgF952n9/KELq0A5D3RRTsVmohQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=L28M+ylvVUuLn5HCO+RKk4QvHd3oqjnc9WmzegKCpoQ=;
- b=ovbYlIFkNCU1vBfXybVgtazc0bo3lpMB3BhRJMQjLE8O4JZ19H25ucnGSA+INpAOz6zPLNLdgeezmRv4/xvFu0RuIOVIHlqwI78WxGPTvb0MHnmXn3fKMxdP4UjvVSdMPChJe+sslTOJQXc56KAJF8h+xYb0McfwKZD9KqKtRMIj2d7AMGP1eTwvuKeID2cB02sxvixPgLG3IzoM/A8lh10ljGWKlmwCxQkJSzH6XaOEP6YTouO8MxpZm9kcsI7y74xvZGnv6cOJAERF9N8Eo94k9j2G5G9wRyXCimw/KSdO2ufrZKtkE2ttg5NmuIINhEgiDqrGgWb76UeNpxSSGw==
+ bh=9zrF6hzMPspUqc3x2/EeiKVNiPrkSGKFyc2LvlcS58o=;
+ b=BLxs0L9IpI3EDpBHfdHgDOiQwIQpgirLAEUOmNTEY9Lme1H7vuch+xsVwn0kMXROuWp5l9YsTaLPCvDOOH9HgWtw01IAR4BbBp1CEsF23kjQz3pz7mh9LXEhJE3pdV690w+M8Rj3LlWfIJs2hD/NztoHkpG3M/I7y/Ka+QD0tri9pYxlURln/6v7nr5vTllKiCuF67oeU6H+MLGx/JgXoDQuT+MGek5VWHXoBtBOaI/Z5DH0Rdg0lJhYHNK1QBgtkrHK1rcOxbiKA/Zlnzi4golRVmA+k6RKOU2cDnFSkucrShz5K8gu3WgxpvFIua4Xm9l30a5umJbGni9N1afcQQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=L28M+ylvVUuLn5HCO+RKk4QvHd3oqjnc9WmzegKCpoQ=;
- b=fCj6ZnmcA0bOsxKz0ZjYTWlgS1FUJRYqzLPLa2ALCnjlNGYufPIQ+JAob1brTtbb743/OrFYCgDG7ITEbR9UK1jDdvNAdyjI1ZgZVTlL3IV5Rlax6CFr7ak/j4WBhv34SH7GuFA6sxuGBqXOEkjHVWkvJG5LRV/3GURtcK/O8j+kd6Ri/6f+79yOWMr/JDwU3y9Ck9hupEEEOswLXq/c/yA9Y7Yf/BCOLPOJ+JkayKIAdP3XSvMZr1ME0ZONqjWuvKzjC/U7rAoLezjUpLZ9Xny24PmgxHrV5Ge4qF/1WuN+3rrP7XNKYFnu6yccDcQ7qOi1oGz7RTxRcGSJKaDXLA==
+ bh=9zrF6hzMPspUqc3x2/EeiKVNiPrkSGKFyc2LvlcS58o=;
+ b=SuUNIFSiAz5Wp/c4nkqpWuLC/mhFQ1Iibp7vO86XQztTx7e6fq/9YjJLiolPKqWGqNws5oMYwrfExRukyCYZLlFtrGV4RHSdr4V3TtkukAEKAvEO6/DVO3Pfb8v+m41DEGNN085mL8iQr3YexJewDhRB2AZbqH3nR6pRfoE5FARKDig7mlHZYmRonHJ79LJLFSNkYBjsg+GdeAdJHKbR1dprR/NJUSRbjN2qc7q433XSmnhi/ZsaOgffQHN6dPFpd8MvUV4vpcFW7yQbTAbp86ICeCtUJ0gqrI24lm5+QV5+QKsQxEEzGrzHAAo+X3a9HuZDhUxNb+ME3xP3z7Enqw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA1PR04MB11381.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 1 Dec
- 2026 20:40:47 +0000
+ by DBBPR04MB7788.eurprd04.prod.outlook.com (2603:10a6:10:1e4::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 20:46:31 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 20:40:46 +0000
-Date: Tue, 1 Dec 2026 15:40:41 -0500
+ 20:46:31 +0000
+Date: Tue, 1 Dec 2026 15:46:26 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Billy Tsai <billy_tsai@aspeedtech.com>
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Frank Li <Frank.Li@nxp.com>, Peter Yin <peteryin.openbmc@gmail.com>,
 	linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] i3c: master: mark OF bus child nodes OF_POPULATED to
+Subject: Re: [PATCH v2] i3c: master: mark OF bus child nodes OF_POPULATED to
  avoid legacy I2C rescan
-Message-ID: <aw8wyQt2FTZ1MDJk@lizhi-Precision-Tower-5810>
-References: <20261127-i3c-master-of-populated-v1-1-29d2a6a5509c@aspeedtech.com>
+Message-ID: <aw8yIrduK65Atcj4@lizhi-Precision-Tower-5810>
+References: <20261127-i3c-master-of-populated-v2-1-c52095d00218@aspeedtech.com>
 Content-Disposition: inline
-In-Reply-To: <20261127-i3c-master-of-populated-v1-1-29d2a6a5509c@aspeedtech.com>
-X-ClientProxiedBy: CPBP307CA0008.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:1::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261127-i3c-master-of-populated-v2-1-c52095d00218@aspeedtech.com>
+X-ClientProxiedBy: CPBP307CA0021.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:2::14) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB11381:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: e83c73e6-f20e-4005-ba92-8e133223a20b
-request-id: 4cf9724b-cf29-4094-fc9b-08df4feb60af
-X-MS-Office365-Filtering-Correlation-Id: 4cf9724b-cf29-4094-fc9b-08df4feb60af
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DBBPR04MB7788:EE_
+X-MS-Office365-Filtering-Correlation-Id: fa55da8e-f935-4c24-dc2f-08df4fec2e02
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|19092799006|10067099003|11063799006|56012099006|261102123227099003|261021121427099003|261009223027099003|261021123027099003|261009221227099003|261028144727099003|261022105027099003|261022075727099003|261022113327099003|261026121527099003|261026140227099003|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info: Tl5pguNss/yJH6Qe7M1kAjbcYd5ErAz7dn41Aqg4NGxWVLktomeAamp+aGJp6XoNuh7biJWUrJB3ZXd4QlKIfhhdOjXHBnbb7r3PdL7iz6j29FA8j1wrAISAE7xckN5JeyrC/gmqDvaqLpainUpSc429H/ZKJJYHBbjSddmprW55R3JfmbvBQKkyyVBEktTWSFFsineqHy6sf3sa/IIg//Jr77uoS1aajHEhyS/HfcW9IWB3MMK28LrOrb+VapBqvBeSnyp7UNw4FhExzhTI+IU/KWeIQoNLIAMQUreuxgn+e1rtUalpojcvvu7PHP9oUJgkZIa02dhWH6BC0SLoysIL87QQtJgUy1vj9AbcIjZou3LFe7okkX46nUGT0e2t9Nj73AdYYZYyQjGydqveq8utmPWMzx56WgXtUmwK6f43y8d7XG9SeB6LR0m0bGrB4g7lf78dBfTiHkUqkTz86NaNmV68BMrCmG03ULxfEonya+CfOA01FfcFTtdx8NePDzerTUD2IvqAYYfQMbjz5JO7nB2hFLMPUoOTYdYLsjHFRSZpj2hbI4fXrdgYwV/jeSdoH301Eh/D5avbsz9CI8lG6/sOTnoHwYHpLraDD3IFI/gpBf/zLwaX3uR2k+ScT6nwUk9WZUCFm3G8DL1W5/8vfvYy+7y3cM8Gu76+pyU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(19092799006)(10067099003)(11063799006)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(261021123027099003)(261009221227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261022113327099003)(261026121527099003)(261026140227099003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|376014|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261102123227099003|261022075727099003|261021121427099003|261022113327099003|261021123027099003|261022105027099003|261009223027099003|261009221227099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info: RxeGNcRHWcB7SRy+vZ+x/SMKxXIXrnalLCPRDTnK8Kxw9AB4kMa57JS0KIraac/9I1y4A7GkDgwSKVVhLQ/YF8k1neNPnv8ZaEy93zvPzSL3AmUofwRrOkWpiLDcZI3iNAhGbcZWLadyXBgCyxwyKzcprXHAhZid5tr6/fMm7Lso5e5sNMYjeVyLGWR98/MgfjRuICiO5Djv3JpboSREfyvkBaJezU3m/IpEoSI6RM/3MTqgamDDgZAX+P6WTqK9w+NolZFqk9ihnMQsULQ66tAWJrPJ0HyqRqNEcsytiYJ7t7JIR5HHmqhAS/V0B08OfesdQCzK1Qw/jVr4wK1PVsEhFcBMkxJmKkJF9gWldOSXTqmscflceBwyIJMUtJeWrPUlJ+Ub/P9Atrfk2dDjdGiaB0trpBSHM5JHRDBAQwig7cnTIJvxyuTw3zWIEcgyq4XBQ5fAuDE5iYvqiVzDv+GussW4Oz0StKQRlispFkJQh79+xVB3tmRUQwQqx6ayrEUK05d0t/9MNStJvGHH7vM5evEuDIZA8t6x0mh6AwxoXZKA1dTYGqUKg2sUMfD/pChO1JhbRlaGF1itJICR6neihXV8BiPjpvmDIz1n3hlxApXHpRRWMStfzTyoNEFD
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(376014)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003)(261022075727099003)(261021121427099003)(261022113327099003)(261021123027099003)(261022105027099003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?BFGl9dxyGI+/XnpWOA7OPsTc5NrQ0xScYnBjsi6katNxBchKVideJu3h0SZK?=
- =?us-ascii?Q?2+lVr3bKDro7gewDDAOW+glvOLlwiFADdO7tLE50lkfcBS2EgLNq438wIH1K?=
- =?us-ascii?Q?Co0ZwtSG1R1Ym0HDwfVA4StgdC7wFXYrDA78QIRW1hy45KoKGVFT3DoeOycf?=
- =?us-ascii?Q?HJvq2a0tjBzrQgXOsd0t7+lfW/TSRY+1Sf918c1f31VXb/pZjmWw5CUsRaQ+?=
- =?us-ascii?Q?rU97U0TriPaugaQtObDywZ5k59iepbH/GJ1+izhInJhR3jp0WweCPG117o6t?=
- =?us-ascii?Q?mJrS7orfx7FECE8ELxvftEoGnja1dsTvWwJJDZdrVDKM6318xagaROcPsJmK?=
- =?us-ascii?Q?PT9MlS53FtDxT1OuIuItkmBjOvvMlW5+laRkCTunkSZP8/z/obyDZxDroSbM?=
- =?us-ascii?Q?1XOeb0xzOuvXWJ2aZvdOMG38XCdZL6fmAKFSpSQ7G4QqeapKSdBAS6Gg++za?=
- =?us-ascii?Q?29YjDCvniHuQf4Aeh9vKoRrixwrpbte/SsSIfwoHDZIfsepZFMYMq+iKS25p?=
- =?us-ascii?Q?FQ6u7aaNXhojGMfoaghxpLAG3axgX4XnL6I+59b3dv1bUjqLLlrFz3NdLvCZ?=
- =?us-ascii?Q?SCBJ4El5IpboSh/at3nISBFrt02LSkVrG1ffays271OUY/+2XxZX5cK+1bR9?=
- =?us-ascii?Q?ZZAufPIJBLNVh9L1lHbjvmKi6esVRj8kk9eGNtmCPUzlFwebMVX89+WXq39Z?=
- =?us-ascii?Q?/gA3o2bMSu7lwgZFFaJEAQmLlgj9PIvYybTVSOiBq8JZa2D8rEkUn/3/G9mi?=
- =?us-ascii?Q?kg61tudVmff4FAv8H8yyTOKvMKmNJr/x4a8M47ADdh/kWdL7ZDksYwOAulqW?=
- =?us-ascii?Q?zHKpwAZBe3e0SWV4wXI8SMx6/IHjoswsNsvw2UV4hioX4njLGi+VdamVM0sf?=
- =?us-ascii?Q?W1y45Hduo7RuOa3Vgb/018FILOWp7QqJKiU5rZVU5OvsHNclSKMU+I9bUE9r?=
- =?us-ascii?Q?Hjnpn44XZOGqVwU3RH+1RRwvTxHCiC83IYHEIlZf8DUbHM/cRPNt4mEeBmDP?=
- =?us-ascii?Q?ex5qLIGimZSLrughtJXjfsXlfKJf/wKTLnAYtq7l4uh7VRb5aplbqmL0/5qo?=
- =?us-ascii?Q?rsa5D6jAWdtv2VyHiMkwpU1RSmmw6LNfmv6a97jEZZwT1SSaMsuGPKUzB3MC?=
- =?us-ascii?Q?zoqzifZc+/tZjgMS+tl4zjiS3hP8iOA9I/gl5zC1SrE5rcfwYP7jPb72v6L5?=
- =?us-ascii?Q?QzA2DZwGY2V54LlXrLj013VIZPpV9sHuxWeyfI2NSn1s2H0pM3O1h24mtOuK?=
- =?us-ascii?Q?4VtB9kAukozrHXCFZkeM/3vyDw2vjp1hU7H8VF6nuVBYW99gfufXbaRP6hU1?=
- =?us-ascii?Q?r3agzSYjPVeRG5jP/PuqSBeUw+/A9qKAiF/NX6TzpZQA1sE0fPl2JUmivJ6F?=
- =?us-ascii?Q?Qg3Kn70I26O9hjJjvkBtJmUG0zX7HG8KWlN+YD0r1c7stmOwflLP8yvBMGbw?=
- =?us-ascii?Q?morSfuBLJAGesPi7Lz7gkFV7JibmucP5nRnUWSKtV/8iGm0zUE//7XthSwj4?=
- =?us-ascii?Q?F8wlUCSqw0lFg+dP1Oe9qboXSjjpFIiQC1fIybIEJYfSTRshjhxtgCpJmQdA?=
- =?us-ascii?Q?GfL5/kQ2ApKzNbUWUO3CGwWK7qwWTO46V9A3s4EIiakFVXYXkZnN8ttMC5yJ?=
- =?us-ascii?Q?9+q2tSRmfZQu3xa11ld3EMLE6Ja4ugR7t/xrl2XYo+IcoMJQiX3uPnoMufvd?=
- =?us-ascii?Q?A13u6VUtBqoHunXeZZSRnhdL5HMW6CylD2abpdtGGbW+j+Y0VCaLzDVWdb4v?=
- =?us-ascii?Q?tMYU4yoJ/uUk7CMZQ3X/4Xyu3h8aKPJWHblKElK20iCqvWF9tuTV?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?W+6ptIxmB4QHTda1Ns+8cn5P6K+yCxHYm8toYFaMyXYmJFzJc3xOzfwVyMdO?=
+ =?us-ascii?Q?KTSL/la0Y0pHYQ8VJevoo+SqQqTqvv39mCBr2pRzAW/sGiNck2glY2sEV4rL?=
+ =?us-ascii?Q?1n2KBradXsJU7RDyLEM8MO11HDNEAfE6TOlYYnYxnyzKS0eylHdIs82FPROe?=
+ =?us-ascii?Q?QlJl1wwkR06t9reiAVmYQ7ITwWGYM2Z4hmcT1aRPn82vTLC8/bqyKalFKpyo?=
+ =?us-ascii?Q?TNLpO8CmzcnkUzCsje7rpY9MRSbAJOV9tXfjzZ+jYJJOJc5+ASdk/WJb+Y8W?=
+ =?us-ascii?Q?G9HhtH9CMpTPIKCcL0ynAS5h83lJgFjDA/qp7QBgq4binjyrBxkKPzy6xmc+?=
+ =?us-ascii?Q?8ICXtlJZQPBSwWNeYUQr021F3ZS7i0qNnlj2bXYNltsJg72vvNmNGB7L/CoX?=
+ =?us-ascii?Q?5w8s/Xy7eTYMH9ZYSwB2bFXJ6zcUtOm3GiRYZO03tsHPU6rKA5bvmTipdBh9?=
+ =?us-ascii?Q?XQO9Ri0yNUNNf5Jl9DwtYGW194biXdPqHQ3qhla0fLJ1lJ3qOUPw+5S9LM1i?=
+ =?us-ascii?Q?BPTAT6pm9ruGwBCZg3Ltjgae/fNfzuVGDqQlw7f3HSRX7ABeKxblyzPMXHXW?=
+ =?us-ascii?Q?OREfy4+OtOVSGF8ZknFermy+i2X6uS7NFL2P8R7en7jKjVT3u2NIfYQK3n6h?=
+ =?us-ascii?Q?c4IoqcVsoYaHcUSao1lgIxCIEmeWToU8kZkzfOqKmX3Rs0qtfw+dViBtZ445?=
+ =?us-ascii?Q?f3YzQ6gEg4Qrw3N40/b4OM6lWtJLKARTSdlzQunVBXdI8TsBxxvTquPsJGOf?=
+ =?us-ascii?Q?rN/cYGqvVn8vRKcGspKNjF/cWEK7IC1D6zWI9FuVhk9FYuiCcupZO0nXLXzH?=
+ =?us-ascii?Q?DvLAVfpU95pvOOpcX0A0ItlxsrWF6+YrrZytX0kSUdiUtIf1BWMc4MOW7NU9?=
+ =?us-ascii?Q?ukUgS1hLRxtfAgrbkVAfkvRfcIof0SQz9JHENYLUvyNeoHcJhUmQBL5lH0Td?=
+ =?us-ascii?Q?cD6m5uIkggWdDA6d+Arn1M+Jb8ovoFluHGzf4WZqUSWItNoITZCk1dOHxLAc?=
+ =?us-ascii?Q?f4p+UwmsNqAKPUgW3EqU5VNplJwwBoLRZZdJf6+skFlF0vP9yn3qYuNtDdaO?=
+ =?us-ascii?Q?iOwQDpkRKF6U/BUsLQu8CiXYGzZ9yvmNxVfJ8ATpnWSVL+MNVSfNexU31RqM?=
+ =?us-ascii?Q?4KiiHyXBUvBxnHhbVR20PcOQFOnepLpZV7GTGv/beYuP3/0imkwJC/Twc+Df?=
+ =?us-ascii?Q?ODpL0t2DeaABe25CE89K4DgGKmGSgFqlhvZT0BKFRbz4/a6YcXeCtm7SHZz8?=
+ =?us-ascii?Q?DCazhCx0GE0czDiw/+GivajhydsB+9xDRdLzz4C0oKdvbgAGwtTIWBdAbArC?=
+ =?us-ascii?Q?iFvlx3qhhVZTVPJJajankanmriP2UcMfFicTTL/SO69n4IFD9oEl8/T2i3AF?=
+ =?us-ascii?Q?r7tYU0BhiLd3IVBCnWzmnvXTcjqFxgYwCM6sGUpO1KjeXE4fIkSp+SW2uKNl?=
+ =?us-ascii?Q?aZKd8tER40IwNzlP4ViQuKPYbmLi+hiQZsOIXwxGsK8FNHDxUZXk/4lm+sLB?=
+ =?us-ascii?Q?Tedounu59FBXJuYtH/OaKMNzyWVdf3UPXwmDA7Tq0+8j7k6bAXkJaaueCrDQ?=
+ =?us-ascii?Q?cT+ihmAC9SPyDlM8T1FqbaaTOs1YMyp88nKRyTlXUgH10bWxANNdcuJVlloU?=
+ =?us-ascii?Q?3rVWUxijZzHCSdQMnA2/fJgwBPsLGA8nCOvwaG60vbeTVrPyzXl/QUiqYZxU?=
+ =?us-ascii?Q?2aFW4WCcmAMRmxzm+HmMhiY2N5tJo4pgj3xiGCzGe1AdZ2C6F1EVMtc0FjNL?=
+ =?us-ascii?Q?Xd2U7wt09jwjARP+rNOWMREItCjH8h9kgtf1f7jd/PB/EHbkR6hj?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4cf9724b-cf29-4094-fc9b-08df4feb60af
+X-MS-Exchange-CrossTenant-Network-Message-Id: fa55da8e-f935-4c24-dc2f-08df4fec2e02
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:40:46.8773
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:46:31.4163
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zUOafE8f4AocAHxPXOuBcSOuhM0222GrAdWj0iDwt/G86DrilptfjMcB27mL6WJDKh/ZWuBs9yShfR9+nOznFl/qgM7Zrl3D/PGnZAPBvWH1d/ORmL2vGovTv7/auyuT
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB11381
+X-MS-Exchange-CrossTenant-UserPrincipalName: OxCIgpllUbDUKFv2X9Px5YPd34IVTaTbyhYJRemaao7D9GqroaVKMWhp397GX8XixP3YJovXLh/NXsc37u37Zv19Byf7NWp2GhYlv0qX5rAxe1X8WCE8p3vq8KdChwJa
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7788
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_124052_980345_F37FDD64 
-X-CRM114-Status: GOOD (  24.79  )
+X-CRM114-CacheID: sfid-20261201_204640_579929_5C72E431 
+X-CRM114-Status: GOOD (  31.47  )
 X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -146,7 +162,7 @@ X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 02:20:02PM +0800, Billy Tsai wrote:
+On Fri, Nov 27, 2026 at 02:58:15PM +0800, Billy Tsai wrote:
 > Commit f26ecaa0f0ab ("i3c: master: dw-i3c: Fix missing of_node for
 > virtual I2C adapter") made the DesignWare I3C master's virtual legacy
 > I2C adapter reuse the I3C bus platform device's of_node, so consumers
@@ -180,21 +196,56 @@ On Fri, Nov 27, 2026 at 02:20:02PM +0800, Billy Tsai wrote:
 > already set and skips these nodes entirely, without disturbing the
 > of_node propagation from f26ecaa0f0ab.
 >
+> OF_POPULATED is a property of the device_node itself, which outlives
+> this master's registration. fwnode_depopulate_i3c_bus() is the
+> counterpart that clears the flag again, called from
+> i3c_master_bus_cleanup() (shared by the registration error path and
+> i3c_master_unregister()) and from fwnode_populate_i3c_bus()'s own
+> error path. Without it, the nodes stay claimed after this master is
+> unbound or fails to register, and a later re-probe or rebind finds
+> them already marked and silently skips creating their devices.
+>
 > Fixes: f26ecaa0f0ab ("i3c: master: dw-i3c: Fix missing of_node for virtual I2C adapter")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 > ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  drivers/i3c/master.c | 24 +++++++++++++++++-------
->  1 file changed, 17 insertions(+), 7 deletions(-)
+> Changes in v2:
+> - Also clear OF_POPULATED again on teardown and on a mid-loop probe
+>   failure (fwnode_depopulate_i3c_bus(), called from
+>   i3c_master_bus_cleanup() and from fwnode_populate_i3c_bus()'s own
+>   error path), so unregister/rebind and a failed probe do not leave OF
+>   bus children permanently marked.
+> - Link to v1: https://lore.kernel.org/r/20261127-i3c-master-of-populated-v1-1-29d2a6a5509c@aspeedtech.com
+> ---
+>  drivers/i3c/master.c | 51 ++++++++++++++++++++++++++++++++++++++++++++-------
+>  1 file changed, 44 insertions(+), 7 deletions(-)
 >
 > diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-> index 01e05bad8661..f025c9e9a046 100644
+> index 01e05bad8661..e85307678fdc 100644
 > --- a/drivers/i3c/master.c
 > +++ b/drivers/i3c/master.c
-> @@ -3353,15 +3353,25 @@ static int fwnode_populate_i3c_bus(struct i3c_master_controller *master)
+> @@ -2667,6 +2667,8 @@ static int i3c_master_bus_init(struct i3c_master_controller *master)
+>  	return ret;
+>  }
+>
+> +static void fwnode_depopulate_i3c_bus(struct i3c_master_controller *master);
+> +
+
+Can you move function implement to here to avoid forward declear?
+
+Frank
+>  static void i3c_master_bus_cleanup(struct i3c_master_controller *master)
+>  {
+>  	if (master->ops->bus_cleanup) {
+> @@ -2681,6 +2683,7 @@ static void i3c_master_bus_cleanup(struct i3c_master_controller *master)
+>  		}
+>  	}
+>
+> +	fwnode_depopulate_i3c_bus(master);
+>  	i3c_master_detach_free_devs(master);
+>  }
+>
+> @@ -3353,15 +3356,29 @@ static int fwnode_populate_i3c_bus(struct i3c_master_controller *master)
 >  		return 0;
 >
 >  	fwnode_for_each_available_child_node_scoped(fwnode, child) {
@@ -205,8 +256,10 @@ Reviewed-by: Frank Li <Frank.Li@nxp.com>
 > -			ret = i3c_master_add_acpi_dev(master, child);
 > -		else
 > -			continue;
-> +			if (ret)
+> +			if (ret) {
+> +				fwnode_depopulate_i3c_bus(master);
 > +				return ret;
+> +			}
 >
 > -		if (ret)
 > -			return ret;
@@ -221,12 +274,41 @@ Reviewed-by: Frank Li <Frank.Li@nxp.com>
 > +			of_node_set_flag(to_of_node(child), OF_POPULATED);
 > +		} else if (is_acpi_device_node(child)) {
 > +			ret = i3c_master_add_acpi_dev(master, child);
-> +			if (ret)
+> +			if (ret) {
+> +				fwnode_depopulate_i3c_bus(master);
 > +				return ret;
+> +			}
 > +		}
 >  	}
 >
 >  	/*
+> @@ -3378,6 +3395,26 @@ static int fwnode_populate_i3c_bus(struct i3c_master_controller *master)
+>  	return 0;
+>  }
+>
+> +/*
+> + * Counterpart to fwnode_populate_i3c_bus(): drop the OF_POPULATED claim on
+> + * every OF bus child so a later re-probe of this master, or the legacy I2C
+> + * adapter's of_i2c_register_devices() walk on a different master sharing
+> + * the same of_node, does not find these nodes permanently locked out.
+> + * ACPI-described children were never marked, so they are skipped here too.
+> + */
+> +static void fwnode_depopulate_i3c_bus(struct i3c_master_controller *master)
+> +{
+> +	struct fwnode_handle *fwnode = dev_fwnode(&master->dev);
+> +
+> +	if (!fwnode)
+> +		return;
+> +
+> +	fwnode_for_each_available_child_node_scoped(fwnode, child) {
+> +		if (is_of_node(child))
+> +			of_node_clear_flag(to_of_node(child), OF_POPULATED);
+> +	}
+> +}
+> +
+>  static int i3c_master_i2c_adapter_xfer(struct i2c_adapter *adap,
+>  				       struct i2c_msg *xfers, int nxfers)
+>  {
 >
 > ---
 > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
