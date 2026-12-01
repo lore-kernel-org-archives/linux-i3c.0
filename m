@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56CD606A31A
-	for <linux-i3c@archiver.kernel.org>; Tue,  1 Dec 2026 20:50:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A16E606A33D
+	for <linux-i3c@archiver.kernel.org>; Tue,  1 Dec 2026 21:06:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fG1R5CiM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rCJRwubJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o52w/6fZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=frSFnyw8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,117 +14,121 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EyNElDOxetDhPbLLfDEGM6VyhjUPdnVMGOJUNN5PygY=; b=fG1R5CiM3GvLEd63ICJIgoC6oc
-	ZUPEoQLVhGRR0A80PZOVwr/rO4GxGAhtCG/L+nzqvMZaFiK5g+9bchKeNC2Y9nz2CR5gRcLjj0CDN
-	47EExYnNWLlu2SO0fqscNasi+6QLuHkwJDQMT+rNs8NObW1EB2QT8TGCozE31jsgPMuUkVVnqDUKN
-	J8o6hm/ZWkVWVv7+Bmz/m/L2Yk+vQq9FSH1peDfAIoYmFKug0MdPD6GhTBfingPfkT8Kq0Xwblo/M
-	3Nhm7eYZyjAMrtU4hI4If/Efo8Yj9y6jkWaChOmRVAIrTVApB0Q+Qmwr4hrfxAzuFycboM/SrEcE9
-	3BtctGEQ==;
+	bh=9s9wo9CF4FdHz1MAOkOXEBA8B0nzOINMwrkODuoLaxc=; b=o52w/6fZx0AdrlCTOIzuONSBKG
+	bnzvY5XXZQRYJ9/KDeky8zXAq0Ac3bgBQs3m6CIn2L0Pq9PjHCj3BH0s2d1E4zSKdUPji8a3QYL84
+	QohJBDrpA1y7cn9UqMiu8zWyE9n8p40BIyhNP/VHg5FlCK9MOMsTqOmKX/QNarQ8hw5wP5m7Mu/A5
+	m/dWJEk6FeIcdr7VceVFGmY0AaVmzFwnq02nYGnPdJCOWewD1Ne5vsknHxpg53kgIxoKaojdBy7/s
+	UI9QmihEW3PIo5lIwg/b57UWNdFD3Ny2CRJARrbBtVYv8CXIlH0UbFFbNkp8ws4pQM3cU4ckl0KCp
+	wjdIknvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUny-00000009RJs-1aTo;
-	Tue, 01 Dec 2026 20:50:26 +0000
-Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
+	id 1xYV36-00000009SSN-23Vo;
+	Tue, 01 Dec 2026 21:06:04 +0000
+Received: from mail-westeuropeazon11011017.outbound.protection.outlook.com ([52.101.70.17] helo=AS8PR04CU009.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUnv-00000009RJF-1YpN
+	id 1xYV34-00000009SS2-0C8E
 	for linux-i3c@lists.infradead.org;
-	Tue, 01 Dec 2026 20:50:24 +0000
+	Tue, 01 Dec 2026 21:06:03 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mwqmbNNEg0DUKOJB3yElQGNxDlbUNqyt+MycXx6CmqRlxDv1cimEY2jMEi/P/XVUnsT1oC0aBKp6N3I4D9ScxmMFjZ57FQ0ONeYg7wXaMPlY/k4pQT8mdJFKI+yg52ctIgpwq/4gdmQjAB3R0HAOHJFxigMRulm5jEURXv6JSxrRK8OPuzcmLH7FIsY+jHBbXW/xUIsFOcwoFhlMANGV3NAlHZ8rV4FRWZLQWIV1U0l+z3MFzJF3N+jlV88fqXUWdtQQij+rK4k/dFbCSEuDwN2AIrJizBwFU6x1ZaECWBx3qRAb1btKaCCqY87SIOkPtKQR9sO+tcaaNlTf9VrwLg==
+ b=fAbFfvFgNkNXg123N0RYj65lNcsrfma4F0gS3zaz/81Ooc6alDzML/N48xjqGjgFgHLJs3yNSmFSKLWfTXx5uRWEmNnK+H68dNV5agi0j6aSUlNaERS/eOVv93/MEfMDEzDcsL6cZTup/rcNzC531wXcwZ3IgQxR5Ji8pwfHfkgqXW9ugau8d97dmF/Ynn/G5nL4oqXNhdH+dTm3+teahHPOc73RxllZ9QGcdZk5aLl4KnX8wguHX+OamF8P6UYpP42PICs6a1XEO7PpKoRfAxfmPUUkQOmw7fP+ukTQiaJyy5ywTbU0LgXId8waQzwmv3oD/avhv1Id48ipinjB4w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OVYrYSt+owhnCivO+7CKGz8w3gZPEiw0wsdgaeoKI6E=;
- b=azpvlDhM78ZM/AYNKDisRsgSqKLFnJIv6h46LuL5Gr/cAMLejKxe1cShk/D4ULxxNr9DYCm2TEpY1pd80ajpgP4yIaEA0NhvX6xw7pTR7QSjv+IXyj/kbh+0p7ADMqq8CZur7XkrnEDrXf+H8zrHdn/QxDHTZqfaKB/3IrRwvng2iNHo26R3WQMyIpLPv0rT6JMJjXUYuokrULsdeG3TtY2Hn3Ya77lnkff06B5ufLw6d++ReM89A0BjE+KK2ph/cnq4gFffh/tadt4SSmgs8xD1rzTzjtv5ap9iQlKJg5TNyMbQbCJm9MNhokOIYQ2LxLpGPFJu2v/gFjHPPtxA3Q==
+ bh=/wdjh7aaDI6wv2aYaqs92J5lbuR/eW/tCZclAOjbLD8=;
+ b=qE4fSG1lBVKKJ8WWh1mHugyGh/pJocJiuWj8iNieSN9qgIrMfirmOxry92RdUJxRlnHvmd986RxTLs9XeKoF94UXTgGJ/ZUGUJ36G3UnU4FRfYade9m9KWwuate4/7dYKYIRqddXAZXRlZxrmxu8aARKS91jYx0HLJ5mREJDEhkuNy5MwIrwEHI9hCjLMkACjXKm9kXPMZYZRMEPq+esOC8FTVyczFo+1SyMOxgP3usBL28jOgVMBePu8FEsS9+1TkQq/E1Rb/HP+iUua809TTmGUqvE+2I6TM+6guYyOQ1ouBrjUNOQLTYbfYtmMslqzWAEUqa8ZyZvPvA7yCxZvA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OVYrYSt+owhnCivO+7CKGz8w3gZPEiw0wsdgaeoKI6E=;
- b=rCJRwubJmLGHwsetVLOAs+DDzt84d+lubr7Zx6YEuTtd7AWDzGS22JZB4SeMqSEl3yDL2870DDH74kRnYTG+VzS7KJeP2TRZsEq3IDoVyZqoAsQ9hlv//kfXUoJjWgdQ1rBzDvJm7xBvSgG6r+VB04r/8p4k2IfyGoL0i/SVDpQYX4Prr4IjpTKGZgv8RalfzLgHT6eRzBIkRp0/cJfc837mNj6k5nBi2dMd29jLBYPb47RbO9TCKlljtS3WwfZW/Qq7Wbt+gtVK0ner/JI8ZgQchsKI2E7OfnzKUswmggMtfsqBTyG+I6o5t/e97eSvv2ZpE5Kd3m4o7abUCym0ng==
+ bh=/wdjh7aaDI6wv2aYaqs92J5lbuR/eW/tCZclAOjbLD8=;
+ b=frSFnyw8nukdCxUBD8plAt/5e30Orr8QnNL6o7Wkl3fnBaP/9mxDmHanKb2TEXRT6S34WuaBM4TyzvNPlmU3nQKXmO6kWFq2TKeRbkXioypEqOCI709gOVg3k5XLWU+nmw9zbfDIJULU2puHPYWlzyr40xppGFZpI3oqooLreBwU5BNI8tFjx/op0YMZW4BuMlutSRJ70AnjKln5qHAtCemZPC/SjDm66NLIpR4xlFxfTTCWqYPDQiwyZSK5jFJQYVUvX8Rx7qzb1EM/BVlbL+7fA+tr/mGC1YQnzQr1OwdTZIdY6XLeJNYLHhH/81xv717diaSS8hKLcQWC8v/7HQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA1PR04MB10442.eurprd04.prod.outlook.com (2603:10a6:102:44a::22) with
+ by MA6PR04MB483803.eurprd04.prod.outlook.com (2603:10a6:250:55::24) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 20:50:17 +0000
+ 2026 21:05:57 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 20:50:17 +0000
-Date: Tue, 1 Dec 2026 15:50:12 -0500
+ 21:05:57 +0000
+Date: Tue, 1 Dec 2026 16:05:52 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
-To: Adrian Hunter <adrian.hunter@intel.com>
-Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
-	billy_tsai@aspeedtech.com, linux-i3c@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i3c: mipi-i3c-hci-pci: Skip Intel bus instance whose SCL
- is not muxed
-Message-ID: <aw8zBMAeq0sQ41Qn@lizhi-Precision-Tower-5810>
-References: <20261127072355.26331-1-adrian.hunter@intel.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Lakshay Piplani <lakshay.piplani@nxp.com>,
+	linux-i3c@lists.infradead.org, mfd@lists.linux.dev,
+	Frank.Li@kernel.org,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, lee@kernel.org
+Subject: Re: [PATCH v23 1/5] i3c: hub: Fix downstream address reservations on
+ parent bus
+Message-ID: <aw82sPk1dEN0eDLl@lizhi-Precision-Tower-5810>
+References: <20261129090506.101213-1-lakshay.piplani@nxp.com>
+ <20261129090506.101213-2-lakshay.piplani@nxp.com>
+ <sashiko-outbox-239458@kernel.org>
 Content-Disposition: inline
-In-Reply-To: <20261127072355.26331-1-adrian.hunter@intel.com>
-X-ClientProxiedBy: CPCP307CA0004.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::17)
+In-Reply-To: <sashiko-outbox-239458@kernel.org>
+X-ClientProxiedBy: CPCP307CA0011.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::6)
  To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10442:EE_
-X-MS-Office365-Filtering-Correlation-Id: 06300658-5fcd-4fd0-7d99-08df4fecb47f
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MA6PR04MB483803:EE_
+X-MS-Office365-Filtering-Correlation-Id: b7bd4c77-dc9e-41cc-7099-08df4feee504
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|19092799006|10067099003|56012099006|11063799006|261021123027099003|261021121427099003|261009223027099003|261009221227099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|18002099003|22082099003|6133799003;
-X-Microsoft-Antispam-Message-Info: MoCEN+/MGxvY4rmu9MGRrasG+hMd9iyOU+qqGn/6pS2yUjtKZgmXoKAVaGDTLnGfQ34yCeso+ozr71ctRvtXlPoE8XOPGdM8KHTJtpA6rGkcRWjcGLzK4pjTc2iPltgK21zY4xKvIe0ArPjGEjODLvM7MFodVB47haTYFnMlN0O+lUAjr2x6pboOFiqVt8BAgrJfxgV3R38wkpfx7UkCFi+lCPE3ybTRmNmnNkpdMhsCcjJxxF+b3IhDsj0npRg6KmwT7oz+c2rqbfNJP8SILuWvk3LhEl+QlDMewO+IsoIdZMtAINM1j/8+WbjPQGN3xhE6E0aGn7fCj3Z9GjW7Vi/1oqmY4TD4pr3GSzYI1bdqQDwBUpO8DkNXBXyd+hqdrN0OJTxYPvWvCu9jkFvxhB8UIBZ68Ff+pmF3pT9pjynXE+cIzLg6/ovaH43Sga+2XEJrpGcQb686M7s0ax8xSncvdTE3X6GAygMkQxDMdHctfnVFUYvVeyp3IPU45lCj3JhMJc2jB68cEVgAZEZIH2VHKk1bA3aBgRW4Uw9gdS4YOJ8ixOaOk3Jhu2q9FttR407tfX+7yHCeHmRjyianSFkAAG25uHHxOI2UaF8PryxNQEE7eCEjqzKnW16gp8KETHUuh2aY39lSOaO4kyS9jy7epPwdAfFYZNslRAV74wE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(19092799006)(10067099003)(56012099006)(11063799006)(261021123027099003)(261021121427099003)(261009223027099003)(261009221227099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(6133799003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|1800799024|366016|23010399003|4143699003|261009223027099003|261009223327099003|261009221727099003|261009221227099003|261009220027099003|18002099003|22082099003|10067099003|56012099006|5023799004|261028144727099003|261102123227099003|11063799006|261102130727099003|261022105027099003|261026140227099003|261026121527099003|261022075727099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: 9jpr16ejfaH61Gt4AV2U8kmZioxmvX5+JJndxX/+bOszN5GKQIlxT+nc3Qx9RZbd8l/3BynELyInzN+tRbmQ0v5Tm7dk6RyiTmvj50iKMHcWNK/AmzRe2MnLKGI3RXUQQYW7Za1sp2Ajmc1Fy0+dnRWiYt2BKYql/0K6ZK78L57gDR1Svh+SKs7vQgdMfAR08LXw50sIjYUbC3QFsoZSRGIq4k9OIALxU8DpW+3kCMXLgOK54sIEJhMKMNG0MqOVmWbiAPcRCfQSEMsfb7vdvnsgDSuXddnKvUuzgibhQHStZFwsfMHmKGs49npEtzp82ZDBAAaY9wsx//ACesOZFqCGxUPvn9OB+839Bc2B0VhjKCPsREziHm3FEAgZK48siHz0VxwljlRHJq+s1VAHhFYFM6tz0gSLqij8Oak5TzOVBMAghFtXPu95rahPGYbHyxKjM/IrgibiabUVtHprNbH2glUQX+P9Tr0tFNEj8hfABNkLD8JfHbCRgLx4cvkF8FtKZ66k3p6IsKeluem28fTnSe7OtPperx5OU+nmzkVoHNA8QOhSN9NGa2DPVyqzekw2AE9ZbjP7BrQTbQsjWbFvHhGNoGliMGwxAbDmwkE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(1800799024)(366016)(23010399003)(4143699003)(261009223027099003)(261009223327099003)(261009221727099003)(261009221227099003)(261009220027099003)(18002099003)(22082099003)(10067099003)(56012099006)(5023799004)(261028144727099003)(261102123227099003)(11063799006)(261102130727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261022075727099003)(261021121427099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?kf5DaRXKMJfLLRqoQSv/kfrTSi+1IGEGeMPpkmZLc6FYjFTmqAWK45+J0hv+?=
- =?us-ascii?Q?+yi0L2rI25HgX20mF6y1K8hthCmi97YtT3zH/6j6WJz8wh1ddMidfqFFmGP8?=
- =?us-ascii?Q?/OP4wOe1uQL1c0Ow05m59sfPhR2Ma2h+BhmQmtHt1uCMqwfRubIuZJjZVRh8?=
- =?us-ascii?Q?y9i4RBkYATUORfyowcEOor6EVHIfmlcac87LwgMVI7D9JjBQ6E1Qcqq0w5sF?=
- =?us-ascii?Q?0+xd8t8ozO/cTJ+tqBi6BlTl4A7we2gYGd+HIdms9cO910K1oatnKSbkxudS?=
- =?us-ascii?Q?hWPQ4vh/A7gE/PxQiDceC6bS2cpgfkPHqgkyVirKsOB+wkiMM1MO/Y83PXmd?=
- =?us-ascii?Q?yy+ZUnajX40qLx/SDDTzWbQY3LLuKUn+dQNB0NzbkS6Sad8MKFyc5SvSiWpC?=
- =?us-ascii?Q?ev+bT2C2jQuWLPrBY84B27NLanpzRyBnF9fOykvJwkz+aZrc5Yx3h2hq82QC?=
- =?us-ascii?Q?pJUn/b1Ye2+HykH5xd/mh8drcGeC3dr77eUh1y767jsbN3CP3/Tw0oIBkfE9?=
- =?us-ascii?Q?Cx5Wd+oDJxbuDhAWXCBFNCTs9LSois7l31yqsJc1xknXAI1TjerdFeCux0pO?=
- =?us-ascii?Q?reWEvUFdOCrUyTedpvXY4CRourJU0G2WMnG8CBoeAv0eTM184lPQDzWhNyN4?=
- =?us-ascii?Q?gp/oIdaU+PsP8nD3ieIYhgkbyzd9mKVSl815CKzd69Cw2r/QOEcgLaGTdujd?=
- =?us-ascii?Q?0vl5ewqEFI+3C9moVT8x4ADj/5R/9jWsYlwuqUilGNEN6G8OBoJC6k4OmcM2?=
- =?us-ascii?Q?5X7/gd+EmlKT5Sl1te1wUhdJEOuldsDYF754uAwwAWhd+vR+l5a8QRtvJY6i?=
- =?us-ascii?Q?Z2HG6Ds0l1v5ixW9h71BygtGBZBtlA777nhIZIK0KeL44UPgC0FaGBLIdRF4?=
- =?us-ascii?Q?9vhAs0L7gYyOwpXJ9u98z6Yi3H6b27vyMskvC87GgSEmSU0VMar5MG8ofSGm?=
- =?us-ascii?Q?DUU+bGoP9YJpa5sqsiyyvr7SyM4TKCv0LhOyRLLQxSSz0E+QM0mIjdDmQVBm?=
- =?us-ascii?Q?kGY+ovXYCCXOGaWCYqpRKPpn3zuBbA0SNyNE4ydzwRnPQdFm5w8+5fisbrji?=
- =?us-ascii?Q?Y+30Kc+89DxJLnaxBcwvGWdMdqfFxjJ2ZIkdnMuB9G/B3ZfGMnHyD1uaCmKi?=
- =?us-ascii?Q?OKnlR0FIvgB5QMnE6CYQJ60fcOInAQjn2fta4aW38g+zfldPnzWUoCesq23r?=
- =?us-ascii?Q?6yyTl9qvhiKSLKFWh0VC8H1zDAO6VjVQd2Aqk19Iq5aSU46/LjyQ+OOX4dJK?=
- =?us-ascii?Q?CEbo7bsRLQ+qKX0NAyYUcyDMvJrCFR1XDshAhv8VgQZlFoM+MrVFIaEMYbGD?=
- =?us-ascii?Q?pL94bAxaFShHUS85ZUi/c0FPDwTy9/EGkzEg4wGavf5Vq4Iwr3MXPRwXQagw?=
- =?us-ascii?Q?jJeS6QDASiaW2WFEaAhdVRCq4ZKpYXPxqO/Zxja6obb8ZnEPDkpcsu6hsvcJ?=
- =?us-ascii?Q?RGHh+shYJexaOIQEmcWxXjpfpy4oWlYvzGEBsXwXNlvAnwLIOw2JGdQxGgRZ?=
- =?us-ascii?Q?jzK6zTZIyc+4J3aCspBwzBg0OAaZBuSTEHxFIapO6BJ+Nqjux+jsXtj6wifz?=
- =?us-ascii?Q?J2fmJN+q5ct+RLVeE8X5ZF+5QRtsvm3nRh/3T84C1Rfx2gUlQEbbhegGP9Ui?=
- =?us-ascii?Q?S1lRxXfK1g/1oIBkACQnvUa7BFJ+nZOFc93+62z3KQAesC1SM6sbf+q6WpKS?=
- =?us-ascii?Q?cLTxu4w7zX8AlFZLc2aHFAKvVevS7InpK1OH3udFcE7tVdfOxpLo/29J9Oxb?=
- =?us-ascii?Q?sunQZElzLKwoZSnS7wxTET14+cqgn/DiTGLdMM86Q7SJnbmBNhfX?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?xjwbmwQcCGA6JrWhCO/rhRTPboO8sJNfFAt6+DYRfqh3XQJxGVhfDeWnAG?=
+ =?iso-8859-1?Q?KfVhR96P2OxjaSGirlKtwIysxvKiX91ezC2mY8y+bIm9yEu92ffHqd2WgC?=
+ =?iso-8859-1?Q?gvnG7c52wEEFNkrAbNEa5NidWwY8NbbX1mD7kwaojtReVQw/0cjtIa5U1B?=
+ =?iso-8859-1?Q?yj7OO95mx7pMJF40Z85M7QkfXBcvHJz/jpu9kKXgUMKxYY47ROvV6Dv04b?=
+ =?iso-8859-1?Q?onuAiksCBirDp2tj2c07EN0ixoblX9FoSPZ6w/sPlbCBTwFfwbS+ufbG82?=
+ =?iso-8859-1?Q?/LrJnNnPn9EErZOAarpCuY7vwTxFHqv/q0Iw8cCeepLYtuN4s7w0BiqUus?=
+ =?iso-8859-1?Q?MCpRV/TIlP92lolebudbvHkwPmU2g9xRGDUQjL5M40IxcTIgp9TJCAqIfg?=
+ =?iso-8859-1?Q?Kh1Yxc2Waqm8dULNei8dvqHDiveM/Cg3WoNOqgNYgjcy7yLgLg2gEi8FJw?=
+ =?iso-8859-1?Q?NaUw/TaGZrp2t4xDItOECjWFCgK8fzBoIxL3nYHRjTS02r9M6xa/zLeBzX?=
+ =?iso-8859-1?Q?hsgtYLStZkzdJBZBC/Py7SpxaBLeatn8Xm9YwXEdxDAf5O7rCQpnHHNW+l?=
+ =?iso-8859-1?Q?q1rWA7bTlsXawK5FWfLdp0qHP+F8Pj1Xg4K5DFhcnUiZ2IUOU2uYKq7J3T?=
+ =?iso-8859-1?Q?vEsLNnuBK5pAAeJ9Cqf86AeBnKnk8907TJqijUTpyhivErwPALt2rhUiYf?=
+ =?iso-8859-1?Q?qMWlikNKdVzuhtgvr2MpSULgikef7CQqjkLH4aLAbQLvuP5leGDPN3NUOk?=
+ =?iso-8859-1?Q?NTbNNPi38hFYis8F92kv2J694bHYvDxkRRaIeNKWRaTXQv2il8Z1PdlQGK?=
+ =?iso-8859-1?Q?ppzroOIU3pqtieSsWGQCpc2TY4XMu9w7TCTU/8DJu1kJ1LPZP4Ud4IH4is?=
+ =?iso-8859-1?Q?6sYo9ngIhy4GHavO15mCmIyQFarMBl9j7QpbP8kJG+XYsj4/DGpZBL/HDC?=
+ =?iso-8859-1?Q?bns6zonkoHLiQl9Y51b0b/qR/g41pvdUmjv9taQ+1X6yVbhQGB4it9ZePn?=
+ =?iso-8859-1?Q?ujlWnehpYzOKQR1Cmc2X6owmiI6pR14FgNgkGj/b0Jc/qRySwOsO4XRHRw?=
+ =?iso-8859-1?Q?uanGXfEmSMCJe+UHoWvL7EKE/16WHB0UIkiIy+tofmR42iEdXBydBhVQuV?=
+ =?iso-8859-1?Q?KWfQccPKd+Tflrc6HLMdJTomKJCQ/8xKk1CnpNrQ0aQqHsGGA6i5HgJRjI?=
+ =?iso-8859-1?Q?N3IiySbHiOftmO7T4VBeqmIdsiWwH+r2ygifcJNUwI7w7ZoP/6tfLnMvvl?=
+ =?iso-8859-1?Q?2R7hh0fCiMxLxXKqHeRhJRjy2s6Tzg0mACYJev17PomNAjZLPnTLYMmqds?=
+ =?iso-8859-1?Q?Gl0u7jFN6688elQCYVxYVw5hwKZwaVKMz68eqUKtp7LGeWILnB1c4VMt7f?=
+ =?iso-8859-1?Q?2aHZXgcLQkW3/N2sq9q1HqM2adlPSkxTUOOT81R/EjQOHtZfNEMWEtCc/H?=
+ =?iso-8859-1?Q?0b9p+uqv4DdAYru7/8tqzotygxOKzFp/xHwtGptTf1wZReyYmp+n+0UVni?=
+ =?iso-8859-1?Q?9pxEF5mKvImg2BSF+SBzsBIv5OI9OWWV70jpngodgkp/EnhnIyXbKPLA7b?=
+ =?iso-8859-1?Q?qh6pntwJg4JnoxNnQaI0HyDep41xrC+LyJYMw/gEsFKAL9+MJZkfTRAHHX?=
+ =?iso-8859-1?Q?Uy9+zNEID8oKDnE2gI1H/VlH6mxv3eI8kOgjUzCDaQVW4fwEVaeZpehDi3?=
+ =?iso-8859-1?Q?fVlzqHt5zTcJazI2SYd0KBHmIuErbtEgmI8wMp3XX5rL692sYrX/GFzUuc?=
+ =?iso-8859-1?Q?4Ay+vKFnU3x9+UzzraBCymmr4nRsUO0tB6HD/P4N4f1y1fZGl0iNDeGAtd?=
+ =?iso-8859-1?Q?n1ui2yxDuAyqWgY8oTf1KoL4NN9VrfNtexl7s5uwrsN2x3mjif/J?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06300658-5fcd-4fd0-7d99-08df4fecb47f
+X-MS-Exchange-CrossTenant-Network-Message-Id: b7bd4c77-dc9e-41cc-7099-08df4feee504
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:50:16.9806
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 21:05:57.3756
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: E+R1r4TMSAAs1pHtcblRfLhpqgPiTdUu1sPD/6pZizwchLF2rRunbQ8qF2boPXYxDgDYwg/QcRYgodqtlliyjcjdt7ybtChJvEOjSZhnlj19lguBo1W9nOjJ2gwPdDhF
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10442
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3CSiDSlOzuKAlBTBpZbdzYlOMQR6Tb0dP9jldRZZdm5bCcSmsewWgAcIiO1WgZ7waCWgXBes1QiOjiymVGzkn/XpJpYSaPeVtcTqisoedM/16XUrNod5FsjfuF1g0D2T
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA6PR04MB483803
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_125023_446688_88FD9C5C 
-X-CRM114-Status: GOOD (  29.66  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261201_130602_112370_C3C2DF77 
+X-CRM114-Status: GOOD (  34.16  )
+X-Spam-Score: -1.7 (-)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -134,129 +138,247 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 09:23:55AM +0200, Adrian Hunter wrote:
-> Intel LPSS I3C PCI functions may expose a second bus instance even when
-> it is not pinned out on the platform.  When the instance's SCL pad is not
-> muxed to the controller, the mipi-i3c-hci driver still creates a device
-> for it and probe eventually fails:
->
->   i3c intel-lpss-i3c.1: i3c_hci_process_xfer: timeout error
->   mipi-i3c-hci intel-lpss-i3c.1: probe with driver mipi-i3c-hci failed with error -110
->
-> The controller's SCL input is a clock loopback.  If the SCL pad is not
-> muxed to the controller, the loopback input stays low, so the controller
-> has no clock to sample the bus with and the first CCC transfer times out.
->
-> This condition can be detected from the HCI Debug extended capability.
-> After reset, the PRESENT_STATE_DEBUG register reports
-> SCL_LINE_SIGNAL_LEVEL before the bus is enabled, and it reads low for an
-> instance whose SCL pad is not muxed.
->
-> Firmware does not describe which instances are pinned out, and MIPI
-> DisCo provides no property for it.  Detect an unconnected second instance
-> from the hardware instead by checking SCL_LINE_SIGNAL_LEVEL after reset.
-> If the second instance reports SCL low, do not create a device for it.
->
-> Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
-> ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  .../master/mipi-i3c-hci/mipi-i3c-hci-pci.c    | 32 +++++++++++++++++--
->  1 file changed, 30 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/mipi-i3c-hci-pci.c b/drivers/i3c/master/mipi-i3c-hci/mipi-i3c-hci-pci.c
-> index 78fa42b2dc94..ea3e14c65313 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/mipi-i3c-hci-pci.c
-> +++ b/drivers/i3c/master/mipi-i3c-hci/mipi-i3c-hci-pci.c
-> @@ -39,6 +39,7 @@ struct mipi_i3c_hci_pci {
->  	void __iomem *base;
->  	const struct mipi_i3c_hci_pci_info *info;
->  	struct mipi_i3c_hci_pci_instance instance[INST_MAX];
-> +	int instance_count;
->  	void *private;
->  };
->
-> @@ -163,6 +164,29 @@ static void intel_reset(void __iomem *priv)
->  	writel(INTEL_RESETS_RESET, priv + INTEL_RESETS);
->  }
->
-> +#define INTEL_PRESENT_STATE_DEBUG	0x24c
-> +#define INTEL_SCL_LINE_SIGNAL_LEVEL	BIT(0)
-> +
-> +/*
-> + * BIOS enables the PCI function only if the 1st instance is enabled, but the
-> + * 2nd instance may not be pinned out, in which case its probe times out.
-> + */
-> +static void intel_check_2nd_instance(struct mipi_i3c_hci_pci *hci)
-> +{
-> +	for (int i = 1; i < hci->instance_count; i++) {
-> +		void __iomem *base = hci->base + hci->info->instance_offset[i];
-> +		u32 st = readl(base + INTEL_PRESENT_STATE_DEBUG);
-> +
-> +		/* Reads the SCL clock loopback, which is held low if SCL is not muxed */
-> +		if (!(st & INTEL_SCL_LINE_SIGNAL_LEVEL)) {
-> +			hci->instance_count = i;
-> +			dev_notice(&hci->pci->dev, "%s.%d: SCL not connected, skipping\n",
-> +				   hci->info->name, hci->info->id[i]);
-> +			break;
-> +		}
-> +	}
-> +}
-> +
->  static int intel_i3c_init(struct mipi_i3c_hci_pci *hci)
->  {
->  	struct intel_host *host = devm_kzalloc_obj(&hci->pci->dev, *host);
-> @@ -181,6 +205,8 @@ static int intel_i3c_init(struct mipi_i3c_hci_pci *hci)
->
->  	intel_reset(priv);
->
-> +	intel_check_2nd_instance(hci);
-> +
->  	intel_ltr_expose(&hci->pci->dev);
->  	intel_add_debugfs(hci);
->
-> @@ -402,14 +428,14 @@ static void mipi_i3c_hci_pci_setup_cell(struct mipi_i3c_hci_pci *hci, int idx,
->  	cell->resources = &data->res;
->  }
->
-> -#define mipi_i3c_hci_pci_alloc(h, x) kzalloc_objs(*(x), (h)->info->instance_count)
-> +#define mipi_i3c_hci_pci_alloc(h, x) kzalloc_objs(*(x), (h)->instance_count)
->
->  static int mipi_i3c_hci_pci_add_instances(struct mipi_i3c_hci_pci *hci)
->  {
->  	struct mipi_i3c_hci_pci_cell_data *data __free(kfree) = mipi_i3c_hci_pci_alloc(hci, data);
->  	struct mfd_cell *cells __free(kfree) = mipi_i3c_hci_pci_alloc(hci, cells);
->  	int irq = pci_irq_vector(hci->pci, 0);
-> -	int nr = hci->info->instance_count;
-> +	int nr = hci->instance_count;
->
->  	if (!cells || !data)
->  		return -ENOMEM;
-> @@ -450,6 +476,8 @@ static int mipi_i3c_hci_pci_probe(struct pci_dev *pci,
->
->  	hci->info = (const struct mipi_i3c_hci_pci_info *)id->driver_data;
->
-> +	hci->instance_count = hci->info->instance_count;
-> +
->  	ret = hci->info->init ? hci->info->init(hci) : 0;
->  	if (ret)
->  		return ret;
+On Sun, Nov 29, 2026 at 09:27:58AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] i3c: hub: downstream ENTDAA devices miss boardinfo and SETNEWDA
+>   on parent
+> - [Medium] i3c: hub: missing address reservation propagation across
+>   stacked hubs
+> - [Medium] i3c: hub: missing DT desired-address and error reservation
+>   for SETAASA
+> - [Medium] i3c: hub: premature parent_desc.info update in
+>   i3c_hub_reattach_i3c_dev()
 > --
-> 2.53.0
 >
+> commit 811648d9836d42759991dbf59e7ab462b264a3bb
+> Author: Lakshay Piplani <lakshay.piplani@nxp.com>
+>
+> i3c: hub: Fix downstream address reservations on parent bus
+>
+> This commit tracks parent bus address reservations per downstream I3C
+> device using I3C_ADDR_SLOT_RSVD and marks DT-assigned downstream addresses
+> as desired on the parent bus with a new i3c_bus_set_addr_slot_desired()
+> helper.
+>
+> > diff --git a/drivers/i3c/hub.c b/drivers/i3c/hub.c
+> > index 5390287680844..c05881895be05 100644
+> > --- a/drivers/i3c/hub.c
+> > +++ b/drivers/i3c/hub.c
+> [ ... ]
+> > @@ -164,26 +234,70 @@ static int i3c_hub_attach_i3c_dev(struct i3c_dev_=
+desc *dev)
+> >  	data->parent_desc.common.master =3D parent;
+> >  	data->parent_desc.info =3D dev->info;
+> >
+> > +	/*
+> > +	 * An existing dynamic address stays in use; otherwise the core is ab=
+out
+> > +	 * to apply init_dyn_addr, which for SETAASA is the static address.
+> > +	 */
+> > +	addr =3D dev->info.dyn_addr;
+> > +	if (!addr && dev->boardinfo)
+> > +		addr =3D dev->boardinfo->init_dyn_addr;
+>
+> [Severity: Medium]
+> In a stacked hub topology, does this skip reserving init_dyn_addr on
+> ancestor buses before SETDASA or SETAASA is sent?
 
--- 
+We can skip stacked hub topology now.
+
+>
+> When i3c_master_early_i3c_dev_add() attaches a static-address device on a
+> child hub, dev->info.dyn_addr is still 0 and the target address comes from
+> dev->boardinfo->init_dyn_addr.  Because data->parent_desc.boardinfo is
+> left NULL, the parent hub's i3c_hub_attach_i3c_dev(&data->parent_desc)
+> computes addr =3D=3D 0 and does not claim the address on the physical roo=
+t bus
+> before the command goes on the wire.  Similarly,
+> i3c_hub_reserve_parent_addrslots_from_dt() only marks desired addresses on
+> the immediate hubc->parent->bus rather than propagating them up to the
+> root parent bus where DAA runs.
+>
+> > +
+> >  	i3c_bus_maintenance_lock(&parent->bus);
+> > +	if (addr) {
+> > +		ret =3D i3c_hub_claim_parent_addr(parent, addr);
+> > +		if (ret) {
+> > +			i3c_bus_maintenance_unlock(&parent->bus);
+> > +			dev_err(&controller->dev,
+> > +				"address 0x%02x is already in use on the parent bus\n",
+> > +				addr);
+> > +			goto err_free_data;
+> > +		}
+> > +	}
+> > +
+> >  	ret =3D i3c_master_attach_i3c_dev_controller_locked(&data->parent_des=
+c);
+> > -	i3c_bus_maintenance_unlock(&parent->bus);
+> >  	if (ret) {
+> > -		mutex_destroy(&data->parent_desc.ibi_lock);
+> > -		kfree(data);
+> > -		return ret;
+> > +		/* Nothing was sent yet, so the address is still unused. */
+> > +		if (addr)
+> > +			i3c_hub_release_parent_addr(parent, addr);
+
+DT reserved address should happen at scan dts, not at add dev phase. So
+needn't release reserved util i3c bus driver remove/unbind.
+
+> > +		i3c_bus_maintenance_unlock(&parent->bus);
+> > +		goto err_free_data;
+> >  	}
+>
+> [Severity: Medium]
+> If attaching or reattaching a SETAASA device fails during
+> i3c_master_early_i3c_dev_add(), is it safe to release addr on parent->bus?
+>
+> i3c_master_bus_init() still broadcasts SETAASA on the virtual controller's
+> port, so the target hardware will adopt its static address as its dynamic
+> address on the shared physical bus.  i3c_master_early_i3c_dev_add() marks
+> boardinfo->static_addr as I3C_ADDR_SLOT_RSVD on the virtual controller's
+> master->bus for that reason, but releasing it here (or in
+> i3c_hub_detach_i3c_dev() when reattach fails) leaves the slot free on
+> parent->bus for parent DAA to hand to another device.
+>
+> Also, in i3c_hub_reserve_parent_addrslots_from_dt(), SETAASA devices in DT
+> typically omit assigned-address because i3c_master_add_i3c_boardinfo()
+> sets init_dyn_addr from static_addr (reg[0]), so skipping child nodes
+> without assigned-address leaves SETAASA static addresses unmarked on
+> parent->bus before earlier ports run DAA.
+>
+> [ ... ]
+> > @@ -209,6 +323,32 @@ static int i3c_hub_reattach_i3c_dev(struct i3c_dev=
+_desc *dev,
+> >  	 */
+> >  	i3c_bus_maintenance_lock(&parent->bus);
+> >  	data->parent_desc.info =3D dev->info;
+> > +
+> > +	new_addr =3D dev->info.dyn_addr;
+> > +	if (new_addr !=3D data->parent_addr) {
+> > +		if (new_addr)
+> > +			claim_ret =3D i3c_hub_claim_parent_addr(parent, new_addr);
+> > +
+> > +		if (claim_ret) {
+> > +			/*
+> > +			 * The device already answers at new_addr, which is in
+> > +			 * use on the parent bus. Keep the reservation of the
+> > +			 * old address and report the conflict.
+> > +			 */
+> > +			dev_err(&parent->dev,
+> > +				"downstream device %llx moved to in-use parent address 0x%02x (%d)=
+\n",
+> > +				dev->info.pid, new_addr, claim_ret);
+> > +			i3c_bus_maintenance_unlock(&parent->bus);
+> > +
+> > +			return claim_ret;
+> > +		}
+> > +
+> > +		/* Release the old address after reserving the new one. */
+> > +		if (data->parent_addr)
+> > +			i3c_hub_release_parent_addr(parent, data->parent_addr);
+> > +		data->parent_addr =3D new_addr;
+> > +	}
+> > +
+> >  	ret =3D i3c_master_reattach_i3c_dev_controller_locked(&data->parent_d=
+esc,
+> >  							    old_dyn_addr);
+> >  	i3c_bus_maintenance_unlock(&parent->bus);
+>
+> [Severity: Medium]
+> Does updating data->parent_desc.info before i3c_hub_claim_parent_addr()
+> corrupt the parent controller's device state when claiming new_addr fails?
+>
+> When i3c_hub_claim_parent_addr() returns -EBUSY, the parent controller is
+> never reattached to new_addr, yet data->parent_desc.info.dyn_addr has
+> already been overwritten with new_addr.  When the caller unwinds via
+> i3c_hub_detach_i3c_dev(), i3c_master_detach_i3c_dev_controller_locked()
+> passes data->parent_desc with new_addr to parent->ops->detach_i3c_dev(),
+> which in drivers keyed by dev->info.dyn_addr (such as
+> adi_i3c_master_detach_i3c_dev()) detaches the existing parent-bus device
+> at new_addr in hardware instead of the failed device's old address.
+> Likewise, if i3c_master_reattach_i3c_dev_controller_locked() fails,
+> data->parent_desc.info and data->parent_addr are not rolled back.
+>
+> [ ... ]
+> > @@ -780,6 +937,13 @@ EXPORT_SYMBOL_GPL(i3c_hub_init);
+> >   * would also require tracking ownership of these reservations and rel=
+easing
+> >   * them when a hub is removed.
+> >   *
+> > + * Downstream devices with static addresses are configured by their
+> > + * virtual controllers using the corresponding Device Tree entries.
+> > + * ENTDAA discovery and boardinfo matching are handled by the parent
+> > + * controller to simplify address management. For ENTDAA-only devices,
+> > + * marking an address as desired keeps it unavailable during the first
+> > + * pass of the parent address allocator.
+> > + *
+> >   * Return: 0 on success, or a negative error code.
+> >   */
+> >  int i3c_hub_reserve_parent_addrslots_from_dt(struct i3c_hub_controller=
+ *hubc,
+> > @@ -816,9 +980,8 @@ int i3c_hub_reserve_parent_addrslots_from_dt(struct=
+ i3c_hub_controller *hubc,
+> >  		status =3D i3c_bus_get_addr_slot_status(&parent->bus,
+> >  						      assigned_addr);
+> >  		if (status =3D=3D I3C_ADDR_SLOT_FREE)
+> > -			i3c_bus_set_addr_slot_status(&parent->bus,
+> > -						     assigned_addr,
+> > -						     I3C_ADDR_SLOT_I3C_DEV);
+> > +			i3c_bus_set_addr_slot_desired(&parent->bus,
+> > +						      assigned_addr);
+> >  		i3c_bus_maintenance_unlock(&parent->bus);
+> >  	}
+> >  	return 0;
+>
+> [Severity: High]
+> How does the parent controller match boardinfo or assign assigned_addr for
+> downstream ENTDAA devices?
+>
+> fwnode_populate_i3c_bus() populates the target-port DT child nodes onto
+> the virtual hub controller's boardinfo.i3c list, not parent->boardinfo.i3=
+c.
+> When i3c_hub_do_daa() calls i3c_master_do_daa(parent), the parent address
+> allocator skips assigned_addr during pass 1 because it is marked
+> I3C_ADDR_SLOT_EXT_DESIRED and hands the device a temporary address, after
+> which __i3c_master_add_i3c_dev_locked(parent, ...) looks up boardinfo via
+> i3c_master_attach_boardinfo():
+>
+> drivers/i3c/master.c:i3c_master_attach_boardinfo() {
+> 	struct i3c_master_controller *master =3D i3cdev->common.master;
+> 	struct i3c_dev_boardinfo *i3cboardinfo;
+>
+> 	list_for_each_entry(i3cboardinfo, &master->boardinfo.i3c, node) {
+>     ...
+> }
+>
+> Because master is parent, i3c_master_attach_boardinfo() never sees the
+> virtual controller's boardinfo list.  newdev->boardinfo remains NULL, so
+> __i3c_master_add_i3c_dev_locked() never issues SETNEWDA to switch the
+> device to assigned_addr and registers the device on the parent bus without
+> its DT node.
+
+This is problem.
+
+Frank
+
+>
+> --
+> Sashiko AI review =B7 https://sashiko.dev/#/patchset/20261129090506.10121=
+3-1-lakshay.piplani@nxp.com?part=3D1
+
+-- =
+
 linux-i3c mailing list
 linux-i3c@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-i3c
