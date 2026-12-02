@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DCF606A322
-	for <linux-i3c@archiver.kernel.org>; Wed,  2 Dec 2026 22:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F8D606A322
+	for <linux-i3c@archiver.kernel.org>; Wed,  2 Dec 2026 22:06:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xlP0sX39;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VAdbpB85
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1g/IomQm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yxxV4AAr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,58 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ewtohe+zuBr4bJIn3fPq/0J41YPcikl5LEsm396Ke2g=; b=xlP0sX3930C1UFaYmzX7pqJGHS
-	0KBgW86Fx9CXF+T8RDRVNxhaDr5xV48cUdCSVKNHkAVMbhZA12fDSmxno9L+T31ZpEYj8iUSxcqCR
-	jZZT5Ue5qyfLV3B01rRp26HXILQ61ztR/a6uUFHs9eStDxto18xrjWw146MIckmHOQVleaV/0NRQI
-	ow92SQoOjFskVWbTYT76fufsIu/E0p3477mxYIccXFq0HcJSoxlVhq0XDwoeU2T0ckkc3IrRgQ0Yo
-	GX5qBN/CkLwFrDRkbmoDYMX1Mxdl06rmeg0srQYCTwn805CjOV4l2XwFwM4AHOoDM6EglSafpPZ6Z
-	EcodJrMg==;
+	bh=BoUbpwBt+SrJ010rhUfL2QR3dkAWCckmzoUAbbfte40=; b=1g/IomQmkTYH0/a9B5bmQZn3OE
+	IH7Rj1QzvamcCAarQXgsaFEFvEtLIdM7NnvwYI7iSfGgYeQXip6PyjlhocxoR465xpdvdF1S/gDRb
+	WbfXxlWkRTY3dq62bVWBrwcK7j+HijqVgmf/9nF4Jt9vYBt7jSGy9wfCPjivwdIQT41YfuQxWOHah
+	UrzSUW56SI6GTiObDMeg74AYww17yfE4OPhuK5jynvMmBE0mClGRj2Fdh1knU+XryobPC3m9d33eh
+	Xsv3QnaBwEWX3tatpMS5zVEwcFxrqi18KgRGRVN8CZsQK+QW/sPADmL8Bi2wcGnJqTePzRDVwB9VI
+	EV9EYwww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsSA-0000000Cu7R-0pN4;
-	Wed, 02 Dec 2026 22:05:30 +0000
+	id 1xYsTG-0000000CuH7-3fHH;
+	Wed, 02 Dec 2026 22:06:38 +0000
 Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsS6-0000000Cu76-15cU
+	id 1xYsTD-0000000CuFy-290y
 	for linux-i3c@lists.infradead.org;
-	Wed, 02 Dec 2026 22:05:30 +0000
+	Wed, 02 Dec 2026 22:06:38 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 884911A18F6;
-	Wed,  2 Dec 2026 22:05:24 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id B6FCC1A18F6;
+	Wed,  2 Dec 2026 22:06:33 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 475F06075F;
-	Wed,  2 Dec 2026 22:05:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5A3D211EA1DF4;
-	Wed, 02 Dec 2026 23:05:17 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8AE956075F;
+	Wed,  2 Dec 2026 22:06:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5094411EA1DFD;
+	Wed, 02 Dec 2026 23:06:31 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796249119; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=7LjW2eNkJoGtO0loXeSE7x9hTDj60pirc4CXESs/ZUw=;
-	b=VAdbpB85Ppl5vXUpd44YAcMO3gi+0wfdASpCm3xY7/DSLyOMkmRdFZDphOu0r8qVFufw1n
-	FrMGCxCVCCKDQHArt4FWQR7y97qnHzrKO4KHQIB9VQ0o2X1Nd9IWYL8tQiKVnffD+vVzzh
-	QyuehaqrL2wDwPwrAz2rBch784ey8L0CFmPUaVVU357GDVMmkXZ59nvPGbDxibHR7x4OHV
-	knYTaQFbZTxvLFVI9KpDzVAvgPred7qQ8S5l6hbBNHQUAFru857QE8cTPF9tLTvjDZ7Sfp
-	2SjujDgRfPqgmlRLhhTzko7vQLNsBDqC//HsQwY+o8hOy37ayxxEgVrPnqUxsA==
-Date: Wed, 2 Dec 2026 23:05:17 +0100
+	t=1796249193; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=Q5oL9ycLk7sa7tt1JjAkVn6QMvPkDUnE7l/8otVHzow=;
+	b=yxxV4AArGnVsQfBACQoOJ3LPMmFQoSAZsa2GmhomdcAUrnPexqZhioEvedfCXGJrrKhpwk
+	jBafOfmbRADonw+4SHN4ar0n9Y+OImkQqVseZaNjJVFTTo/39gW9Dt1w3UQ/Kbqxf4sCBP
+	NQqZIW9RuBPRx1A/7tIXX7uhhsB2TVFp8quMcoONAn728UevFQywxPfVrmOyvHqj5ot1mb
+	VVxz78QnJyqWknMZIe6/fstUCX4PJ03c+VcZASN0s2fc2SbHmOYVw2VRDbD2LXjbhEEzYW
+	/5FmxXFHhG859btRy8iU+4wAogqhw0ws5UevQ3QZBVd6Nedc+QV97NX1Tzh7/w==
+Date: Wed, 2 Dec 2026 23:06:31 +0100
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Shubham Patil <shubhamsanjay.patil@amd.com>
-Cc: Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>,
-	linux-i3c@lists.infradead.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, meaganlloyd@linux.microsoft.com,
-	git@amd.com
-Subject: Re: [PATCH v3 0/3] i3c: account for controller transfer limits
-Message-ID: <179624910432.687852.5466388686639944728.b4-ty@b4>
-References: <20261124060651.1987454-1-shubhamsanjay.patil@amd.com>
+To: Maoyi Xie <maoyixie.tju@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Jeremy Kerr <jk@codeconstruct.com.au>,
+	linux-i3c@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] i3c: dw: check the response TID against the
+ command count
+Message-ID: <179624918060.688448.11470270430537557357.b4-ty@b4>
+References: <20261124081839.3890375-1-maoyixie.tju@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261124060651.1987454-1-shubhamsanjay.patil@amd.com>
+In-Reply-To: <20261124081839.3890375-1-maoyixie.tju@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_140528_835262_A7DE23B7 
-X-CRM114-Status: UNSURE (   8.61  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261202_140636_763414_91C71941 
+X-CRM114-Status: GOOD (  10.66  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,28 +82,23 @@ X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 24 Nov 2026 11:36:48 +0530, Shubham Patil wrote:
-> Targets advertise MRL and MWL, but these values do not account for smaller controller transmit and receive buffers. This can cause client drivers such as mctp-i3c to request transfers that the controller must reject.
-> 
-> Add controller transfer limits to the I3C core, publish the independent DesignWare transmit and receive buffer depths, and make mctp-i3c use the effective target/controller limits.
-> 
->  Changes in v3:
->   - Rename controller limit fields to max_tx_bytes/max_rx_bytes.
->   - Use FIELD_GET() and a u32 variable for the RX capability register.
->   - Use sizeof(u32) to convert FIFO depths to bytes.
->   - Add the DesignWare databook reference for RX_BUF_SIZE.
->   - Shorten patch 1's commit message and update patch 3's subject prefix.
+On Tue, 24 Nov 2026 16:18:38 +0800, Maoyi Xie wrote:
+> dw_i3c_master_end_xfer_locked() uses the 4-bit TID of each response as
+> an index into xfer->cmds[] without a check. For a TID at or above
+> xfer->ncmds, the stores to cmd->rx_len and cmd->error write past the
+> array. If that response has data and no error, the driver copies the
+> FIFO data to a cmd->rx_buf pointer that it reads from past the array.
+> The error scan runs to nresp, the number of responses that the
+> controller reports. It reads past the array when nresp is above ncmds.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] i3c: Add helpers to get the maximum transfer size for a device
-      https://git.kernel.org/i3c/c/5d498156ba9d
-[2/3] i3c: dw: Track the transmit and receive buffer depths separately
-      https://git.kernel.org/i3c/c/7580c0588b4c
-[3/3] net: mctp i3c: clamp transfer lengths to the controller limits
-      https://git.kernel.org/i3c/c/12b01f08bfc4
+[1/2] i3c: dw: check the response TID against the command count
+      https://git.kernel.org/i3c/c/c117307d6000
+[2/2] i3c: dw: check the response data length against the receive buffer
+      https://git.kernel.org/i3c/c/054cf01295ea
 
 Best regards,
 
