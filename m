@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2AB606A684
-	for <linux-i3c@archiver.kernel.org>; Wed,  2 Dec 2026 21:58:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B3B0606A335
+	for <linux-i3c@archiver.kernel.org>; Wed,  2 Dec 2026 22:03:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ANuRkY9E;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Zbg7NoCT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dQLS/DqG;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0+qAtAr9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,67 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VpG+nwlkTsZnGCex4NJkBKJGDOhL4VkiEw3cUYNHtE8=; b=ANuRkY9EDc+yDNQsm/dizEFHE6
-	nocWIisVU7PCuVwCPddPtFXUWYnxX9oNiFESn7dfxPIU61j2o9e2wc8jKqLbGAt5xpRTRW73MBuTh
-	YiKxC0w+M2DEG/dIJ2/ULwt7S1++h1d2wvYvNUOHr0WptNaDvf+WxnKjlyttfgWK3j4TEpJP0G/pJ
-	cD2wg/xmsGTVu4wkrMW232SEesryhvVm6WLSiLtb0GC37pe8e+eovK1vJxEgPseglDg/Uoc2mq2Y+
-	04DK80SI0szQwXbjVIlB8CDvIsz37tpX479EEtymcJYJV+DHOrDTJrkIQbwRv9iawtvSWHUCMMNfh
-	xfVQU0dg==;
+	bh=b8vq7iFcRYB7T37cWlk14nzoSQRXj9MCt7JsNnN+UEc=; b=dQLS/DqGB5Z4A6XN9JC8PP7F2o
+	/5UkfjGAaNUYZeKAI8SndZtJlBLvBmXhUz0/j+MiWkle4bWq8TBeW0c776jphNUSlZ5KF9JwxBJom
+	OFqe33H6dEkY8zurm+of1sWnnW1ayTIz8PZy2S4dQ28UJSljR8ZbQmHXFxv2rMoF/IAsX7O5BPa1o
+	TyD9gyggshGIREyu2GAjkdtMLtoUNgoz6/2q3eTmllTz3fi2AbQyQORv4niyryjwfdUptES4Ns5B2
+	pohaW0XioxWwGXe38YLNvttS2PRBwvHTW0ysPxxBTC3qOYRxQjh85ZO5BNH2lvLuwfDjh9J2PTUte
+	gpLfkayw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsLT-0000000CtXk-0tcu;
-	Wed, 02 Dec 2026 21:58:35 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xYsQ6-0000000Cu1X-03CP;
+	Wed, 02 Dec 2026 22:03:22 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsLQ-0000000CtW1-3Dv3
+	id 1xYsQ3-0000000Cu18-0xPr
 	for linux-i3c@lists.infradead.org;
-	Wed, 02 Dec 2026 21:58:34 +0000
+	Wed, 02 Dec 2026 22:03:20 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 1ECAF4E41850;
-	Wed,  2 Dec 2026 21:58:31 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 856D51A18F6;
+	Wed,  2 Dec 2026 22:03:17 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C92B96075F;
-	Wed,  2 Dec 2026 21:58:30 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BC0CB11EA1DF7;
-	Wed, 02 Dec 2026 22:58:21 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 44D4C6075F;
+	Wed,  2 Dec 2026 22:03:17 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B85CC11EA1DF9;
+	Wed, 02 Dec 2026 23:03:09 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796248705; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=c0NiT9onkTe8BLVg9leL6IzuAwnQLs6utQ+e8ZOqQEk=;
-	b=Zbg7NoCT0VOE1PHWjaGtxd7Dctv/CIWsVv2ftRzYQefDrsDFJCvVVdCaaxp2NqNb/KGvqR
-	tVXXzKNYRTECvPQjclGXMDjd0mUTwtzF0+2Ue6L3qjWZd8OoLr0nrz+xzcfapJUpXArlFV
-	HLthmKGgaMkY4JtnjjmvrStczfMlNZz49kC/QwUQ4zHfKjqr5q1gX83T4JilDYrRKcX1KA
-	vqk8sOw2xzuVM/CPeIe+7jVWxvpv4ojcLmfU4V/wfDyceBGzodvqmVeNoBkWmfPycpp5FQ
-	b6GQSkgLBfzmS4thzUgJGubfau6QDf4sOX4JgidM9qoiK7BIWzkBXI2IBjtz6g==
-Date: Wed, 2 Dec 2026 22:58:21 +0100
+	t=1796248992; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=RMUvdLY2++mmFBI9LBmcpv7DyIS64o5Ez3LNxfZL+xc=;
+	b=0+qAtAr9AraHMtqIPUdwFgHCPEKc2eeNm9kGQzAW/Jv/8aVynAEg2otgLwyHRHCYzOGPQA
+	PrT6PjcZzmfSr3bMfv8Iz5r39O64eHGVl9bEebQxBMAoaSYr0WR3JX2Q4mpHEWqDXxbzGp
+	G0zunbNjIiwXR1s02GKFtOjCLOHrpvfgGjFiPhaJckPhgOl1j5dygfZTgdcnRhmnnRJlSN
+	gR03Zrv0Sv+Shyrx0ohWpz5XOLnjqBzwKn2F06CINiYHEsLssmGoovW6UI5K8auzrmA60N
+	45ZpFowGvicxDTbWF14MBEWYvR6PEvdXrgK/Qq/bYTKwHs1fK0uaytuGThag4g==
+Date: Wed, 2 Dec 2026 23:03:08 +0100
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Junyi Zhao <junyi.zhao@amlogic.com>
-Cc: linux-i3c@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-hardening@vger.kernel.org, xianwei.zhao@amlogic.com,
-	Kelvin.Zhang@amlogic.com,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v5 0/2] Add Amlogic A9 I3C support
-Message-ID: <179624868258.684967.7710688403578141754.b4-ty@b4>
-References: <20261119-a9_i3c-v5-0-6ec51f8fb59d@amlogic.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Shubham Patil <shubhamsanjay.patil@amd.com>
+Cc: Jeremy Kerr <jk@codeconstruct.com.au>,
+	Matt Johnston <matt@codeconstruct.com.au>,
+	linux-i3c@lists.infradead.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, meaganlloyd@linux.microsoft.com,
+	git@amd.com
+Subject: Re: [PATCH v3 0/3] i3c: account for controller transfer limits
+Message-ID: <179624895307.686765.2737787139224496427.b4-ty@b4>
+References: <20261124060651.1987454-1-shubhamsanjay.patil@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261119-a9_i3c-v5-0-6ec51f8fb59d@amlogic.com>
+In-Reply-To: <20261124060651.1987454-1-shubhamsanjay.patil@amd.com>
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_135832_953855_5E71E03B 
-X-CRM114-Status: UNSURE (   7.77  )
+X-CRM114-CacheID: sfid-20261202_140319_427882_6DCE1C39 
+X-CRM114-Status: UNSURE (   8.55  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-i3c@lists.infradead.org
@@ -96,22 +86,26 @@ X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 19 Nov 2026 12:22:45 +0800, Junyi Zhao wrote:
-> Amlogic A9 SoCs integrate the Silvaco I3C IP, but their peripheral
-> clock setup differs from the original implementation: the EE-domain
-> controller (amlogic,a9-i3c) takes two clocks, "pclk" and "fast_clk",
-> while the AO-domain controller (amlogic,a9-ao-i3c) exposes only
-> "pclk" and derives its bus clock from an internal divider inside the
-> controller's own register region.
+On Tue, 24 Nov 2026 11:36:48 +0530, Shubham Patil wrote:
+> Targets advertise MRL and MWL, but these values do not account for smaller controller transmit and receive buffers. This can cause client drivers such as mctp-i3c to request transfers that the controller must reject.
+> 
+> Add controller transfer limits to the I3C core, publish the independent DesignWare transmit and receive buffer depths, and make mctp-i3c use the effective target/controller limits.
+> 
+>  Changes in v3:
+>   - Rename controller limit fields to max_tx_bytes/max_rx_bytes.
+>   - Use FIELD_GET() and a u32 variable for the RX capability register.
+>   - Use sizeof(u32) to convert FIFO depths to bytes.
+>   - Add the DesignWare databook reference for RX_BUF_SIZE.
+>   - Shorten patch 1's commit message and update patch 3's subject prefix.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] dt-bindings: i3c: silvaco,i3c-master: Add Amlogic A9 support
-      https://git.kernel.org/i3c/c/184d81af48ee
-[2/2] i3c: master: svc: Add amlogic a9 support
-      https://git.kernel.org/i3c/c/35ea0f2c13bf
+[1/3] i3c: Add helpers to get the maximum transfer size for a device
+      https://git.kernel.org/i3c/c/5d498156ba9d
+[2/3] i3c: dw: Track the transmit and receive buffer depths separately
+      https://git.kernel.org/i3c/c/7580c0588b4c
 
 Best regards,
 
