@@ -2,57 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C6F606A339
-	for <linux-i3c@archiver.kernel.org>; Wed,  2 Dec 2026 02:48:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8C0606A31A
+	for <linux-i3c@archiver.kernel.org>; Wed,  2 Dec 2026 08:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qVLs1JSX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXkTqxhg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qwE87DnW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:CC:To:Message-ID:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=W+zwgvlpraAaP0O8mCtK3AVLMtkCmMJbgMTxNuVzNu0=; b=qVLs1JSX1osuuz28hBwCUSGSbU
-	HotWcwg1hOh7VgPw96mVKqQtIi22JX8JpZSauiYeMyPcxg5p3WPvcMWfCxrr1Z8X6wquuUDuEeKWo
-	kWsPUVlEhR14iJwrYBeqX6PQOtWG5Wt9oG2qtRjjvI4ksppVM48rOYVoAv7TC56gte9phzUXlGbRk
-	z30syrqCfSJM/eySrLTwJRGC0MC283Gj2gY+lU92yC2mDCUfpW7C4Y/SnmHSxA4ha6xMhzuSe3h0c
-	6X5SBOmA86w1cwnxQQZF9qcOQFVzLkS2zJMTa7xheAkt7itZgVhTpD9l1fOdn95+eXMHjLTGJjDQ5
-	fEsZVBVQ==;
+	bh=Gdc4CRS0mNOXEEBAOG8tAZgDYsdeb0KZDCpgNfvTUlw=; b=qwE87DnWQl+Wg8QgF2568H+/TK
+	FDYS1X3MFKIu1j3uBTwyMccpJTxf1MidzWuW94RrNhHk4oisdSRrs2lVoddOfzpIIajJZMrkk2jEX
+	hqu2fIE5/mpe4rTqD9Z4xnnqm2iGDpCNMhNjpmt9JcTOnNBZx+vry6z+Fp/XifV3hhyAhgRNkwLwE
+	hKvL2Zb2RFAP0wF6EvRgZN4YFJ5AzpPLFdDYnSWObpVS4BpVubQ1IuZAEEcGP8eNqlHisA27R6eS7
+	Wjyn3EoMNDTcL+REzMYSZwnYE0tWZGv4B09Dc5rFpao4GhJv1BEgkTrDOX22vo/AwTuVluzidB+yz
+	Ueid8Ytw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYaOT-0000000A1nY-2uFA;
-	Wed, 02 Dec 2026 02:48:29 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYfdM-0000000AeAw-3coV;
+	Wed, 02 Dec 2026 08:24:12 +0000
+Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYaOS-0000000A1nJ-23pb
+	id 1xYfdG-0000000Ae9n-0xjS
 	for linux-i3c@lists.infradead.org;
-	Wed, 02 Dec 2026 02:48:28 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0567941469;
-	Wed,  2 Dec 2026 02:48:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40301F00896;
-	Wed,  2 Dec 2026 02:48:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796179699;
-	bh=07Y09zlw+SFhXtkqadFVHxAqH44OgNRloLylPWceuIk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bXkTqxhgjWWMz9AkMf2EPdF5SZ9ENNspt+U3CPvplmrWoS4INWTPgmmgxEEXuILbs
-	 HsUjRJhy2KpZRD+JWHvgSJ+eyyTVx0bP7or9JNXXtzFcDFUy5eY7IBixETsbljrsK0
-	 zafSIjOkJzTJ+M7LfHD9TuYOjkuOR3VXELyIf5UeROr38dcLh7ZW8sZOzLj0jVbrSZ
-	 j9PO9RFxmhObN+KcopPoWFzrbpSdK4NPll8cwas4nrNWD8E/mpszXhv7aenbXUpc6a
-	 i6bXugIA3B1LkzkaFdrm9jwk4W7kLuQq1vxBbPXPoqrY0WJ3NxJifHniEkOlEhlsDE
-	 E2Sw+SCMu0BQA==
-Message-ID: <sashiko-outbox-244720@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/2] i3c: master: Preserve IBI workqueue across DAA
-To: "Sam Agazaryan" <samagazaryan@google.com>, linux-i3c@lists.infradead.org
-Cc: Frank.Li@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261202022502.3661797-3-samagazaryan@google.com>
-References: <20261202022502.3661797-1-samagazaryan@google.com>
- <20261202022502.3661797-3-samagazaryan@google.com>
-Date: Wed, 02 Dec 2026 02:48:19 +0000
+	Wed, 02 Dec 2026 08:24:11 +0000
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Wed, 2 Dec
+ 2026 16:23:59 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Wed, 2 Dec 2026 16:23:59 +0800
+From: Billy Tsai <billy_tsai@aspeedtech.com>
+Date: Wed, 2 Dec 2026 16:23:53 +0800
+Subject: [PATCH v3] i3c: master: mark OF bus child nodes OF_POPULATED to
+ avoid legacy I2C rescan
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Message-ID: <20261202-i3c-master-of-populated-v3-1-68d504643bdf@aspeedtech.com>
+X-B4-Tracking: v=1; b=H4sIAJjVD2sC/43NQQ7CIBCF4as0rB0DU2mtK+9hXFCYWhIrBJBom
+ t5d2q0LXf4vmW9mFilYiuxUzSxQttG6R4l6VzE9qseNwJrSDDk2QmALttYwqZgogBvAO/+8q0Q
+ GkAbeauz79lCzcu0DDfa1yZdr6dHG5MJ7e5TFuv42swAB2BlUjZKSd/qsoicyifS4125iK5zxT
+ wwLpiXyThrOURy/sGVZPglwZqAQAQAA
+X-Change-ID: 20261127-i3c-master-of-populated-2ef07c2bb743
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
+	<Frank.Li@nxp.com>, Peter Yin <peteryin.openbmc@gmail.com>
+CC: <linux-i3c@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>, Billy Tsai <billy_tsai@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796199839; l=7548;
+ i=billy_tsai@aspeedtech.com; s=20251118; h=from:subject:message-id;
+ bh=R+tEGDJI7Cv+21ewqSvlIESBwgCBXCWHcJ/Y9fWuMuY=;
+ b=jFxjg0yKy609FrrQBz23wB12o8acCoVJ2tbPoVPXWJT/BN5/Tyxo7YZ7faitbQbVbSNQSNSKl
+ kys6M6xL/o2A+VXIHZvR0/Dc2NG9vymljyXy9GTQNjzarzOSGQbJVgi
+X-Developer-Key: i=billy_tsai@aspeedtech.com; a=ed25519;
+ pk=/A8qvgZ6CPfnwKgT6/+k+nvXOkN477MshEGJvVdzeeQ=
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_002406_280756_62285BA4 
+X-CRM114-Status: GOOD (  18.44  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -62,125 +72,214 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBpM2M6IG1hc3RlcjogdXNl
-LWFmdGVyLWZyZWUgaW4gaTNjX2dlbmVyaWNfaWJpX2ZyZWVfcG9vbCgpIG9uCiAgY2hlY2tlZC1v
-dXQgc2xvdAotIFtNZWRpdW1dIGkzYzogbWFzdGVyOiBVQUYgb24gYXN5bmMgSUJJIHdxIHRlYXJk
-b3duIGluCiAgX19pM2NfbWFzdGVyX2FkZF9pM2NfZGV2X2xvY2tlZCgpCi0tCgpjb21taXQgNGI3
-NGE4Y2UwNGJiMmE5MDFhMTNjZmJlMWVjOWU2Nzg4YTQ0ZjQ3NgpBdXRob3I6IFNhbSBBZ2F6YXJ5
-YW4gPHNhbWFnYXphcnlhbkBnb29nbGUuY29tPgoKaTNjOiBtYXN0ZXI6IFByZXNlcnZlIElCSSB3
-b3JrcXVldWUgYWNyb3NzIERBQQoKVGhpcyBjb21taXQgYXZvaWRzIGRlc3Ryb3lpbmcgdGhlIG9s
-ZCBkZXZpY2UgZGVzY3JpcHRvcidzIElCSSB3b3JrcXVldWUKdW5kZXIgdGhlIGJ1cyBtYWludGVu
-YW5jZSBsb2NrIGR1cmluZyBEQUEgYnkgbW92aW5nIHRoZSBJQkkgaW5mbyBhbmQgaXRzCndvcmtx
-dWV1ZSB0byB0aGUgbmV3IGRlc2NyaXB0b3IgYW5kIGRlZmVycmluZyB3b3JrcXVldWUgZGVzdHJ1
-Y3Rpb24gb24KZmFpbHVyZS4KCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvaTNjL21hc3Rlci5jIGIv
-ZHJpdmVycy9pM2MvbWFzdGVyLmMKPiBpbmRleCA3NWM0NGM0NWJkMDhjLi4yMmZlOTcwY2UzYWMx
-IDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvaTNjL21hc3Rlci5jCj4gKysrIGIvZHJpdmVycy9pM2Mv
-bWFzdGVyLmMKWyAuLi4gXQo+IEBAIC0yODA0LDkgKzI4MTUsMTggQEAgc3RhdGljIHZvaWQgX19p
-M2NfbWFzdGVyX2FkZF9pM2NfZGV2X2xvY2tlZChzdHJ1Y3QgaTNjX21hc3Rlcl9jb250cm9sbGVy
-ICptYXN0ZXIKPiAgCQkJICogYSBuZXcgYWRkcmVzcy4gVGhpcyB3aWxsIHJlc3VsdCBpbiBOQUNL
-IG9yIHRpbWVvdXQuCj4gIAkJCSAqIFNvLCB1cGRhdGUgdGhlIG9sZGRldi0+aWJpLT5lbmFibGVk
-IGZsYWcgdG8gZmFsc2UKPiAgCQkJICogdG8gYXZvaWQgRElTRUMgd2l0aCBPbGRBZGRyLgo+ICsJ
-CQkgKgo+ICsJCQkgKiBGcmVlIG9ubHkgdGhlIGNvbnRyb2xsZXIgSUJJIHJlc291cmNlcyBhbmQg
-aGFuZAo+ICsJCQkgKiBvbGRkZXYtPmliaSwgd29ya3F1ZXVlIGluY2x1ZGVkLCBvdmVyIHRvIG5l
-d2Rldi4KPiArCQkJICogRGVzdHJveWluZyB0aGUgd29ya3F1ZXVlIGhlcmUgd291bGQgd2FpdCBm
-b3IgYW55Cj4gKwkJCSAqIHJ1bm5pbmcgSUJJIGhhbmRsZXIgd2hpbGUgd2UgaG9sZCB0aGUgYnVz
-Cj4gKwkJCSAqIG1haW50ZW5hbmNlIGxvY2ssIGFuZCB0aGUgaGFuZGxlciBtYXkgYmUgd2FpdGlu
-Zwo+ICsJCQkgKiBmb3IgdGhhdCBsb2NrLgo+ICAJCQkgKi8KPiAgCQkJb2xkZGV2LT5pYmktPmVu
-YWJsZWQgPSBmYWxzZTsKPiAtCQkJaTNjX2Rldl9mcmVlX2liaV9sb2NrZWQob2xkZGV2KTsKPiAr
-CQkJaTNjX2Rldl9mcmVlX2liaV9jb250cm9sbGVyX2xvY2tlZChvbGRkZXYpOwo+ICsJCQlvbGRf
-aWJpID0gb2xkZGV2LT5pYmk7Cj4gKwkJCW9sZGRldi0+aWJpID0gTlVMTDsKPiAgCQl9Cj4gIAkJ
-bXV0ZXhfdW5sb2NrKCZvbGRkZXYtPmliaV9sb2NrKTsKCltTZXZlcml0eTogSGlnaF0KQ2FuIGZy
-ZWVpbmcgb2xkZGV2J3MgY29udHJvbGxlciBJQkkgcG9vbCBoZXJlIGNhdXNlIGEgdXNlLWFmdGVy
-LWZyZWUgb24KcG9vbCBhbmQgcG9vbC0+cGF5bG9hZF9idWYgaWYgdGhlIGNvbnRyb2xsZXIgc3Rp
-bGwgaG9sZHMgYSBzbG90IGNoZWNrZWQKb3V0IHZpYSBpM2NfZ2VuZXJpY19pYmlfZ2V0X2ZyZWVf
-c2xvdCgpPwoKQ29tbWl0ICJpM2M6IG1hc3RlcjogRHJhaW4gSUJJIHNsb3QgcG9vbCBiZWZvcmUg
-ZnJlZWluZyIgYWRkcyBhCnBvb2wtPnN0b3BwaW5nIGNoZWNrIGluIGkzY19tYXN0ZXJfcXVldWVf
-aWJpKCkgdG8gcmVjeWNsZSBhIHNsb3QgdGhhdCB3YXMKY2hlY2tlZCBvdXQgYmVmb3JlIGkzY19n
-ZW5lcmljX2liaV9mcmVlX3Bvb2woKSByYW4sIGJ1dAppM2NfZ2VuZXJpY19pYmlfZnJlZV9wb29s
-KCkgb25seSBkcmFpbnMgd29yayBpdGVtcyBhbHJlYWR5IHF1ZXVlZCBvbgpwb29sLT53cS4gIEEg
-Y2hlY2tlZC1vdXQgc2xvdCB0aGF0IGhhcyBub3QgYmVlbiBwYXNzZWQgdG8KaTNjX21hc3Rlcl9x
-dWV1ZV9pYmkoKSB5ZXQgaXMgbmVpdGhlciBvbiBwb29sLT5mcmVlX3Nsb3RzIG5vciBxdWV1ZWQg
-b24KcG9vbC0+d3EuICBGb3IgZXhhbXBsZSwgbWlwaS1pM2MtaGNpIGNoZWNrcyBvdXQgcGlvLT5p
-Ymkuc2xvdCBpbgpoY2lfcGlvX3ByZXBfbmV3X2liaSgpIGFuZCBob2xkcyBpdCBhY3Jvc3MgaW50
-ZXJydXB0cyB3aGVuIGFuIElCSSBzcGFucwptdWx0aXBsZSBzZWdtZW50cywgd2hpbGUgaGNpX3Bp
-b19mcmVlX2liaSgpIGNhbGxzCmkzY19nZW5lcmljX2liaV9mcmVlX3Bvb2woKSB3aXRob3V0IGNs
-ZWFyaW5nIHBpby0+aWJpLnNsb3Q6CgpDUFUwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIENQVTEKaGNpX3Bpb19pcnFfaGFuZGxlcigpCiAgaGNpX3Bpb19wcmVwX25ld19pYmkoKQog
-ICAgc2xvdCA9IGkzY19nZW5lcmljX2liaV9nZXRfZnJlZV9zbG90KHBvb2wpCiAgKGF3YWl0cyBu
-ZXh0IElCSSBzZWdtZW50KQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF9f
-aTNjX21hc3Rlcl9hZGRfaTNjX2Rldl9sb2NrZWQoKQogICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgaTNjX2Rldl9mcmVlX2liaV9jb250cm9sbGVyX2xvY2tlZCgpCiAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC4uLgogICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBpM2NfZ2VuZXJpY19pYmlfZnJlZV9wb29sKHBvb2wp
-CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKHBvb2wtPndxIGlz
-IE5VTEwsIG9yCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGZy
-ZWVfd29yayBydW5zIG9uIHBvb2wtPndxKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgIGkzY19nZW5lcmljX2liaV9kZXN0cm95X3Bvb2wocG9vbCkKICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFdBUk5fT04obnNsb3RzICE9IHBv
-b2wtPm51bV9zbG90cykKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIGtmcmVlKHBvb2wtPnBheWxvYWRfYnVmKQogICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAga2ZyZWUocG9vbCkKaGNpX3Bpb19pcnFfaGFuZGxlcigpCiAgd3Jp
-dGVzIGludG8gc2xvdC0+ZGF0YSAgPC0tIHVzZS1hZnRlci1mcmVlCiAgaTNjX21hc3Rlcl9xdWV1
-ZV9pYmkoLi4uLCBzbG90KSAgPC0tIHVzZS1hZnRlci1mcmVlCgpUaGUgc2FtZSByYWNlIGFsc28g
-ZXhpc3RzIGluIHN2Yy1pM2MtbWFzdGVyLCB3aGVyZSBzdmNfaTNjX21hc3Rlcl9pYmlfaXNyKCkK
-Y2hlY2tzIG91dCBhbmQgcXVldWVzIGEgc2xvdCB1bmRlciBtYXN0ZXItPnhmZXJxdWV1ZS5sb2Nr
-IHdoaWxlCnN2Y19pM2NfbWFzdGVyX2ZyZWVfaWJpKCkgb25seSB0YWtlcyBtYXN0ZXItPmliaS5s
-b2NrIGJlZm9yZSBjYWxsaW5nCmkzY19nZW5lcmljX2liaV9mcmVlX3Bvb2woKS4KCj4gQEAgLTI4
-NjAsMTMgKzI4ODAsMTcgQEAgc3RhdGljIHZvaWQgX19pM2NfbWFzdGVyX2FkZF9pM2NfZGV2X2xv
-Y2tlZChzdHJ1Y3QgaTNjX21hc3Rlcl9jb250cm9sbGVyICptYXN0ZXIKPiAgCSAqIHNob3VsZCBy
-ZXF1ZXN0IHRoZSBJQkkgYWdhaW4gaW5zdGVhZCBvZiB0cnlpbmcgdG8gaGlkZSB0aGF0IGZyb20K
-PiAgCSAqIGhpbS4KPiAgCSAqLwo+IC0JaWYgKGliaXJlcS5oYW5kbGVyKSB7Cj4gKwlpZiAob2xk
-X2liaSkgewo+ICAJCW11dGV4X2xvY2soJm5ld2Rldi0+aWJpX2xvY2spOwo+IC0JCXJldCA9IGkz
-Y19kZXZfcmVxdWVzdF9pYmlfbG9ja2VkKG5ld2RldiwgJmliaXJlcSk7Cj4gKwkJbmV3ZGV2LT5p
-YmkgPSBvbGRfaWJpOwo+ICsJCXJldCA9IGkzY19kZXZfcmVxdWVzdF9pYmlfY29udHJvbGxlcl9s
-b2NrZWQobmV3ZGV2LCAmaWJpcmVxKTsKPiAgCQlpZiAocmV0KSB7Cj4gIAkJCWRldl9lcnIoJm1h
-c3Rlci0+ZGV2LAo+ICAJCQkJIkZhaWxlZCB0byByZXF1ZXN0IElCSSBvbiBkZXZpY2UgJWQtJWxs
-eCIsCj4gIAkJCQltYXN0ZXItPmJ1cy5pZCwgbmV3ZGV2LT5pbmZvLnBpZCk7Cj4gKwkJCW5ld2Rl
-di0+aWJpID0gTlVMTDsKPiArCQkJLyogZGVzdHJveV93b3JrcXVldWUoKSB3YWl0cywgc28gbm90
-IHVuZGVyIHRoZSBidXMgbG9jayAqLwo+ICsJCQlxdWV1ZV93b3JrKHN5c3RlbV9kZmxfd3EsICZv
-bGRfaWJpLT5kZXN0cm95X3dvcmspOwo+ICAJCX0gZWxzZSBpZiAoZW5hYmxlX2liaSkgewo+ICAJ
-CQlyZXQgPSBpM2NfZGV2X2VuYWJsZV9pYmlfbG9ja2VkKG5ld2Rldik7Cj4gIAkJCWlmIChyZXQp
-CgpbU2V2ZXJpdHk6IE1lZGl1bV0KSWYgaTNjX2Rldl9yZXF1ZXN0X2liaV9jb250cm9sbGVyX2xv
-Y2tlZCgpIGZhaWxzIHdoaWxlIGFuIElCSSBoYW5kbGVyIGlzCnN0aWxsIHJ1bm5pbmcgb24gb2xk
-X2liaS0+d3EsIGNhbiBzZXR0aW5nIG5ld2Rldi0+aWJpID0gTlVMTCBhbmQgZGVmZXJyaW5nCmRl
-c3Ryb3lfd29ya3F1ZXVlKCkgdG8gc3lzdGVtX2RmbF93cSBjYXVzZSBhIHVzZS1hZnRlci1mcmVl
-IG9uIGRyaXZlcgp0ZWFyZG93bj8KCk9uY2UgbmV3ZGV2LT5pYmkgaXMgY2xlYXJlZCB0byBOVUxM
-LCBhIHN1YnNlcXVlbnQgZHJpdmVyIHVuYmluZCBvcgppM2NfbWFzdGVyX3VucmVnaXN0ZXIoKSBj
-YWxscyBpM2NfZGV2aWNlX2Rpc2FibGVfaWJpKCkgYW5kCmkzY19kZXZpY2VfZnJlZV9pYmkoKSwg
-Ym90aCBvZiB3aGljaCBzZWUgZGV2LT5pYmkgPT0gTlVMTCBhbmQgcmV0dXJuCmltbWVkaWF0ZWx5
-IHdpdGhvdXQgd2FpdGluZyBmb3Igb2xkX2liaS0+d3EgdG8gZHJhaW46CgpDUFUwIChvbGRfaWJp
-LT53cSkgICAgICAgICAgICAgICAgQ1BVMQppM2NfbWFzdGVyX2hhbmRsZV9pYmkoKQogIGliaS0+
-aGFuZGxlcihpM2NkZXYsICZwYXlsb2FkKQogICAgbWN0cF9pM2NfaWJpX2hhbmRsZXIoKQogICAg
-ICAoYmxvY2tlZCBvbiBidXMgbG9jaykKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-IF9faTNjX21hc3Rlcl9hZGRfaTNjX2Rldl9sb2NrZWQoKQogICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICBpM2NfZGV2X3JlcXVlc3RfaWJpX2NvbnRyb2xsZXJfbG9ja2VkKCkKICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoZmFpbHMpCiAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgIG5ld2Rldi0+aWJpID0gTlVMTAogICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICBxdWV1ZV93b3JrKC4uLiwgJm9sZF9pYmktPmRlc3Ryb3lfd29y
-aykKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIChyZWxlYXNlcyBidXMgbG9jaykK
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1jdHBfaTNjX3JlbW92ZV9kZXZpY2Uo
-KQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBpM2NfZGV2aWNlX2Rpc2FibGVf
-aWJpKCkgLT4gbm8tb3AKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaTNjX2Rl
-dmljZV9mcmVlX2liaSgpIC0+IG5vLW9wCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIGtmcmVlKG1pKQogICAgICAuLi4KICAgICAgYWNjZXNzZXMgbWkgIDwtLSB1c2UtYWZ0ZXIt
-ZnJlZQoKRm9yIHRoZSBzYW1lIHJlYXNvbiwgaTNjX21hc3Rlcl91bnJlZ2lzdGVyX2kzY19kZXZz
-KCkgY2FuIGRyb3AgdGhlIGZpbmFsCnJlZmVyZW5jZSBvbiBpM2NkZXYtPmRldiB3aGlsZSBpYmkt
-PmhhbmRsZXIoaTNjZGV2LCAmcGF5bG9hZCkgaXMgc3RpbGwKdXNpbmcgaTNjZGV2LgoKLS0gClNh
-c2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIw
-MjAyMjUwMi4zNjYxNzk3LTEtc2FtYWdhemFyeWFuQGdvb2dsZS5jb20/cGFydD0yCgotLSAKbGlu
-dXgtaTNjIG1haWxpbmcgbGlzdApsaW51eC1pM2NAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8v
-bGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LWkzYwo=
+Commit f26ecaa0f0ab ("i3c: master: dw-i3c: Fix missing of_node for
+virtual I2C adapter") made the DesignWare I3C master's virtual legacy
+I2C adapter reuse the I3C bus platform device's of_node, so consumers
+can resolve the adapter by phandle. i2c_register_adapter() reacts to
+any adapter with a non-NULL of_node by unconditionally calling
+of_i2c_register_devices(), which walks every child of that node and
+requires a "compatible" property to build a modalias.
+
+The I3C core already owns and fully parses every child of the bus node
+via fwnode_populate_i3c_bus()/i3c_master_add_of_dev(), for both native
+I3C devices (no "compatible" needed per the i3c.yaml binding) and
+legacy-I2C-under-I3C devices (registered explicitly through
+master->boardinfo.i2c in i3c_master_i2c_adapter_init()). Since neither
+path marks the node OF_POPULATED, the generic of_i2c_register_devices()
+walk that now runs afterwards treats every child as unclaimed:
+
+ - native I3C-only nodes have no "compatible", so of_i2c_get_board_info()
+   fails the modalias lookup and logs "of_i2c: modalias failure" /
+   "Failed to create I2C device" noise for a device that is already
+   correctly registered on the I3C bus.
+
+ - legacy-I2C nodes do have "compatible", so of_i2c_register_devices()
+   silently creates a duplicate i2c_client for the same address that
+   i3c_master_i2c_adapter_init() also registers from boardinfo.i2c.
+
+Mark each OF bus child OF_POPULATED once i3c_master_add_of_dev() has
+accounted for it. ACPI-described children are left untouched, since
+OF_POPULATED and of_i2c_register_devices() only apply to the
+devicetree case. fwnode_populate_i3c_bus() always runs before the I2C
+adapter is registered, so of_i2c_register_devices() sees the flag
+already set and skips these nodes entirely, without disturbing the
+of_node propagation from f26ecaa0f0ab.
+
+OF_POPULATED is a property of the device_node itself, which outlives
+this master's registration. fwnode_depopulate_i3c_bus() is the
+counterpart that clears the flag again, called from
+i3c_master_bus_cleanup() (shared by the registration error path and
+i3c_master_unregister()) and from fwnode_populate_i3c_bus()'s own
+error path. Without it, the nodes stay claimed after this master is
+unbound or fails to register, and a later re-probe or rebind finds
+them already marked and silently skips creating their devices.
+
+Fixes: f26ecaa0f0ab ("i3c: master: dw-i3c: Fix missing of_node for virtual I2C adapter")
+Cc: stable@vger.kernel.org
+Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
+---
+Changes in v3:
+- Move fwnode_depopulate_i3c_bus() to where its forward declaration was,
+  so i3c_master_bus_cleanup() calls the real definition directly
+  (Frank Li).
+- Also clear OF_POPULATED on the fwnode_populate_i3c_bus() success but
+  i3c_master_bus_init() (or an earlier step in the same window) failure
+  path in i3c_master_register_fwnode(), which previously went straight
+  to err_put_dev and skipped i3c_master_bus_cleanup() entirely, leaving
+  the flag set after registration aborts (Sashiko AI review).
+- Link to v2: https://lore.kernel.org/r/20261127-i3c-master-of-populated-v2-1-c52095d00218@aspeedtech.com
+
+Changes in v2:
+- Also clear OF_POPULATED again on teardown and on a mid-loop probe
+  failure (fwnode_depopulate_i3c_bus(), called from
+  i3c_master_bus_cleanup() and from fwnode_populate_i3c_bus()'s own
+  error path), so unregister/rebind and a failed probe do not leave OF
+  bus children permanently marked.
+- Link to v1: https://lore.kernel.org/r/20261127-i3c-master-of-populated-v1-1-29d2a6a5509c@aspeedtech.com
+---
+ drivers/i3c/master.c | 61 ++++++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 50 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
+index 01e05bad8661..d0b0248ad6b3 100644
+--- a/drivers/i3c/master.c
++++ b/drivers/i3c/master.c
+@@ -2667,6 +2667,26 @@ static int i3c_master_bus_init(struct i3c_master_controller *master)
+ 	return ret;
+ }
+ 
++/*
++ * Counterpart to fwnode_populate_i3c_bus(): drop the OF_POPULATED claim on
++ * every OF bus child so a later re-probe of this master, or the legacy I2C
++ * adapter's of_i2c_register_devices() walk on a different master sharing
++ * the same of_node, does not find these nodes permanently locked out.
++ * ACPI-described children were never marked, so they are skipped here too.
++ */
++static void fwnode_depopulate_i3c_bus(struct i3c_master_controller *master)
++{
++	struct fwnode_handle *fwnode = dev_fwnode(&master->dev);
++
++	if (!fwnode)
++		return;
++
++	fwnode_for_each_available_child_node_scoped(fwnode, child) {
++		if (is_of_node(child))
++			of_node_clear_flag(to_of_node(child), OF_POPULATED);
++	}
++}
++
+ static void i3c_master_bus_cleanup(struct i3c_master_controller *master)
+ {
+ 	if (master->ops->bus_cleanup) {
+@@ -2681,6 +2701,7 @@ static void i3c_master_bus_cleanup(struct i3c_master_controller *master)
+ 		}
+ 	}
+ 
++	fwnode_depopulate_i3c_bus(master);
+ 	i3c_master_detach_free_devs(master);
+ }
+ 
+@@ -3353,15 +3374,29 @@ static int fwnode_populate_i3c_bus(struct i3c_master_controller *master)
+ 		return 0;
+ 
+ 	fwnode_for_each_available_child_node_scoped(fwnode, child) {
+-		if (is_of_node(child))
++		if (is_of_node(child)) {
+ 			ret = i3c_master_add_of_dev(master, child);
+-		else if (is_acpi_device_node(child))
+-			ret = i3c_master_add_acpi_dev(master, child);
+-		else
+-			continue;
++			if (ret) {
++				fwnode_depopulate_i3c_bus(master);
++				return ret;
++			}
+ 
+-		if (ret)
+-			return ret;
++			/*
++			 * Claim the node so that i2c_register_adapter(),
++			 * called later for the legacy I2C adapter sharing
++			 * this same of_node, does not also run
++			 * of_i2c_register_devices() on it: every child here
++			 * is already fully accounted for, whether it ends up
++			 * I3C or legacy-I2C boardinfo.
++			 */
++			of_node_set_flag(to_of_node(child), OF_POPULATED);
++		} else if (is_acpi_device_node(child)) {
++			ret = i3c_master_add_acpi_dev(master, child);
++			if (ret) {
++				fwnode_depopulate_i3c_bus(master);
++				return ret;
++			}
++		}
+ 	}
+ 
+ 	/*
+@@ -3932,7 +3967,7 @@ int i3c_master_register_fwnode(struct i3c_master_controller *master,
+ 			break;
+ 		default:
+ 			ret = -EINVAL;
+-			goto err_put_dev;
++			goto err_depopulate_bus;
+ 		}
+ 
+ 		if (i2cbi->lvr & I3C_LVR_I2C_FM_MODE)
+@@ -3941,19 +3976,19 @@ int i3c_master_register_fwnode(struct i3c_master_controller *master,
+ 
+ 	ret = i3c_bus_set_mode(i3cbus, mode, i2c_scl_rate);
+ 	if (ret)
+-		goto err_put_dev;
++		goto err_depopulate_bus;
+ 
+ 	master->wq = alloc_workqueue("%s", WQ_PERCPU | WQ_FREEZABLE, 0, dev_name(parent));
+ 	if (!master->wq) {
+ 		ret = -ENOMEM;
+-		goto err_put_dev;
++		goto err_depopulate_bus;
+ 	}
+ 	INIT_WORK(&master->hj_work, i3c_master_hj_work_fn);
+ 	INIT_WORK(&master->reg_work, i3c_master_reg_work_fn);
+ 
+ 	ret = i3c_master_bus_init(master);
+ 	if (ret)
+-		goto err_put_dev;
++		goto err_depopulate_bus;
+ 
+ 	ret = device_add(&master->dev);
+ 	if (ret)
+@@ -3997,6 +4032,10 @@ int i3c_master_register_fwnode(struct i3c_master_controller *master,
+ 
+ err_cleanup_bus:
+ 	i3c_master_bus_cleanup(master);
++	goto err_put_dev;
++
++err_depopulate_bus:
++	fwnode_depopulate_i3c_bus(master);
+ 
+ err_put_dev:
+ 	i3c_master_rpm_put(master);
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261127-i3c-master-of-populated-2ef07c2bb743
+
+Best regards,
+-- 
+Billy Tsai <billy_tsai@aspeedtech.com>
+
+
+-- 
+linux-i3c mailing list
+linux-i3c@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-i3c
