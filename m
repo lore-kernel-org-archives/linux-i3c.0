@@ -2,58 +2,130 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D14606A32C
-	for <linux-i3c@archiver.kernel.org>; Fri,  4 Dec 2026 08:57:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D557606A322
+	for <linux-i3c@archiver.kernel.org>; Fri,  4 Dec 2026 13:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m0x/R8z/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z05xtmU6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w2vAFvn3;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=gdZ+dDir
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1iDqQ/QiZIvnN0Rn+S53hYlGar0D3mFnk6Vzfie7PQU=; b=m0x/R8z/kBwpf7Xr2tdC5KLSxk
-	2OpantW7Iz3iu81jvWnt+jL8X+cI3IrvT0+ixW6OzYahCtxXClfh5+0uXdt07mZ6idH5QQHBIks+z
-	JPNyojo7dDcDP3Bz4q4IjNzpEUodouD0TXjkrWzJOo24sZFryyfy+j22NwvozOHGwEG4z+IzOKQLS
-	hlvl4V1jtDB8hz+qTHA7OkU+1SvSlEnzCV9aSElrr2D/M2LL+eVHZTWeUONAIsizzhtSXIS0eY30t
-	qN0sNotksNu/ji8vufCIOD1Z7n4vPMYuNlB1My5mQOnJo+e0psSvmOo0xvgSAuKk0QfOabvzNlLnl
-	dNUuBHhA==;
+	bh=47ZA4Nv8nBVtgvZOKBZZYeXCaslrZNbuL62+Mfo0Tro=; b=w2vAFvn3ii3Ce+77yUM/WqjRt6
+	fig9aHHSEwTTZKB0Bnh3QQgioUi/osIEq3wX8KWWCqsNRbaVadoO8Z4JitjmRF/gxNn04L9+kqgLV
+	7DNcktJ1DnCLRWEixYxCB0zWYov5mfVSTJq8tClHQillEDbjkIOKGVrHW7Dd+ICJt+JkCHGh2QmPY
+	NmNIHHTh/wpjJLBb9tvCnd92ULr1siox+NmLI0Z717QYb7ZVdTI3FterrCIDISwX/34KuTP+VHlXi
+	/h9ND//mRLWW2gCE0B8F0gcyo34hEJASxX0ovqoWaCSRoAa5up61y9VOR4XtW/6U5utrNmbv5fT1L
+	k0qQskDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZP6w-0000000HF9O-24Zz;
-	Fri, 04 Dec 2026 08:57:52 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZTFV-00000000NRD-118r;
+	Fri, 04 Dec 2026 13:22:53 +0000
+Received: from mail-japaneastazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c405::1] helo=TY3P286CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZP6u-0000000HF97-30QF
+	id 1xZTFS-00000000NOG-15JN
 	for linux-i3c@lists.infradead.org;
-	Fri, 04 Dec 2026 08:57:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C60C74039A;
-	Fri,  4 Dec 2026 08:57:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 809F21F000C2;
-	Fri,  4 Dec 2026 08:57:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796374662;
-	bh=UnoV1xT0kvvH5OX556Bq1B8nXdZZHP4rT6iL/I4MXKg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z05xtmU665gkxkn1CDaingQl+/LMCWf37qvLAJNKuL3LskWQMk3i9Bozc5k1M/0hh
-	 s8HpEgV0AnqG942zd1LVIs0O5H2kRVJiJemQHpsUmwslMxogwH+6Sjb0QQ+QTSrZHs
-	 z2v5gk7hVUIH8dGPw4SFRDrw5mjFDo+NYJ6cWlRrwC4UhcMxLwBljgMe2Awm9uA4dX
-	 tD+Samn19bSOmtEfnv8TnkSCE2fRg7Px11l2KUmK0QazwVCvriuSnNcg68YChLiS7d
-	 z8mPF/TifHyf+l9YBKirtdU4sppiS0QA8wh9w6PDup57ieSKy51+SVfPSAW+gLrio1
-	 FG+LIuV1uKkpA==
-Message-ID: <sashiko-outbox-249447@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] i3c: mipi-i3c-hci: add Microchip quirk to derive
- SCL timings from gclk
-To: "Manikandan Muralidharan" <manikandan.m@microchip.com>, linux-i3c@lists.infradead.org
-Cc: Frank.Li@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261204083449.933526-3-manikandan.m@microchip.com>
-References: <20261204083449.933526-1-manikandan.m@microchip.com>
- <20261204083449.933526-3-manikandan.m@microchip.com>
-Date: Fri, 04 Dec 2026 08:57:42 +0000
+	Fri, 04 Dec 2026 13:22:52 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bYCb425p+4XqQLX+QE0u4naQokZJigsP/y2x2rfWN4gGATMGVidIXltCtwBsrXgwWemEflDmGKnA1c0MWPP4Yzl7zdmHcoyGrwqYILOoKqnIiYwodnuAgY1iupEHrGAlABDXxb1bM5VO6+LRf/cMdQJoRIC0Q6weEyw5BLxG8dPjVqyzJAhetM0KNtqOwyUR/+fA9jYHKWvrVLzXQnfCq+1irlgrGW7geH4UxKzfw6rFDg/rO/zdnAosvNZFD2XkZEJlL3c1b27vQwI1CiNxmaM8wpXGWjmwvG2Fq8Z9YTRNE4MNiRXqJpn/2ozKoI3NwW8sLb7sRi2OVbrfISY4Vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pli9sfS1jI+17eeVTo0Oz3OHNgURHrQrdTJ8wjwFSd4=;
+ b=QvcwhXatgd8ZqS+1y+bcA1MPrADv6aIA6y6MddM8d6lSj06GsD6Av4AR/XGJDudbQyCmGCe2OrFIZ37ZD+gJkJ0jdAMLIqxzhLPVWOxUzgxPG1Bh9pbKeM/0lrswo1tXv+3AHrEZoMSHHObhRQci+gal7tC2sfS7Qqk2IARjp+NbeOXBSVXg/Cli95HLTLRx7dsayJ0SlG7IlLbzCJdfafLuTLCcSxTzOE/T90YdeCugYQMGRqQQtTJal+vtbA+oQiFbc64NWtv9M817DYG5DstulksedXWzmz0XwEQES3hUK1buhZ8xzKFH7JQHz1xSmJMW4Rr5N0wYMm0zu1+w8A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=baylibre.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pli9sfS1jI+17eeVTo0Oz3OHNgURHrQrdTJ8wjwFSd4=;
+ b=gdZ+dDirUEE/srq/j/R6krMdO1VZrOsw93X/QqkrWJ1KTlw4VWYJX8pca0E8ejFGvTKjbwhaHlH7Y06ymDbkjx3cZubUgr3jG8FYBvY6a5dw0GuZPEeaCLqvQLmN576VJ4+avVRs3PGOhZYeRRE6n4meHLELfnCPCBp8BYVB4vg=
+Received: from TY4P301CA0017.JPNP301.PROD.OUTLOOK.COM (2603:1096:405:2b1::18)
+ by OSOPR01MB12184.jpnprd01.prod.outlook.com (2603:1096:604:2d9::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 13:22:39 +0000
+Received: from TY1PEPF00046B4F.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:2b1:cafe::3d) by TY4P301CA0017.outlook.office365.com
+ (2603:1096:405:2b1::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 13:22:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay004p.adwin.renesas.com; pr=E
+Received: from ejcrelay004p.adwin.renesas.com (8.62.32.50) by
+ TY1PEPF00046B4F.mail.protection.outlook.com (10.167.253.39) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 4 Dec 2026 13:22:39 +0000
+Received: from [192.168.1.82] (unknown [10.226.93.179])
+	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id 935A3300020C;
+	Fri,  4 Dec 2026 22:22:29 +0900 (JST)
+From: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Date: Fri, 04 Dec 2026 13:22:01 +0000
+Subject: [PATCH v3 1/6] i3c: renesas: Fix zero I2C SCL rate on pure I3C
+ buses
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Message-Id: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-1-f502c6f6947d@renesas.com>
+References: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com>
+In-Reply-To: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ Diogo Ivo <diogo.ivo.sx@renesas.com>, stable@vger.kernel.org, 
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796390540; l=1971;
+ i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
+ bh=kPtkx68BZJFNfS+05bk9xw7+sEV0Sf3TCQW+k3z6vJs=;
+ b=oGUEBhZ5txIqXBOoGjpNrgCkvzw4CgjydeFAPF2NEosYK0R6bruWzIGMN9XiWJJgaQKepBUw+
+ RX0qtknfc/QCsGnrgUWwrzBW6wpQOtRQys/8c0/breSWCJXgzOoNMro
+X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
+ pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY1PEPF00046B4F:EE_|OSOPR01MB12184:EE_
+X-MS-Office365-Filtering-Correlation-Id: dcb733c9-caaa-4e30-224d-08df5209ab39
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|36860700016|376014|23010399003|7416014|82310400026|921020|56012099006|261102123227099003|261021121427099003|261022105027099003|10067099003|261028144727099003|261026140227099003|261021123027099003|261009223027099003|261009221227099003|22082099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info: wJnitfsC805H2xLiggHpQXGtbA7Rc9D/vSYxYrg/O/Wwh0q2IMYQqIkTDXOP/WOCuAAINGDcjYtVu+mYnQcQyf5nfLDpxxJId+9AVPG3YCTrPZpD3NFTw6FHSXXaW9BVNa0UY3fXbnYCPX2kL5gSyFZekRg3cTJiQtzNyBltM9GWwgT0/Vp3nG31+kw5jJG0yk7u3JJ+AX62bxYSczNB3uMn4M4miBcaaKfxozNvhoX6674TAU2ZbaQEhoehaSyICHWwOtS9sU+hEjYBy6DAFjF5puVDgDhh7AJshW7AfPWDmfKTi5VRqAQDHaMbtDCVfaRLJ2eq0hV3xNXE+IRFa5nAQflEXQqN08G50jnAF05wVIV+MZDoGL5933NPDJM129LQGvJXSrFW9iXIBp8DO0cnY2BQQ6zCB/B3CVQST8VcP6PquxcE9JPX3/bZXWcvBdOmFbyJVKB6E6pZGTU0iOk37UXPFJp/3jK/0fTIwZoB28hogKYe5m4jOiqSV/+OmliFrqvlNqtMi6yxGFn4vGTUbO8z+KQPgj6JhnrIWP5cJkJPB35FIf6aiY/RXbT/QLFwTqDjgruFo2brMFSqyO1yGAgj73v86fFj6TUYwknynfV31XXbs/v9YlYL1RFkHEu17YTwo17f6IOqUOOiIJ2Jl2X+6ZZvnFW62H1aQjP6ZwMLt0kccNGB/NmDYsJiyHVbGPbdlEcnNSb4WXRSRK2cqrkUl8QQQJg1qfGf/qffbNLm2iajLJsWN8GN00pk
+X-Forefront-Antispam-Report: CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(23010399003)(7416014)(82310400026)(921020)(56012099006)(261102123227099003)(261021121427099003)(261022105027099003)(10067099003)(261028144727099003)(261026140227099003)(261021123027099003)(261009223027099003)(261009221227099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: W8Cf7LAIUnMHtHWPPQffJL7gPrKZC2iyR99kg19xMNAJNEF4w51zgoH79Wj2uGrtFs8hAqZdQAWwM1TCLWXfdOakNjc2siOt3nl8HVsqguE3gx/t+cIXQH8dwc5r9nFTG2rq4YHmqKzNko+MZ8VpLeHKZj9TCDNoQXIjdiLOwNBc+MlH8sy1dAxOKwx4J1PkO0B1twxOqtcpaHgYD8ClUVPMscXJloNxdQowu4x+RZIv/92A5dSHZeX5HmLT1yVAMPkl4d3jCEATC+O/091MRgSydzV/VmUBfc+zcBRR9SM9QXDsnZeU2UpZ3QXZ2muFxAkderDBmgogbqScMhYDTGn4r3VjAlnw1F2TSJ8nsAttOEjg22ezV0P14fS5MLA2A61m/82pnue/yBWby59A8EPU4hy8W046+wf7pdG8/6of7IYejCO8Ph7DlI2l0rDT
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:22:39.0221
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: dcb733c9-caaa-4e30-224d-08df5209ab39
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay004p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: TY1PEPF00046B4F.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSOPR01MB12184
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_052250_415874_13B6FF9F 
+X-CRM114-Status: GOOD (  14.21  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,108 +135,66 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIGkzYzogbWlwaS1pM2Mt
-aGNpOiBtaXNzaW5nIGhjaS0+aW8tPmNsZWFudXAoKSBvbiBlcnJvciBpbgogIGkzY19oY2lfYnVz
-X2luaXQoKQotIFtNZWRpdW1dIGkzYzogbWNocF9jZmdfb2RfcHBfdGltaW5nKCkgdmlvbGF0ZXMg
-Rk0gdEJVRi90TE9XIGFuZAogIHRydW5jYXRlcyBzbG93IGNvdW50cwotIFtNZWRpdW1dIGkzYzog
-bWNocF9jZmdfb2RfcHBfdGltaW5nKCkgYWxsb3dzIFNDTCBjb3VudHMgYmVsb3cgRFcKICBtaW5p
-bXVtIG9mIDUKLS0KCmNvbW1pdCA5OWNkMTE5NTlkMDIxN2U3OGMzMDRkOWMwNDU2ZjlmYTQ3YmEz
-ZjZjCkF1dGhvcjogTWFuaWthbmRhbiBNdXJhbGlkaGFyYW4gPG1hbmlrYW5kYW4ubUBtaWNyb2No
-aXAuY29tPgoKaTNjOiBtaXBpLWkzYy1oY2k6IGFkZCBNaWNyb2NoaXAgcXVpcmsgdG8gZGVyaXZl
-IFNDTCB0aW1pbmdzIGZyb20gZ2NsawoKVGhpcyBjb21taXQgYWRkcyBhIE1pY3JvY2hpcC1zcGVj
-aWZpYyBxdWlyayBhbmQgdGltaW5nIGhlbHBlciB0byBjb21wdXRlCnB1c2gtcHVsbCwgb3Blbi1k
-cmFpbiwgU0RSMS4uU0RSNCBleHRlbmRlZCBsb3cgY291bnQsIGFuZCBidXMtZnJlZSBTQ0wKdGlt
-aW5ncyBmcm9tIHRoZSBnY2xrIHJhdGUgYW5kIGJ1cyBTQ0wgcmF0ZXMgaW5zdGVhZCBvZiByZXVz
-aW5nIHRoZSBBTUQKaGFyZGNvZGVkIHRpbWluZyBxdWlyayBvbiBTQU1BN0Q2NS4KCj4gZGlmZiAt
-LWdpdCBhL2RyaXZlcnMvaTNjL21hc3Rlci9taXBpLWkzYy1oY2kvY29yZS5jIGIvZHJpdmVycy9p
-M2MvbWFzdGVyL21pcGktaTNjLWhjaS9jb3JlLmMKPiBpbmRleCAyMzg1M2NhMTM0ZmJjLi5iYzcx
-ODcxYmUyZjA2IDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvaTNjL21hc3Rlci9taXBpLWkzYy1oY2kv
-Y29yZS5jCj4gKysrIGIvZHJpdmVycy9pM2MvbWFzdGVyL21pcGktaTNjLWhjaS9jb3JlLmMKPiBA
-QCAtMTgzLDYgKzE4MywxMyBAQCBzdGF0aWMgaW50IGkzY19oY2lfYnVzX2luaXQoc3RydWN0IGkz
-Y19tYXN0ZXJfY29udHJvbGxlciAqbSkKPiAgCWlmIChoY2ktPnF1aXJrcyAmIEhDSV9RVUlSS19S
-RVNQX0JVRl9USExEKQo+ICAJCWFtZF9zZXRfcmVzcF9idWZfdGhsZChoY2kpOwo+ICAKPiArCS8q
-IENvbmZpZ3VyZSBPRCBhbmQgUFAgdGltaW5ncyBvbmNlIHRoZSBidXMgU0NMIHJhdGVzIGFyZSBr
-bm93biAqLwo+ICsJaWYgKGhjaS0+cXVpcmtzICYgSENJX1FVSVJLX01DSFBfT0RfUFBfVElNSU5H
-KSB7Cj4gKwkJcmV0ID0gbWNocF9jZmdfb2RfcHBfdGltaW5nKGhjaSk7Cj4gKwkJaWYgKHJldCkK
-PiArCQkJcmV0dXJuIHJldDsKPiArCX0KPiArCgpbU2V2ZXJpdHk6IE1lZGl1bV0KU2hvdWxkIHRo
-aXMgZXJyb3IgcGF0aCBjYWxsIGhjaS0+aW8tPmNsZWFudXAoaGNpKSBiZWZvcmUgcmV0dXJuaW5n
-LCBvcgpydW4gbWNocF9jZmdfb2RfcHBfdGltaW5nKCkgYmVmb3JlIGhjaS0+aW8tPmluaXQoaGNp
-KT8KCldoZW4gYnVzX2luaXQoKSBmYWlscywgaTNjX21hc3Rlcl9idXNfaW5pdCgpIHNraXBzIGJ1
-c19jbGVhbnVwKCksIHNvIGEKZmFpbHVyZSBoZXJlIChmb3IgZXhhbXBsZSBpZiBjbGtfZ2V0X3Jh
-dGUoKSByZXR1cm5zIDApIGxlYXZlcyBQSU8KaW50ZXJydXB0cyBhbmQgcXVldWVzIGVuYWJsZWQg
-YWZ0ZXIgcHJvYmUgZmFpbHVyZSwgb3IgYWN0aXZlIERNQSByaW5ncwpwb2ludGluZyBhdCBmcmVl
-ZCBidWZmZXJzIGlmIERNQSBtb2RlIGlzIGV2ZXIgdXNlZCB3aXRoIHRoaXMgcXVpcmsuCgpbIC4u
-LiBdCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL2kzYy9tYXN0ZXIvbWlwaS1pM2MtaGNpL2hjaV9x
-dWlya3NfbWNocC5jIGIvZHJpdmVycy9pM2MvbWFzdGVyL21pcGktaTNjLWhjaS9oY2lfcXVpcmtz
-X21jaHAuYwo+IG5ldyBmaWxlIG1vZGUgMTAwNjQ0Cj4gaW5kZXggMDAwMDAwMDAwMDAwMC4uZGZm
-MzE5ZDYyODdmNQo+IC0tLSAvZGV2L251bGwKPiArKysgYi9kcml2ZXJzL2kzYy9tYXN0ZXIvbWlw
-aS1pM2MtaGNpL2hjaV9xdWlya3NfbWNocC5jCgpbIC4uLiBdCgo+ICsjZGVmaW5lIE1DSFBfU0NM
-X0NOVF9NSU4JCTEKPiArI2RlZmluZSBNQ0hQX1NDTF9DTlRfTUFYCQkweGZmCS8qIGVhY2ggY291
-bnQgZmllbGQgaXMgOCBiaXRzICovCj4gKwo+ICsvKgo+ICsgKiBDeWNsZXMgZm9yIG9uZSBoYWxm
-IG9mIGFuIFNDTCBwZXJpb2QuCj4gKyAqCj4gKyAqIEBjb3JlX3JhdGU6IEkzQyBwZXJpcGhlcmFs
-IChnZW5lcmljKSBjbG9jayByYXRlCj4gKyAqIEBzY2xfcmF0ZTogIHRhcmdldCByYXRlIGZvciB0
-aGUgcGhhc2UvbW9kZSBiZWluZyBwcm9ncmFtbWVkCj4gKyAqIEBiYXNlOiAgICAgIGN5Y2xlcyBh
-bHJlYWR5IHVzZWQgYnkgdGhlIG9wcG9zaXRlIGhhbGYgb2YgdGhlIHBlcmlvZAo+ICsgKgo+ICsg
-KiBSZXR1cm5zIHJvdW5kX3VwKGNvcmVfcmF0ZSAvIHNjbF9yYXRlKSAtIGJhc2UsIGNsYW1wZWQg
-dG8gYSBub24temVybwo+ICsgKiA4LWJpdCBjb3VudC4gU2hhcmVkIGJ5IHRoZSBQUCBsb3csIE9E
-IGhpZ2gsIGFuZCBTRFIxLi40IGV4dGVuZGVkIGxvdyBjb3VudHMuCj4gKyAqLwo+ICtzdGF0aWMg
-dTggbWNocF9zY2xfY250KHVuc2lnbmVkIGxvbmcgY29yZV9yYXRlLCB1bnNpZ25lZCBsb25nIHNj
-bF9yYXRlLCB1OCBiYXNlKQo+ICt7Cj4gKwl1MzIgcGVyaW9kID0gRElWX1JPVU5EX1VQKGNvcmVf
-cmF0ZSwgc2NsX3JhdGUpOwo+ICsKPiArCWlmIChwZXJpb2QgPD0gYmFzZSkKPiArCQlyZXR1cm4g
-TUNIUF9TQ0xfQ05UX01JTjsKPiArCj4gKwlyZXR1cm4gbWluX3QodTMyLCBwZXJpb2QgLSBiYXNl
-LCBNQ0hQX1NDTF9DTlRfTUFYKTsKPiArfQoKW1NldmVyaXR5OiBNZWRpdW1dCkRvZXMgdGhlIFNB
-TUE3RDY1IEkzQ0MgdGltaW5nIGJsb2NrIHNoYXJlIHRoZSBEZXNpZ25XYXJlIG1pbmltdW0gU0NM
-CmNvdW50IG9mIDU/CgpUaGUgdmVuZG9yIHRpbWluZyByZWdpc3RlcnMgbWF0Y2ggZHJpdmVycy9p
-M2MvbWFzdGVyL2R3LWkzYy1tYXN0ZXIuYwpzaGlmdGVkIGJ5IDB4MTYwLCB3aGVyZSBTQ0xfSTND
-X1RJTUlOR19DTlRfTUlOIGlzIDUuICBXaXRoCk1DSFBfU0NMX0NOVF9NSU4gYXQgMSwgYSAxMDAg
-TUh6IGdjbGsgYXQgdGhlIGRlZmF1bHQgMTIuNSBNSHogSTNDIFNDTApyYXRlIGNvbXB1dGVzIGhj
-bnQgPSA0IGFuZCBsY250ID0gNCwgd2hpY2ggY2FuIHZpb2xhdGUgdGhhdCBtaW5pbXVtLgoKSWYg
-TUNIUF9TQ0xfQ05UX01JTiBpcyByYWlzZWQgYWJvdmUgMSwgbWNocF9zY2xfY250KCkgYWxzbyBu
-ZWVkcyB0bwpjbGFtcCBwZXJpb2QgLSBiYXNlIGFnYWluc3QgTUNIUF9TQ0xfQ05UX01JTiByYXRo
-ZXIgdGhhbiBvbmx5IGNoZWNraW5nCnBlcmlvZCA8PSBiYXNlLgoKWyAuLi4gXQoKPiArCWhjbnQg
-PSBjbGFtcF90KHUzMiwgRElWX1JPVU5EX1VQX1VMTCgodTY0KUkzQ19CVVNfVEhJR0hfTUlYRURf
-TUFYX05TICogY29yZV9yYXRlLAo+ICsJCQkJCSAgICAgTlNFQ19QRVJfU0VDKSAtIDEsCj4gKwkJ
-ICAgICAgIE1DSFBfU0NMX0NOVF9NSU4sIE1DSFBfU0NMX0NOVF9NQVgpOwo+ICsJbGNudCA9IG1j
-aHBfc2NsX2NudChjb3JlX3JhdGUsIGJ1cy0+c2NsX3JhdGUuaTNjLCBoY250KTsKPiArCXJlZ193
-cml0ZShIQ0lfU0NMX0kzQ19QUF9USU1JTkcsCj4gKwkJICBGSUVMRF9QUkVQKFNDTF9JM0NfVElN
-SU5HX0hDTlQsIGhjbnQpIHwKPiArCQkgIEZJRUxEX1BSRVAoU0NMX0kzQ19USU1JTkdfTENOVCwg
-bGNudCkpOwoKWyAuLi4gXQoKPiArCS8qIE9wZW4tZHJhaW4gdGltaW5nLCB+NTAlIGR1dHkgZGVy
-aXZlZCBmcm9tIHRoZSBJMkMgU0NMIHJhdGUgKi8KPiArCWxjbnQgPSBtY2hwX3NjbF9jbnQoY29y
-ZV9yYXRlLCAyICogaTJjX3JhdGUsIDApOwo+ICsJaGNudCA9IG1jaHBfc2NsX2NudChjb3JlX3Jh
-dGUsIGkyY19yYXRlLCBsY250KTsKPiArCXJlZ193cml0ZShIQ0lfU0NMX0kzQ19PRF9USU1JTkcs
-Cj4gKwkJICBGSUVMRF9QUkVQKFNDTF9JM0NfVElNSU5HX0hDTlQsIGhjbnQpIHwKPiArCQkgIEZJ
-RUxEX1BSRVAoU0NMX0kzQ19USU1JTkdfTENOVCwgbGNudCkpOwo+ICsKPiArCS8qIEJ1cy1mcmVl
-IHRpbWUgbWF0Y2hlcyB0aGUgb3Blbi1kcmFpbiBsb3cgcGVyaW9kICovCj4gKwlyZWdfd3JpdGUo
-TUNIUF9CVVNfRlJFRV9USU1JTkcsIEZJRUxEX1BSRVAoTUNIUF9CVVNfSTNDX01TVF9GUkVFLCBs
-Y250KSk7CgpbU2V2ZXJpdHk6IE1lZGl1bV0KQ2FuIHRoaXMgb3Blbi1kcmFpbiBhbmQgYnVzLWZy
-ZWUgdGltaW5nIGNhbGN1bGF0aW9uIHZpb2xhdGUgdGhlIEkyQwpGYXN0LU1vZGUgdExPVy90QlVG
-IG1pbmltdW0gYW5kIHNpbGVudGx5IG92ZXJjbG9jayBzbG93ZXIgYnVzIG1vZGVzPwoKT24gYSBt
-aXhlZCBidXMgd2l0aCBhIDQwMCBrSHogRmFzdC1Nb2RlIEkyQyBkZXZpY2UsIGEgNTAlIGR1dHkg
-Y3ljbGUKZ2l2ZXMgYW4gb3Blbi1kcmFpbiBsb3cgYW5kIGJ1cy1mcmVlIHBlcmlvZCBvZiAxMjUw
-IG5zICgxMjU2IG5zIGF0CjEyNSBNSHogZ2NsaykuICBUaGF0IGlzIGJlbG93IHRoZSAxMzAwIG5z
-IEkyQyBGYXN0LU1vZGUgdExPVyBhbmQKSTNDX0JVU19UQlVGX01JWEVEX0ZNX01JTl9OUyBtaW5p
-bXVtcyBhbmQgY2FuIGNhdXNlIEkyQyBidXMgZXJyb3JzLgoKQXQgMTAwIGtIeiBTdGFuZGFyZCBN
-b2RlIGFuZCAxMjUgTUh6IGdjbGssIG1jaHBfc2NsX2NudCgpIHNpbGVudGx5IGNsYW1wcwpib3Ro
-IGxjbnQgYW5kIGhjbnQgdG8gMHhmZiAofjI0NSBrSHopIGFuZCB3cml0ZXMgdGhhdCA4LWJpdCBs
-Y250IHRvIHRoZQoxNi1iaXQgTUNIUF9CVVNfSTNDX01TVF9GUkVFIGZpZWxkICgyMDQwIG5zIHZz
-IDQ3MDAgbnMgdEJVRikuCgpJbiBJM0NfQlVTX01PREVfTUlYRURfU0xPVyBhdCA0MDAga0h6IGFu
-ZCAxMjUgTUh6IGdjbGssIHB1c2gtcHVsbCBsY250IGlzCnNpbWlsYXJseSBjbGFtcGVkIHRvIDB4
-ZmYgKH40ODEga0h6IGluc3RlYWQgb2YgPD0gNDAwIGtIeikuCgotLSAKU2FzaGlrbyBBSSByZXZp
-ZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjA0MDgzNDQ5LjkzMzUy
-Ni0xLW1hbmlrYW5kYW4ubUBtaWNyb2NoaXAuY29tP3BhcnQ9MgoKLS0gCmxpbnV4LWkzYyBtYWls
-aW5nIGxpc3QKbGludXgtaTNjQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJh
-ZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1pM2MK
+On a pure I3C bus there are no I2C devices, so the I3C core leaves
+bus->scl_rate.i2c at zero if i2c-scl-hz is not specified in DT.
+Deriving i2c_total_ticks from that zero rate programs a zero-width
+open-drain SCL into the STDBR open-drain fields, which are still used
+in pure I3C mode for example in DAA.
+
+Fall back to the 1 MHz FM+ limit instead, the fastest rate an I2C
+device could have, so that a sane open-drain timing is programmed.
+
+Fixes: d028219a9f14 ("i3c: master: Add basic driver for the Renesas I3C controller")
+Cc: stable@vger.kernel.org
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+---
+Changes in v2:
+ - Substituted if/else with ternary operator
+ - Picked up R-b from Wolfram Sang
+---
+ drivers/i3c/master/renesas-i3c.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
+index 5719b78f0503..9ae901008c6c 100644
+--- a/drivers/i3c/master/renesas-i3c.c
++++ b/drivers/i3c/master/renesas-i3c.c
+@@ -579,7 +579,15 @@ static int renesas_i3c_bus_init(struct i3c_master_controller *m)
+ 	if (!i3c->rate)
+ 		return -EINVAL;
+ 
+-	i2c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i2c);
++	/*
++	 * A pure I3C bus has no I2C devices, so the I3C core leaves
++	 * scl_rate.i2c at zero if not explicitly defined in DT. The
++	 * open-drain SCL fields of STDBR, which are used for the DAA
++	 * pending read, are derived from it though, so fall back to
++	 * the 1 MHz FM+ limit instead of programming a zero-width clock.
++	 */
++	i2c_total_ticks = DIV_ROUND_UP(i3c->rate,
++				       bus->scl_rate.i2c ?: I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE);
+ 	i3c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i3c);
+ 
+ 	i2c_parse_fw_timings(&m->dev, &t, true);
+
+-- 
+2.56.1
+
+
+-- 
+linux-i3c mailing list
+linux-i3c@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-i3c
