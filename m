@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F4B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D42606A32D
 	for <linux-i3c@archiver.kernel.org>; Fri,  4 Dec 2026 08:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3TIyphVE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Grj5Bbo2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n+xDR/mu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HoyMvldB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,65 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=F6tH7Lo3T1HckN65EuFMN8BrvAIkMXLf1j+gwM/+L8A=; b=3TIyphVEke+eJBySc0HRx2X1kW
-	HCrvwPtk8HAD2uS5HXunzULYxsgqL4YetDbVW7WYOIPOUNOrrbpPLSL5tSpeX0LYMfEETY8GMubM1
-	gXw8G25vkh1E5m2UKdbQw9wahBrIjOiWjjGt5ecV3BK2Kd75XIve3wjJ9irwec5VMMWrFKmcJ276b
-	56YXI36ORzxp3qmymcQIHr7QSz1H+TaXXuua6Rft+U8S1p0EMpep9QqsHsdDm53UDCq556jFC88c9
-	SU9OhsFkbGncgeAPe6ZjMXFouFiLJdSOaPmMG0lSTZEnEi3Q+SqLnB2a2mWAx6iaOGyS9UyxYLoeA
-	Feq58+gA==;
+	bh=5e/CTioX0PBVEqgpvfFDhXeGol31MbavHVGsH2TlpEY=; b=n+xDR/mu+LG7h0w0N+EOkH2gjb
+	xZyeRNg01qiow/hCwCpxpbuKEYlGb539MYhFGFnCiUnIG7nu58Zy3QCpaEVA3heMUF25hqRj1hEbk
+	6xL0I07QMH9wGGHFCs9h8djyzcI9RMPCaNinf7OGIPhMzA3IQ78CSenCKRgBS7VND90DKn3a087Wo
+	dlgu0+9U4yVQI5VWmDbwDWxoQBBWH3LKnIWlOSSRhJ/1JxzegZELbjOYsfZvuyOx1l3bKWzzd6mSi
+	TEjTvKGkM5jn30723IBG5UUyxcoe6stldXsPY6crSaNi9df3RC6NTdsts2giypc0D5rDnQ1Pr9+rS
+	9NFn+lVg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOlI-0000000H9ao-21uu;
+	id 1xZOlM-0000000H9bg-0qkd;
 	Fri, 04 Dec 2026 08:35:28 +0000
 Received: from esa.microchip.iphmx.com ([68.232.154.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOl8-0000000H9X2-2Yia
+	id 1xZOl7-0000000H9Wp-0yWR
 	for linux-i3c@lists.infradead.org;
 	Fri, 04 Dec 2026 08:35:23 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796373314; x=1827909314;
+  t=1796373321; x=1827909321;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=V9Puyy5J7feRPJU0KQpfpRMDF9TksppI8cBcyRTHckc=;
-  b=Grj5Bbo2Bvgt3h1Thc4S4YrxjqR8UHK9rmOnGQYX+pCrWryn1u2ftxrn
-   wRYwa52sittwpCAiwIMhW6bvABmCTO/p0fMXbwi9jd0LNlwAvH6Fr7J3x
-   JPXV9xR5x1IQz1nX59e2AkWSXHlMytbVMfl3sVycPtjZ7i5vpiGb3wclp
-   6Gkr8I99K4iA2kfAUKKeJCqI8w+3uLwZ2KlNdVTl12RS8Vf2zRxcEwO2G
-   W6zpT+39W06hs8brB3dcK+hzz27syt43ENXiNpHn7OCyGDW2WTKN8j/fn
-   IUyxwMlbqcj+H3q7S1M1ZulaFn9Tx7gQqekdHoJOgtafbL8fn5j5k0/E0
-   w==;
-X-CSE-ConnectionGUID: nimRo+n3SzyrKok2i3AEBg==
-X-CSE-MsgGUID: QLhx/D5YRm+5K9NIPOxoJA==
+  bh=5UDQnlL8XAz2WbPqNKngctdyOir1hKwcHeSjLYFTQYY=;
+  b=HoyMvldB8APYFJ0gzN5Yw0acIZZaDs30MlCrT0PcLDEQ/UegkfC/fnOR
+   f7TzjtCuQzJcwgbs3HrHZ7puFalNoOmTEz+u85leoLObIRr7tB/mYQvil
+   BT36mUTGyINi9YbwzZ+lRbryfV8BaP8Uz0V6ORb0icuEoJ1RAbW4y9jE2
+   WAfk2vpqe4jcJRXkh2glI0I30R+cA96PvAiOLQFcZhYJXnjc8iVEnASGY
+   w9WMo8DM/xBrhFAxXcSLqATmalaA5C5J4GLcEVmkwHnBZjDxu+xHKdhqG
+   1CteXxxzw5ri8Izx1CcvzphnuVGMbcV8mAPf0sRM+H91kIJPxfvg0zy/e
+   g==;
+X-CSE-ConnectionGUID: KE+Y5MyETkiYvu5iL/VLfg==
+X-CSE-MsgGUID: IehFW5C1QaStpM9rSURnlA==
 X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
-   d="scan'208";a="66461662"
+   d="scan'208";a="67665417"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:35:13 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
- chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 04 Dec 2026 01:35:19 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Fri, 4 Dec 2026 01:35:13 -0700
+ 15.1.2507.58; Fri, 4 Dec 2026 01:35:09 -0700
 Received: from che-ll-i67131.microchip.com (10.10.85.11) by
  chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Fri, 4 Dec 2026 01:35:10 -0700
+ 15.1.2507.58 via Frontend Transport; Fri, 4 Dec 2026 01:35:06 -0700
 From: Manikandan Muralidharan <manikandan.m@microchip.com>
 To: <alexandre.belloni@bootlin.com>, <Frank.Li@nxp.com>,
 	<adrian.hunter@intel.com>, <Jm_Liao@asmedia.com.tw>,
 	<Patrick_Yen@asmedia.com.tw>, <linux-kernel@vger.kernel.org>,
 	<linux-i3c@lists.infradead.org>
 CC: <manikandan.m@microchip.com>
-Subject: [PATCH 3/3] i3c: mipi-i3c-hci: add Microchip quirk to set response buffer threshold
-Date: Fri, 4 Dec 2026 14:04:49 +0530
-Message-ID: <20261204083449.933526-4-manikandan.m@microchip.com>
+Subject: [PATCH 2/3] i3c: mipi-i3c-hci: add Microchip quirk to derive SCL timings from gclk
+Date: Fri, 4 Dec 2026 14:04:48 +0530
+Message-ID: <20261204083449.933526-3-manikandan.m@microchip.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204083449.933526-1-manikandan.m@microchip.com>
 References: <20261204083449.933526-1-manikandan.m@microchip.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_003514_875116_C3325622 
-X-CRM114-Status: GOOD (  13.72  )
+X-CRM114-CacheID: sfid-20261204_003514_879188_43EB320D 
+X-CRM114-Status: GOOD (  25.61  )
 X-Spam-Score: -4.6 (----)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,84 +86,266 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SAMA7D65 I3C controller interprets RESP_BUF_THLD in QUEUE_THLD_CTRL
-as N+1 entries, so the default threshold of 1 delays the response
-interrupt until two responses are queued. It must be set to 0 to get an
-interrupt after every transfer completion.
+The SAMA7D65 I3C controller currently reuses the AMD OD/PP timing quirk,
+which the register values tuned for the AMD core clock.Introduce
+hci_quirks_mchp.c with mchp_cfg_od_pp_timing(), which derives
+the push-pull, open-drain, SDR1..SDR4 extended low count and bus free
+timings from the gclk rate and the bus I3C/I2C SCL rates, and gate it
+with a new HCI_QUIRK_MCHP_OD_PP_TIMING quirk.
 
-Add HCI_QUIRK_MCHP_RESP_BUF_THLD and select the response threshold
-directly in __hci_pio_init(), so that the register and its cached copy
-stay consistent across IBI threshold updates, runtime resume and
-controller reset and restore.
+The timings are programmed from bus_init(), once the SCL rates are
+known, and from i3c_hci_reset_and_init() so that they are restored
+whenever the controller is reset.
 
 Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
 ---
- drivers/i3c/master/mipi-i3c-hci/core.c | 2 +-
- drivers/i3c/master/mipi-i3c-hci/hci.h  | 1 +
- drivers/i3c/master/mipi-i3c-hci/pio.c  | 8 ++++++--
- 3 files changed, 8 insertions(+), 3 deletions(-)
+ drivers/i3c/master/mipi-i3c-hci/Makefile      |   2 +-
+ drivers/i3c/master/mipi-i3c-hci/core.c        |  21 ++-
+ drivers/i3c/master/mipi-i3c-hci/hci.h         |   4 +
+ .../i3c/master/mipi-i3c-hci/hci_quirks_mchp.c | 124 ++++++++++++++++++
+ 4 files changed, 147 insertions(+), 4 deletions(-)
+ create mode 100644 drivers/i3c/master/mipi-i3c-hci/hci_quirks_mchp.c
 
+diff --git a/drivers/i3c/master/mipi-i3c-hci/Makefile b/drivers/i3c/master/mipi-i3c-hci/Makefile
+index e3d3ef757035..8139d3a049c0 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/Makefile
++++ b/drivers/i3c/master/mipi-i3c-hci/Makefile
+@@ -4,5 +4,5 @@ obj-$(CONFIG_MIPI_I3C_HCI)		+= mipi-i3c-hci.o
+ mipi-i3c-hci-y				:= core.o ext_caps.o pio.o dma.o \
+ 					   cmd_v1.o cmd_v2.o \
+ 					   dat_v1.o dct_v1.o \
+-					   hci_quirks.o
++					   hci_quirks.o hci_quirks_mchp.o
+ obj-$(CONFIG_MIPI_I3C_HCI_PCI)		+= mipi-i3c-hci-pci.o
 diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
-index bc71871be2f0..159645b21362 100644
+index 23853ca134fb..bc71871be2f0 100644
 --- a/drivers/i3c/master/mipi-i3c-hci/core.c
 +++ b/drivers/i3c/master/mipi-i3c-hci/core.c
-@@ -1284,7 +1284,7 @@ static const __maybe_unused struct of_device_id i3c_hci_of_match[] = {
+@@ -183,6 +183,13 @@ static int i3c_hci_bus_init(struct i3c_master_controller *m)
+ 	if (hci->quirks & HCI_QUIRK_RESP_BUF_THLD)
+ 		amd_set_resp_buf_thld(hci);
+ 
++	/* Configure OD and PP timings once the bus SCL rates are known */
++	if (hci->quirks & HCI_QUIRK_MCHP_OD_PP_TIMING) {
++		ret = mchp_cfg_od_pp_timing(hci);
++		if (ret)
++			return ret;
++	}
++
+ 	scoped_guard(spinlock_irqsave, &hci->lock)
+ 		hci->irq_inactive = false;
+ 
+@@ -961,6 +968,10 @@ static int i3c_hci_reset_and_init(struct i3c_hci *hci)
+ 	if (hci->quirks & HCI_QUIRK_OD_PP_TIMING)
+ 		amd_set_od_pp_timing(hci);
+ 
++	/* Configure OD and PP timings from the gclk rate for Microchip platforms */
++	if (hci->quirks & HCI_QUIRK_MCHP_OD_PP_TIMING)
++		return mchp_cfg_od_pp_timing(hci);
++
+ 	return 0;
+ }
+ 
+@@ -1186,7 +1197,6 @@ static int i3c_hci_init(struct i3c_hci *hci)
+ static int i3c_hci_probe(struct platform_device *pdev)
+ {
+ 	const struct mipi_i3c_hci_platform_data *pdata = pdev->dev.platform_data;
+-	struct clk_bulk_data *clks;
+ 	struct i3c_hci *hci;
+ 	int irq, ret;
+ 
+@@ -1222,10 +1232,15 @@ static int i3c_hci_probe(struct platform_device *pdev)
+ 	if (!hci->quirks && platform_get_device_id(pdev))
+ 		hci->quirks = platform_get_device_id(pdev)->driver_data;
+ 
+-	ret = devm_clk_bulk_get_all_enabled(&pdev->dev, &clks);
++	ret = devm_clk_bulk_get_all_enabled(&pdev->dev, &hci->clks);
+ 	if (ret < 0)
+ 		return dev_err_probe(&pdev->dev, ret,
+ 				     "Failed to get clocks\n");
++	hci->num_clks = ret;
++
++	/* Microchip SCL timings are derived from the second (gclk) clock */
++	if ((hci->quirks & HCI_QUIRK_MCHP_OD_PP_TIMING) && hci->num_clks < 2)
++		return dev_err_probe(&pdev->dev, -EINVAL, "Missing gclk\n");
+ 
+ 	ret = i3c_hci_init(hci);
+ 	if (ret)
+@@ -1268,7 +1283,7 @@ static void i3c_hci_remove(struct platform_device *pdev)
+ static const __maybe_unused struct of_device_id i3c_hci_of_match[] = {
  	{ .compatible = "mipi-i3c-hci", },
  	{ .compatible = "microchip,sama7d65-i3c-hci",
- 	  .data = (void *)(ulong)(HCI_QUIRK_PIO_MODE | HCI_QUIRK_MCHP_OD_PP_TIMING |
--				  HCI_QUIRK_RESP_BUF_THLD) },
-+				  HCI_QUIRK_MCHP_RESP_BUF_THLD) },
+-	  .data = (void *)(ulong)(HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING |
++	  .data = (void *)(ulong)(HCI_QUIRK_PIO_MODE | HCI_QUIRK_MCHP_OD_PP_TIMING |
+ 				  HCI_QUIRK_RESP_BUF_THLD) },
  	{},
  };
- MODULE_DEVICE_TABLE(of, i3c_hci_of_match);
 diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
-index 0137c91e84cf..10015a43cc7e 100644
+index 6a5b1f9875e1..0137c91e84cf 100644
 --- a/drivers/i3c/master/mipi-i3c-hci/hci.h
 +++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
-@@ -181,6 +181,7 @@ struct i3c_hci_dev_data {
+@@ -53,6 +53,8 @@ struct i3c_hci {
+ 	void __iomem *EXTCAPS_regs;
+ 	void __iomem *AUTOCMD_regs;
+ 	void __iomem *DEBUG_regs;
++	struct clk_bulk_data *clks;
++	int num_clks;
+ 	const struct hci_io_ops *io;
+ 	void *io_data;
+ 	const struct hci_cmd_ops *cmd;
+@@ -178,6 +180,7 @@ struct i3c_hci_dev_data {
+ #define HCI_QUIRK_RPM_PARENT_MANAGED	BIT(7)  /* Runtime PM managed by parent device */
  #define HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET	BIT(8)  /* Do PIO queue SW resets after DMA abort */
  #define HCI_QUIRK_DMA_REQUIRES_HC_ABORT		BIT(9)  /* Use HC_CONTROL ABORT to abort DMA */
- #define HCI_QUIRK_MCHP_OD_PP_TIMING	BIT(10) /* Set OD and PP timings from gclk for Microchip */
-+#define HCI_QUIRK_MCHP_RESP_BUF_THLD	BIT(11) /* Set resp buf thld to 0 for Microchip platforms */
++#define HCI_QUIRK_MCHP_OD_PP_TIMING	BIT(10) /* Set OD and PP timings from gclk for Microchip */
  
  /* Vendor-specific SCL timing registers shared by the quirk files */
  #define HCI_SCL_I3C_OD_TIMING		0x214
-diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
-index 439578a6eb54..cf6e97711ea2 100644
---- a/drivers/i3c/master/mipi-i3c-hci/pio.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
-@@ -146,7 +146,7 @@ struct hci_pio_data {
+@@ -191,6 +194,7 @@ void mipi_i3c_hci_pio_reset_all_queues(struct i3c_hci *hci);
+ void mipi_i3c_hci_dct_index_reset(struct i3c_hci *hci);
+ void amd_set_od_pp_timing(struct i3c_hci *hci);
+ void amd_set_resp_buf_thld(struct i3c_hci *hci);
++int mchp_cfg_od_pp_timing(struct i3c_hci *hci);
+ void i3c_hci_sync_irq_inactive(struct i3c_hci *hci);
+ int i3c_hci_process_xfer(struct i3c_hci *hci, struct hci_xfer *xfer, int n);
  
- static void __hci_pio_init(struct i3c_hci *hci, u32 *size_val_ptr)
- {
--	u32 val, size_val, rx_thresh, tx_thresh, ibi_val;
-+	u32 val, size_val, rx_thresh, tx_thresh, resp_thresh, ibi_val;
- 	struct hci_pio_data *pio = hci->io_data;
- 
- 	size_val = pio_reg_read(QUEUE_SIZE);
-@@ -192,9 +192,13 @@ static void __hci_pio_init(struct i3c_hci *hci, u32 *size_val_ptr)
- 	}
- 
- 	pio->max_ibi_thresh = clamp_val(ibi_val/2, 1, 63);
+diff --git a/drivers/i3c/master/mipi-i3c-hci/hci_quirks_mchp.c b/drivers/i3c/master/mipi-i3c-hci/hci_quirks_mchp.c
+new file mode 100644
+index 000000000000..dff319d6287f
+--- /dev/null
++++ b/drivers/i3c/master/mipi-i3c-hci/hci_quirks_mchp.c
+@@ -0,0 +1,124 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * I3C HCI Microchip Quirks
++ *
++ * Copyright (C) 2026 Microchip Technology Inc. and its subsidiaries
++ *
++ * Author: Manikandan Muralidharan <manikandan.m@microchip.com>
++ */
 +
-+	/* Microchip encodes RESP_BUF_THLD as N+1, so 0 means one response */
-+	resp_thresh = (hci->quirks & HCI_QUIRK_MCHP_RESP_BUF_THLD) ? 0 : 1;
++#include <linux/bitfield.h>
++#include <linux/clk.h>
++#include <linux/i3c/master.h>
++#include <linux/math.h>
++#include <linux/minmax.h>
++#include <linux/time64.h>
++#include "hci.h"
 +
- 	val = FIELD_PREP(QUEUE_IBI_STATUS_THLD, 1) |
- 	      FIELD_PREP(QUEUE_IBI_DATA_THLD, pio->max_ibi_thresh) |
--	      FIELD_PREP(QUEUE_RESP_BUF_THLD, 1) |
-+	      FIELD_PREP(QUEUE_RESP_BUF_THLD, resp_thresh) |
- 	      FIELD_PREP(QUEUE_CMD_EMPTY_BUF_THLD, 1);
- 	pio_reg_write(QUEUE_THLD_CTRL, val);
- 	pio->reg_queue_thresh = val;
++/* Clock order fixed by the binding: pclk, gclk */
++#define MCHP_GCLK_IDX			1
++
++#define SCL_I3C_TIMING_HCNT		W0_MASK(23, 16)
++#define SCL_I3C_TIMING_LCNT		W0_MASK(7, 0)
++
++/*
++ * Microchip I3CC extended low-count timing (not part of the HCI standard).
++ * Each SDRx mode reuses the push-pull SCL-high count and stretches only the
++ * SCL-low period through its own field.
++ */
++#define MCHP_SCL_EXT_LCNT_TIMING	0x228
++#define MCHP_EXT_LCNT_SDR1		W0_MASK(7, 0)
++#define MCHP_EXT_LCNT_SDR2		W0_MASK(15, 8)
++#define MCHP_EXT_LCNT_SDR3		W0_MASK(23, 16)
++#define MCHP_EXT_LCNT_SDR4		W0_MASK(31, 24)
++
++#define MCHP_BUS_FREE_TIMING		0x234
++#define MCHP_BUS_I3C_MST_FREE		W0_MASK(15, 0)
++
++/* SDR1..SDR4 target SCL rates (Hz) */
++#define MCHP_I3C_SDR1_SCL_RATE		8000000
++#define MCHP_I3C_SDR2_SCL_RATE		6000000
++#define MCHP_I3C_SDR3_SCL_RATE		4000000
++#define MCHP_I3C_SDR4_SCL_RATE		2000000
++
++#define MCHP_SCL_CNT_MIN		1
++#define MCHP_SCL_CNT_MAX		0xff	/* each count field is 8 bits */
++
++/*
++ * Cycles for one half of an SCL period.
++ *
++ * @core_rate: I3C peripheral (generic) clock rate
++ * @scl_rate:  target rate for the phase/mode being programmed
++ * @base:      cycles already used by the opposite half of the period
++ *
++ * Returns round_up(core_rate / scl_rate) - base, clamped to a non-zero
++ * 8-bit count. Shared by the PP low, OD high, and SDR1..4 extended low counts.
++ */
++static u8 mchp_scl_cnt(unsigned long core_rate, unsigned long scl_rate, u8 base)
++{
++	u32 period = DIV_ROUND_UP(core_rate, scl_rate);
++
++	if (period <= base)
++		return MCHP_SCL_CNT_MIN;
++
++	return min_t(u32, period - base, MCHP_SCL_CNT_MAX);
++}
++
++int mchp_cfg_od_pp_timing(struct i3c_hci *hci)
++{
++	struct i3c_bus *bus = &hci->master.bus;
++	unsigned long core_rate, i2c_rate;
++	u32 ext_lcnt;
++	u8 hcnt, lcnt;
++
++	/* SCL rates are only known once the bus mode has been set */
++	if (!bus->scl_rate.i3c)
++		return 0;
++
++	core_rate = clk_get_rate(hci->clks[MCHP_GCLK_IDX].clk);
++	if (!core_rate)
++		return -EINVAL;
++
++	/* A pure I3C bus leaves the I2C rate unset, run open-drain at FM+ */
++	i2c_rate = bus->scl_rate.i2c ?: I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE;
++
++	/*
++	 * Push-pull timing. SCL-high is time-bounded (kept below the 50 ns I2C
++	 * spike-filter threshold so legacy I2C targets ignore the fast I3C
++	 * clock); the low half then fills the rest of the I3C SCL period.
++	 */
++	hcnt = clamp_t(u32, DIV_ROUND_UP_ULL((u64)I3C_BUS_THIGH_MIXED_MAX_NS * core_rate,
++					     NSEC_PER_SEC) - 1,
++		       MCHP_SCL_CNT_MIN, MCHP_SCL_CNT_MAX);
++	lcnt = mchp_scl_cnt(core_rate, bus->scl_rate.i3c, hcnt);
++	reg_write(HCI_SCL_I3C_PP_TIMING,
++		  FIELD_PREP(SCL_I3C_TIMING_HCNT, hcnt) |
++		  FIELD_PREP(SCL_I3C_TIMING_LCNT, lcnt));
++
++	/*
++	 * SDR1..SDR4 extended low counts. The SCL-high count is reused
++	 * unchanged; EXT_LCNT_x is the total SDRx low count, so that
++	 * period = PP_HCNT + EXT_LCNT_x.
++	 */
++	ext_lcnt = FIELD_PREP(MCHP_EXT_LCNT_SDR1,
++			      mchp_scl_cnt(core_rate, MCHP_I3C_SDR1_SCL_RATE, hcnt)) |
++		   FIELD_PREP(MCHP_EXT_LCNT_SDR2,
++			      mchp_scl_cnt(core_rate, MCHP_I3C_SDR2_SCL_RATE, hcnt)) |
++		   FIELD_PREP(MCHP_EXT_LCNT_SDR3,
++			      mchp_scl_cnt(core_rate, MCHP_I3C_SDR3_SCL_RATE, hcnt)) |
++		   FIELD_PREP(MCHP_EXT_LCNT_SDR4,
++			      mchp_scl_cnt(core_rate, MCHP_I3C_SDR4_SCL_RATE, hcnt));
++	reg_write(MCHP_SCL_EXT_LCNT_TIMING, ext_lcnt);
++
++	/* Open-drain timing, ~50% duty derived from the I2C SCL rate */
++	lcnt = mchp_scl_cnt(core_rate, 2 * i2c_rate, 0);
++	hcnt = mchp_scl_cnt(core_rate, i2c_rate, lcnt);
++	reg_write(HCI_SCL_I3C_OD_TIMING,
++		  FIELD_PREP(SCL_I3C_TIMING_HCNT, hcnt) |
++		  FIELD_PREP(SCL_I3C_TIMING_LCNT, lcnt));
++
++	/* Bus-free time matches the open-drain low period */
++	reg_write(MCHP_BUS_FREE_TIMING, FIELD_PREP(MCHP_BUS_I3C_MST_FREE, lcnt));
++
++	return 0;
++}
 -- 
 2.43.0
 
