@@ -2,104 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A61E7606A330
-	for <linux-i3c@archiver.kernel.org>; Mon,  7 Dec 2026 17:40:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D824606A6A7
+	for <linux-i3c@archiver.kernel.org>; Tue,  8 Dec 2026 00:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a7FzfcZR;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=TQYVRxXq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eXRX+WVd;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ad9ucHFA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:CC:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=fkIPQ1QFB71rQK0hJRIxMLRtK7WtKRKHRmiCW7QveLA=; b=a7FzfcZRn6FH6Ive93Yr3FJaU5
-	E+vKa3zkgZtkMP9IRUmDernKLu0hDG5xqfjH221vnw93JB1lzWI/7Tg01YHQard7T7Ui4z5lnRkEN
-	1grWvEaHClVkEr+MeuQSzRSHBgiZYM+wXFcpCmDh3UgOLZb4Nd0r5hXx0tCN/JY9U2n9GXOruPM4M
-	blBafJScof7xCplF4aIWw6EgdVWItYuMEmlVwwGQFXPAuVc0r8dQ64n18mcDcqnabo8P2ukKN34P3
-	TmA4zvTpIDKMKsq/e0hw8/5KrdZOXJwXwZvh1eXSka+r+CpuJ1zHepenx5gTyIjrlIfPXQEoJudOu
-	21TghE/A==;
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
+	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
+	bh=RWCqGBe4GzHMgOK/ftzkWllHFNg53omgXFvwCG6U8Fs=; b=eXRX+WVdlt6hUt5Y/7r4E1v8Me
+	iFu0ONvIxhuuu0QuspKjjzdD76xy9Qy6b/SBj+p1kcEGNnsj/qApFNtQyzvUtFxDUtJz2wukwWcIC
+	QVjdqI3fNoSSogthkEHLJa8smtn6sQXbyZj8zVdbGjOkLEyks1xoPgkOcTJl4aMArpzRvQk9Mb1tJ
+	19GwUOeroojZabuDzEdLPpZjqi6gpqj9WQ2eZiiRVtd8VYsOVRtXGdGYZBGfD2fcuA/w3WMoXFzIg
+	gHfFP7zVHnt5Icm3rPNQzVdd38Pw5V/llks6Cn6SEUjiGMtAqsfkPDU6ZrELQKnIe+5Vyubb1le4v
+	68n/zXAg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xachA-00000006ihU-1isb;
-	Mon, 07 Dec 2026 17:40:12 +0000
-Received: from 1.mo15.mail-out.ovh.net ([5.135.90.178])
+	id 1xaj3d-00000007ook-0802;
+	Tue, 08 Dec 2026 00:27:49 +0000
+Received: from mail-oi1-x248.google.com ([2607:f8b0:4864:20::248])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xach6-00000006idU-3pE9
+	id 1xaj3a-00000007onf-1zL9
 	for linux-i3c@lists.infradead.org;
-	Mon, 07 Dec 2026 17:40:11 +0000
-Received: from DAGFR10EX1.OVH.local (unknown [10.110.0.226])
-	by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jjq9s3Q7Nz3xlg;
-	Mon,  7 Dec 2026 17:40:01 +0000 (UTC)
-Received: from [10.15.146.247] (109.190.254.61) by DAGFR10EX1.OVH.local
- (172.16.2.30) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 18:40:01 +0100
-Message-ID: <ad6dd494-1748-4d4e-b030-8135b27972a8@ovhcloud.com>
-Date: Mon, 7 Dec 2026 18:39:48 +0100
+	Tue, 08 Dec 2026 00:27:47 +0000
+Received: by mail-oi1-x248.google.com with SMTP id 5614622812f47-4cc89e86e4dso5020666b6e.2
+        for <linux-i3c@lists.infradead.org>; Mon, 07 Dec 2026 16:27:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796689665; x=1797294465; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cao4TewDUhRRnDdPDkI3VcnBnTI5/n+hTfxKPQNPWQY=;
+        b=Ad9ucHFACCV9klGaVQaY7o+KaMfqzWIvrH8B/8WLD7ELKY89/hzTcrajDCQwLrfp+e
+         isip2ewZ8qzpikK15CPI2SbwSdHoELM+cl6QD/JyAE3h7TvQetljAX0jvS98f9Z6MEzs
+         DTiaHHt5wMdWYOzox96iIP7yjd7YeMBMkD2gJF7VE0Iuzu3m1Nejd9UsTNn3tfpKcg9U
+         J6Kr6DdDauqqmNIYGQDao98GzYIbCnGfmsiytj3Qo/htwIO4FVtMToTtV/0AJoJj9duN
+         Oij0AEx4ftEOoXd+6aJj6NOSu1AGmWBDs+xNihu9mKFaFn6Dv77Gngd7rbYy8UINkfa0
+         RoNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796689665; x=1797294465;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cao4TewDUhRRnDdPDkI3VcnBnTI5/n+hTfxKPQNPWQY=;
+        b=dDPgKRTHUYow07sd7FzxTDtfnWpwvkZdwAreFboalbVu20/4ZKNpjQKfvSdF5E8Ynt
+         YCyFHzcohIhNRfEfGK9ruAURBo1zt5aPiHAXKEyYu6VZ6iXPLEKilJ9POKbknH6k1FF6
+         MIVEHS2M/wgRfQYGsEoApVq3g4pHnkkG5N+fV36yczF2sim3J9OtteIoHLd2k1A88SR8
+         kcd68LTj69vv6xr+lIkSZGxGUTNZ0bJA1J42XGfid0Y+s5stIQZGxc7iyrJkQYJtK0AQ
+         VKVtKUWFaP0ss7ic608IDHbla9zyDIpTiXlzWXVF8tv5KRHeKEz1lLq75myctkiLZ5Lm
+         fHjQ==
+X-Forwarded-Encrypted: i=1; AL+hErEFkwp1xmlFfrtoP72gCh9U5pInWr4PkdxZ44JF0B1seBF2omdY8jia79hc6Ff1T00y+oAs0yaYABg=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9GlbT++PSoYUW4F0qx00v+Lhb5BZcoItD7ELGYuqun+ceD4TCa
+	Y7zuTnI6ylEkm6MnCzxL6fyN0JqHncIDIfCh/FdVZ/V5VvF3IYk+e9Sl5ldUpsZw7Kk3Patcpal
+	fmOhD2Z+Dlcw4TQsN5z7X+zMroWw9Vw==
+X-Received: from oihg14-n2.prod.google.com ([2002:a05:6808:e88e:20b0:56d:7b0c:945f])
+ (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:6708:b0:568:1649:9c3a with SMTP id 5614622812f47-57f20830426mr10945555b6e.43.1796689664993;
+ Mon, 07 Dec 2026 16:27:44 -0800 (PST)
+Date: Tue,  8 Dec 2026 00:27:01 +0000
+In-Reply-To: <20261208002704.2542659-1-samagazaryan@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] i3c: dw: limit the DAT depth to DW_I3C_MAX_DEVS
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-CC: Jeremy Kerr <jk@codeconstruct.com.au>, Maoyi Xie <maoyixie.tju@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>, <linux-i3c@lists.infradead.org>
-References: <20261206-dw-i3c-dat-depth-v2-1-47493a3bcc7d@gmail.com>
-Content-Language: en-US
-From: Louis Sautier <louis.sautier@ovhcloud.com>
-Autocrypt: addr=louis.sautier@ovhcloud.com; keydata=
- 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
- RsE2POMT+tiu+v1zM9499+7oCyCEtQ==
-In-Reply-To: <20261206-dw-i3c-dat-depth-v2-1-47493a3bcc7d@gmail.com>
-X-ClientProxiedBy: CAS4.OVH.local (172.16.1.4) To DAGFR10EX1.OVH.local
- (172.16.2.30)
-X-OVH-CORPLIMIT-SKIP: true
-x-ovh-tracer-id: 17253853126291142331
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEBSGV4H2sc9zXfQmtI0T2vG1tN7+65w1yppBU51oWBE1n2rLqoyGu2WDJstprqEFMsaLeIfE6A5Scs5sk/JA4JERcM93TP+nTka32EznUCHzrGo6UYCMmYQ7DhUFKXfM/E/PRJnMMp4cyDXRr1bGOKby/PP4qQehMul5xzPAX8qXQKtT6o/Y9wJQtYIWpzJWsWP/xmPZ4jGs5KJJOjXGafKZFM7W4NiEnz/08PyHH7bwMCFnmCtR0RVAGCRR+E1yD83ujWddKtsMIf1PYMVf+sW0yoWvBx1nFfnz8gf/SpZzKK5WC9iLRTDM3TJ11drqc3d4KN0LlPGMFOlKNJ7ALLpLlhYepnFKw/C1gbxot8ucY4m/IEbep5ZgDpEJWC5U7nACUuHA4hbPq44M3tvIrptRtNSS5cw+aUoKyIJr9INTl9O8Wxni1nuEyBVyvirGk0WbOTJuagKlefXS9LVrXedgzIoavVAn8DXp226WXWSr1n3HMQcHKkmMoRjd1ArYp5KH3SI6YrVCYz49bZB1O3fNGrrhb3mSeTkPB3WyJWnnMnPm1/7bJVFQ5ONuk9bFA+61i1sg9POe8IQqlY9XALO+FTq/xNPh4V7SKa6cLQC1MmebdgnzSsLTlc0+s7PXDsyA60hmC/P/CMFfO/Xq69u6mqJU4wDG9MFOmN5gNZpg
-DKIM-Signature: a=rsa-sha256; bh=n3CWguFA4ngCJMYwbSuSuU+21vVr+wNwKEnFUL9EtRM=;
- c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout; t=1796665202; v=1;
- b=TQYVRxXqvLsSy+jQJWdErJDtKYlOLEURS3D1ZaJ8/PKdtCjD1+1qy8ML3IVxY5tWMyBHJDdu
- b4qNAAVKYp8EMLwNl+JbvjJIluQGAeP1jTtwQj2gG74fYMI83ak1r1LsGNzZRPj1qIgcQTRXge6
- FJEW7cVL1PeVjD22rFNRXC4g=
+Mime-Version: 1.0
+References: <20261208002704.2542659-1-samagazaryan@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208002704.2542659-2-samagazaryan@google.com>
+Subject: [PATCH v6 1/4] i3c: use actual_len for read transfers
+From: Sam Agazaryan <samagazaryan@google.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
+Cc: Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
+	Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares <vitor.soares@toradex.com>, 
+	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Jorge Marques <jorge.marques@analog.com>, 
+	"=?UTF-8?q?Przemys=C5=82aw=20Gaj?=" <pgaj@cadence.com>, Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+	Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston <matt@codeconstruct.com.au>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_094009_489014_BE90A86F 
-X-CRM114-Status: UNSURE (   8.30  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_162746_535320_77FF451F 
+X-CRM114-Status: GOOD (  28.66  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,62 +102,240 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gMTIvNS8yNiAxNzoxMCwgTWFveWkgWGllIHZpYSBCNCBSZWxheSB3cm90ZToKPiBGcm9tOiBN
-YW95aSBYaWUgPG1hb3lpeGllLnRqdUBnbWFpbC5jb20+Cj4KPiBkd19pM2NfY29tbW9uX3Byb2Jl
-KCkgdGFrZXMgbWF4ZGV2cyBmcm9tIHRoZSB1cHBlciAxNiBiaXRzIG9mCj4gREVWSUNFX0FERFJf
-VEFCTEVfUE9JTlRFUiwgc28gaXQgY2FuIGJlIHVwIHRvIDY1NTM1LiBkZXZzW10gaGFzCj4gRFdf
-STNDX01BWF9ERVZTICgzMikgZW50cmllcy4gVGhlIERBQSB3cml0ZXMgZGV2c1twb3NdLmFkZHIg
-Zm9yIGVhY2gKPiBmcmVlIHBvc2l0aW9uIGJlbG93IG1heGRldnMuIGR3X2kzY19tYXN0ZXJfcmVz
-dG9yZV9hZGRycygpIGFuZAo+IGR3X2kzY19tYXN0ZXJfZ2V0X2FkZHJfcG9zKCkgcmVhZCBkZXZz
-W3Bvc10gdXAgdG8gbWF4ZGV2cy4gV2l0aCBhIGRlcHRoCj4gYWJvdmUgMzIsIHRoZXNlIGFjY2Vz
-c2VzIGdvIHBhc3QgZGV2c1tdLgo+Cj4gWy4uLl0KCkhpLAoKVGhhbmtzIGZvciB0aGUgcGF0Y2gu
-IEkgdGVzdGVkIGl0IG9uIGEgR2lnYWJ5dGUgTVo3My1MTTIgd2l0aCAyIEFNRApFUFlDIDk5NjUs
-IHJ1bm5pbmcgVWJ1bnR1IDI2LjA0J3MgNy4wLjAtNDQtZ2VuZXJpYyBrZXJuZWwsIHdoaWNoCmFs
-cmVhZHkgaGFzIGNvbW1pdCAwMzhjZjQ4YjMxNzAgKCJpM2M6IGR3OiBhdm9pZCBzaGlmdC1vdXQt
-b2YtYm91bmRzCndoZW4gREFBIGFzc2lnbnMgbm8gZGV2aWNlcyIpLCBzbyB0aGUgd2FybmluZyBm
-cm9tIGR3X2kzY19tYXN0ZXJfZGFhKCkKaW4gbXkgaW5pdGlhbCByZXBvcnQgbm8gbG9uZ2VyIGFw
-cGVhcnMuCgpJIHJlYnVpbHQgdGhlIGR3LWkzYy1tYXN0ZXIgbW9kdWxlIGZyb20gdGhhdCBrZXJu
-ZWwncyBzb3VyY2Ugd2l0aCB0aGUKcGF0Y2ggYXBwbGllZCBvbiB0b3AuCgpBdCBib290LCB3aXRo
-IHRoZSBzdG9jayBtb2R1bGU6CgpbwqAgwqAyMC42MzI1MTVdIFVCU0FOOiBzaGlmdC1vdXQtb2Yt
-Ym91bmRzIGluIC9idWlsZC9saW51eC1qdHgzQ1QvbGludXgtNy4wLjAvZHJpdmVycy9pM2MvbWFz
-dGVyL2R3LWkzYy1tYXN0ZXIuYzoxNjQzOjIxClvCoCDCoDIwLjYzMzU0N10gc2hpZnQgZXhwb25l
-bnQgMTg0NDY3NDQwNzM3MDk0ODYxNDUgaXMgdG9vIGxhcmdlIGZvciA2NC1iaXQgdHlwZSAnbG9u
-ZyB1bnNpZ25lZCBpbnQnClvCoCDCoDIwLjYzMzkwNF0gQ1BVOiA1OTkgVUlEOiAwIFBJRDogODMy
-MiBDb21tOiAodWRldi13b3JrZXIpIE5vdCB0YWludGVkIDcuMC4wLTQ0LWdlbmVyaWMgIzQ0LVVi
-dW50dSBQUkVFTVBUKGxhenkpClvCoCDCoDIwLjYzMzkwN10gSGFyZHdhcmUgbmFtZTogR2lnYSBD
-b21wdXRpbmcgTVo3My1MTTItMDAwL01aNzMtTE0yLTAwMCwgQklPUyBSMjRfRjQzIDAyLzEzLzIw
-MjYKW8KgIMKgMjAuNjMzOTEwXSBDYWxsIFRyYWNlOgpbwqAgwqAyMC42MzM5MTNdwqAgPFRBU0s+
-ClsuLi5dClvCoCDCoDIwLjYzMzk0OF3CoCBkd19pM2NfY29tbW9uX3Byb2JlLmNvbGQrMHgxYS8w
-eDIzIFtkd19pM2NfbWFzdGVyXQpbwqAgwqAyMC42MzM5NTZdwqAgZHdfaTNjX3Byb2JlKzB4MzAv
-MHg1MCBbZHdfaTNjX21hc3Rlcl0KWy4uLl0KW8KgIMKgMjIuNzkwNjU4XSBkdy1pM2MtbWFzdGVy
-IEFNREkwMDE1OjAwOiBwcm9iZSB3aXRoIGRyaXZlciBkdy1pM2MtbWFzdGVyIGZhaWxlZCB3aXRo
-IGVycm9yIC0xMTAKW8KgIMKgMjQuOTYzNDI1XSBkdy1pM2MtbWFzdGVyIEFNREkwMDE1OjAxOiBw
-cm9iZSB3aXRoIGRyaXZlciBkdy1pM2MtbWFzdGVyIGZhaWxlZCB3aXRoIGVycm9yIC0xMTAKW8Kg
-IMKgMjYuMDI0ODUyXSBkdy1pM2MtbWFzdGVyIEFNREkwMDE1OjAzOiBwcm9iZSB3aXRoIGRyaXZl
-ciBkdy1pM2MtbWFzdGVyIGZhaWxlZCB3aXRoIGVycm9yIC0xMTAKCkF0IGJvb3QsIHdpdGggdGhl
-IHBhdGNoZWQgbW9kdWxlLCB0aGUgVUJTQU4gd2FybmluZyBpcyBnb25lOgoKW8KgIMKgMjAuNjYx
-MjgzXSBkd19pM2NfbWFzdGVyOiBsb2FkaW5nIG91dC1vZi10cmVlIG1vZHVsZSB0YWludHMga2Vy
-bmVsLgpbwqAgwqAyMC42NjEyOTFdIGR3X2kzY19tYXN0ZXI6IG1vZHVsZSB2ZXJpZmljYXRpb24g
-ZmFpbGVkOiBzaWduYXR1cmUgYW5kL29yIHJlcXVpcmVkIGtleSBtaXNzaW5nIC0gdGFpbnRpbmcg
-a2VybmVsClvCoCDCoDIyLjc3Nzc0MF0gZHctaTNjLW1hc3RlciBBTURJMDAxNTowMDogcHJvYmUg
-d2l0aCBkcml2ZXIgZHctaTNjLW1hc3RlciBmYWlsZWQgd2l0aCBlcnJvciAtMTEwClvCoCDCoDI0
-Ljk1Mzk4MV0gZHctaTNjLW1hc3RlciBBTURJMDAxNTowMTogcHJvYmUgd2l0aCBkcml2ZXIgZHct
-aTNjLW1hc3RlciBmYWlsZWQgd2l0aCBlcnJvciAtMTEwClvCoCDCoDI2LjAyMzE4M10gZHctaTNj
-LW1hc3RlciBBTURJMDAxNTowMzogcHJvYmUgd2l0aCBkcml2ZXIgZHctaTNjLW1hc3RlciBmYWls
-ZWQgd2l0aCBlcnJvciAtMTEwCgpUaGUgcHJvYmVzIHN0aWxsIGZhaWwgYWZ0ZXIgYSBmZXcgc2Vj
-b25kcywgYXMgdGhleSBkaWQgYmVmb3JlIHRoZQpwYXRjaCwgYnV0IEkgYXNzdW1lIHRoaXMgaXMg
-YSBzZXBhcmF0ZSBpc3N1ZSBpbiB0aGUgZmlybXdhcmUgb3IgdGhlCmhhcmR3YXJlLgoKVGVzdGVk
-LWJ5OiBMb3VpcyBTYXV0aWVyIDxsb3Vpcy5zYXV0aWVyQG92aGNsb3VkLmNvbT4KCkhhdmUgYSBu
-aWNlIGRheSwKCkxvdWlzCgoKLS0gCmxpbnV4LWkzYyBtYWlsaW5nIGxpc3QKbGludXgtaTNjQGxp
-c3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0
-aW5mby9saW51eC1pM2MK
+I3C controller drivers report the length of a read in two different
+ways. The amd and svc drivers set i3c_xfer.actual_len to the number of
+bytes received, while the dw and mipi-i3c-hci drivers overwrite
+i3c_xfer.len with it and leave actual_len at 0. The adi, cdns and
+renesas drivers report neither. A target can end a read early, so a
+device driver cannot tell how many bytes it returned without knowing
+which controller it sits behind.
+
+mctp-i3c relies on the dw and mipi-i3c-hci behavior: it reads len after
+the transfer. On the other controllers it treats every read as
+MRL-sized and fails the PEC check on shorter packets.
+
+Make actual_len the one way to report the received length:
+- Clarify in <linux/i3c/device.h> that actual_len is the number of
+  bytes received on a read, valid only if the transfer succeeded.
+- Make the adi, cdns, dw, mipi-i3c-hci and renesas drivers set
+  actual_len on reads and leave len unchanged. The renesas driver
+  returns 0 even when a transfer fails, so it sets actual_len only
+  for reads that completed without an error.
+- In i3c_dev_do_xfers_locked(), zero actual_len before the transfer
+  and clamp it to len afterwards. It is then 0 for writes and when
+  the controller driver returns an error, and a misbehaving
+  controller driver cannot make callers read past their buffers.
+- Make mctp-i3c use actual_len.
+
+The mctp-i3c change has to be in the same patch as the dw and
+mipi-i3c-hci changes: with only one side applied, mctp-i3c would read
+the wrong length on those controllers.
+
+The i3cdev driver added later in this series relies on this to report
+how many bytes a target returned, both from read() and in the
+actual_len field of I3C_IOC_XFER.
+
+Fixes: e5e3df06ac98 ("i3c: add actual_len in i3c_priv_xfer")
+Co-developed-by: Meagan Lloyd <meaganlloyd@linux.microsoft.com>
+Signed-off-by: Meagan Lloyd <meaganlloyd@linux.microsoft.com>
+Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
+---
+ drivers/i3c/master.c                   | 16 +++++++++++++++-
+ drivers/i3c/master/adi-i3c-master.c    |  5 ++++-
+ drivers/i3c/master/dw-i3c-master.c     |  2 +-
+ drivers/i3c/master/i3c-master-cdns.c   |  5 ++++-
+ drivers/i3c/master/mipi-i3c-hci/core.c |  2 +-
+ drivers/i3c/master/renesas-i3c.c       |  3 +++
+ drivers/net/mctp/mctp-i3c.c            | 12 ++++++------
+ include/linux/i3c/device.h             |  4 +++-
+ 8 files changed, 37 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
+index 2bd1bd25c674..79d6e1dcde3b 100644
+--- a/drivers/i3c/master.c
++++ b/drivers/i3c/master.c
+@@ -4128,6 +4128,7 @@ int i3c_dev_do_xfers_locked(struct i3c_dev_desc *dev, struct i3c_xfer *xfers,
+ 			    int nxfers, enum i3c_xfer_mode mode)
+ {
+ 	struct i3c_master_controller *master;
++	int i, ret;
+ 
+ 	if (!dev)
+ 		return -ENOENT;
+@@ -4139,7 +4140,20 @@ int i3c_dev_do_xfers_locked(struct i3c_dev_desc *dev, struct i3c_xfer *xfers,
+ 	if (mode != I3C_SDR && !(i3c_dev_supported_xfer_modes_locked(dev) & BIT(mode)))
+ 		return -EOPNOTSUPP;
+ 
+-	return master->ops->i3c_xfers(dev, xfers, nxfers, mode);
++	for (i = 0; i < nxfers; i++)
++		xfers[i].actual_len = 0;
++
++	ret = master->ops->i3c_xfers(dev, xfers, nxfers, mode);
++
++	/*
++	 * Writes leave actual_len at 0. A controller must not report more data
++	 * than was requested, and nothing counts as received if the transfer
++	 * failed.
++	 */
++	for (i = 0; i < nxfers; i++)
++		xfers[i].actual_len = ret ? 0 : min(xfers[i].actual_len, xfers[i].len);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(i3c_dev_do_xfers_locked);
+ 
+diff --git a/drivers/i3c/master/adi-i3c-master.c b/drivers/i3c/master/adi-i3c-master.c
+index ad57b7500678..ff838db8f6c9 100644
+--- a/drivers/i3c/master/adi-i3c-master.c
++++ b/drivers/i3c/master/adi-i3c-master.c
+@@ -413,8 +413,11 @@ static int adi_i3c_master_i3c_xfers(struct i3c_dev_desc *dev,
+ 
+ 	ret = xfer->ret;
+ 
+-	for (i = 0; i < nxfers; i++)
++	for (i = 0; i < nxfers; i++) {
+ 		xfers[i].err = adi_i3c_cmd_get_err(&xfer->cmds[i]);
++		if (xfers[i].rnw)
++			xfers[i].actual_len = xfer->cmds[i].rx_len;
++	}
+ 
+ 	return ret;
+ }
+diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
+index 76875301b5ce..0d29544944e6 100644
+--- a/drivers/i3c/master/dw-i3c-master.c
++++ b/drivers/i3c/master/dw-i3c-master.c
+@@ -1051,7 +1051,7 @@ static int dw_i3c_master_i3c_xfers(struct i3c_dev_desc *dev,
+ 		struct dw_i3c_cmd *cmd = &xfer->cmds[i];
+ 
+ 		if (i3c_xfers[i].rnw)
+-			i3c_xfers[i].len = cmd->rx_len;
++			i3c_xfers[i].actual_len = cmd->rx_len;
+ 	}
+ 
+ 	ret = xfer->ret;
+diff --git a/drivers/i3c/master/i3c-master-cdns.c b/drivers/i3c/master/i3c-master-cdns.c
+index 2d98c1ce9b12..331062c10b31 100644
+--- a/drivers/i3c/master/i3c-master-cdns.c
++++ b/drivers/i3c/master/i3c-master-cdns.c
+@@ -795,8 +795,11 @@ static int cdns_i3c_master_i3c_xfers(struct i3c_dev_desc *dev,
+ 
+ 	ret = cdns_xfer->ret;
+ 
+-	for (i = 0; i < nxfers; i++)
++	for (i = 0; i < nxfers; i++) {
+ 		xfers[i].err = cdns_i3c_cmd_get_err(&cdns_xfer->cmds[i]);
++		if (xfers[i].rnw)
++			xfers[i].actual_len = cdns_xfer->cmds[i].rx_len;
++	}
+ 
+ 	cdns_i3c_master_free_xfer(cdns_xfer);
+ 
+diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
+index 23853ca134fb..bb61a8628d98 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/core.c
++++ b/drivers/i3c/master/mipi-i3c-hci/core.c
+@@ -538,7 +538,7 @@ static int i3c_hci_i3c_xfers(struct i3c_dev_desc *dev,
+ 		goto out;
+ 	for (i = 0; i < nxfers; i++) {
+ 		if (xfer[i].rnw)
+-			i3c_xfers[i].len = RESP_DATA_LENGTH(xfer[i].response);
++			i3c_xfers[i].actual_len = RESP_DATA_LENGTH(xfer[i].response);
+ 		if (RESP_STATUS(xfer[i].response) != RESP_SUCCESS) {
+ 			ret = -EIO;
+ 			goto out;
+diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
+index 28c0927a0179..ab26b5a8c4ac 100644
+--- a/drivers/i3c/master/renesas-i3c.c
++++ b/drivers/i3c/master/renesas-i3c.c
+@@ -918,6 +918,9 @@ static int renesas_i3c_i3c_xfers(struct i3c_dev_desc *dev, struct i3c_xfer *i3c_
+ 		time_left = renesas_i3c_wait_xfer(i3c, xfer);
+ 		if (!time_left)
+ 			xfer_failed = true;
++
++		if (i3c_xfers[i].rnw && time_left && !xfer->ret)
++			i3c_xfers[i].actual_len = cmd->rx_count;
+ 	}
+ 
+ 	if (xfer_failed)
+diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
+index ae6a48b4e887..2e881da07d28 100644
+--- a/drivers/net/mctp/mctp-i3c.c
++++ b/drivers/net/mctp/mctp-i3c.c
+@@ -131,12 +131,12 @@ static int mctp_i3c_read(struct mctp_i3c_device *mi)
+ 	if (rc < 0)
+ 		goto err;
+ 
+-	if (WARN_ON_ONCE(xfer.len > mi->mrl)) {
++	if (WARN_ON_ONCE(xfer.actual_len > mi->mrl)) {
+ 		/* Bad i3c bus driver */
+ 		rc = -EIO;
+ 		goto err;
+ 	}
+-	if (xfer.len < MCTP_I3C_MINLEN) {
++	if (xfer.actual_len < MCTP_I3C_MINLEN) {
+ 		stats->rx_length_errors++;
+ 		rc = -EIO;
+ 		goto err;
+@@ -145,15 +145,15 @@ static int mctp_i3c_read(struct mctp_i3c_device *mi)
+ 	/* check PEC, including address byte */
+ 	addr = mi->addr << 1 | 1;
+ 	pec = i2c_smbus_pec(0, &addr, 1);
+-	pec = i2c_smbus_pec(pec, xfer.data.in, xfer.len - 1);
+-	if (pec != ((u8 *)xfer.data.in)[xfer.len - 1]) {
++	pec = i2c_smbus_pec(pec, xfer.data.in, xfer.actual_len - 1);
++	if (pec != ((u8 *)xfer.data.in)[xfer.actual_len - 1]) {
+ 		stats->rx_crc_errors++;
+ 		rc = -EINVAL;
+ 		goto err;
+ 	}
+ 
+ 	/* Remove PEC */
+-	skb_trim(skb, xfer.len - 1);
++	skb_trim(skb, xfer.actual_len - 1);
+ 
+ 	cb = __mctp_cb(skb);
+ 	cb->halen = PID_SIZE;
+@@ -163,7 +163,7 @@ static int mctp_i3c_read(struct mctp_i3c_device *mi)
+ 
+ 	if (net_status == NET_RX_SUCCESS) {
+ 		stats->rx_packets++;
+-		stats->rx_bytes += xfer.len - 1;
++		stats->rx_bytes += xfer.actual_len - 1;
+ 	} else {
+ 		stats->rx_dropped++;
+ 	}
+diff --git a/include/linux/i3c/device.h b/include/linux/i3c/device.h
+index cb3374e4f9fa..22f51df69cb6 100644
+--- a/include/linux/i3c/device.h
++++ b/include/linux/i3c/device.h
+@@ -59,7 +59,9 @@ enum i3c_xfer_mode {
+  * @rnw: encodes the transfer direction. true for a read, false for a write
+  * @cmd: Read/Write command in HDR mode, read: 0x80 - 0xff, write: 0x00 - 0x7f
+  * @len: transfer length in bytes of the transfer
+- * @actual_len: actual length in bytes are transferred by the controller
++ * @actual_len: number of bytes received on a read, valid only if the
++ *		transfer succeeded. Set by the controller driver and clamped
++ *		to @len by the core; 0 for a write
+  * @data: input/output buffer
+  * @data.in: input buffer. Must point to a DMA-able buffer
+  * @data.out: output buffer. Must point to a DMA-able buffer
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
+
+-- 
+linux-i3c mailing list
+linux-i3c@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-i3c
