@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AA5606A334
-	for <linux-i3c@archiver.kernel.org>; Wed,  9 Dec 2026 17:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6D5606A31A
+	for <linux-i3c@archiver.kernel.org>; Wed,  9 Dec 2026 17:50:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JJcUkdqy;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=sNTTyXvt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qa/ow6zZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=KxcPloif
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,46 +14,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bfkFNFEHOJwQ7ukk15nYY/Eyvro6Rk/4mqsz2qZlf+s=; b=JJcUkdqyBDlA2jGlEoknaWbr0z
-	WqOIFqB9MJfP12GV/s2MNGhQt71h5/35bqL5Cble+/Jxmt+YB2ggJbtRMJkyd6o4w0gMZOOYOzjiG
-	YiOqQybNp7MrmBPzTooWmujyJd4XWQP4USKvs6cVIG/L1DES6Y3zXUNDYAzK2O9oH0QE01sjd1zAZ
-	Px3OpMMokTT8hJoJDW114XVF3j3Ma1Q4dAXWWe77ZnIRWHpbKv8VJqSaMj2BV6Kme/SWcH8cTyeLD
-	SMZPBUSnnPzfN8K13x3HW+7z0fM7Q9A0ptqNZlaiaosNNahdsNQeGRZySJNrN8Od4ObiCbLvg0tz5
-	C/LgRcGA==;
+	bh=GVgVmZah5SBButbZrTqPE0phSN/KVachF+DyKznNng8=; b=Qa/ow6zZx4vcOjqV7wS3sc2f1X
+	RBltzp/jdeQWvAmhjc5+iToZjKXS7pYSpPGxZuR0/DvY5Kwbnshv8eIWUNFRxEtliXAH3Agdps9p+
+	qDEs+Z+R/YYy2rsxCJsBFhnApDOrT3gQjG8X71gh4ZStnL5bMrYJGrP8vQdW5znarsDzHf4g6X8l9
+	naadwOqIjd95SfI3L7iL484BzSmJsmMK1/7RD0o45THkAJFdXUpjgmvuTwSKFa7GVhdm3NQRIuH1h
+	k1IjHWGQfxad0t4P/AeQLpkm2hBvbClf4ts8euB91gbHGsAbuHVgIkqqJySVDhroQ4d3J9tnnlIfv
+	yB20JKxg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLiT-0000000CtGE-24JL;
-	Wed, 09 Dec 2026 17:44:33 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xbLoe-0000000CuPf-2wf8;
+	Wed, 09 Dec 2026 17:50:56 +0000
+Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLiR-0000000CtF9-0X1a
+	id 1xbLob-0000000CuOV-3YHp
 	for linux-i3c@lists.infradead.org;
-	Wed, 09 Dec 2026 17:44:32 +0000
+	Wed, 09 Dec 2026 17:50:54 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qKvPuhB8lnQnyn+8AbOfuGmfcxzl8QJTG1Ij9Kdt/LfWMqOX54/Qy0xFdoFLd64Howk455mcSP7B/xcMkQyLMPRSoECUKjD73dOGFZZGZuwCUtUtcV4W+5sbT8tLD+N9MkN/VED7yV3pvkz+dkadIUgo4ZW/FXk1OQbWAb7tK/y6VLv5FpOkhMe+n3V0qtdeS0UfH7CLtSB/73M7HBO0nWzZ/WVWccH1Jr8/paKAZQcl5BA2kPaGqpYitJdySIIAV/DzCM1mLV2+7IPJUdMjouVlOlNAcYSvP2ia1WAmO1QQPNVsRclYx+Z02sABTMLG4B+s6cn7jbjRecoWFYcfbw==
+ b=zDMJeS2zbDLewNwVi4Tqs3y1ycQ9wSr0uivYVQdg7Ldg5pAi/0G0CQGx4kldUPpCt5ctI2Trwv3ibf+4hurTYGa6cvC7tenD7/kSG3BTNj1aSGYoL7xysfX9PRSJk/ADJZ7xsiYVBF+mfpXybtVMsvXXtAl/GZY2uOWs+4WPtKgGl0rnFAMhkqPI+L6QAP/WiMHBH7OBAl0qi4U3bb8msz0qPyMOXSXIlX1WdSnwgSRQQpeut7XRQ5Vqfxq/mLBEG62FXD+9/aEQ0bX3hVR8LbzK4DwluZfRDT4hDOhOE1/BJPuOFgk3xdU6vIhYk014QEAohtxhlOmk8yqqp4OSeQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=G7DF53ghcWpVb/kF3El9E2L9+slf26vjg+WgDLait+M=;
- b=vo3Gbm3DsLbYd710DUV0e1oKw2Aluggv3ro8UoddQeLF9guh9CwMqzlAzHyamytr2ZMzJNBPkUL7wR+qLm7ldTJblU3YOm4Ap+A5n2pS6jwFagRC7Afpxjf+9EWY3OeqBkWakaxFuGjr9T+snmyXF+dQYzE87HfYdDXZQOG6Wk/4Jmhc4czN3n8cV9NiRAmitRQynGKdJyqmzzXanATGg2JCy5QCbDRDJF6PO3WzN7YhloxyA+QdqOsD4XfDGwENRqxXo5kq/ZfYZrCj9UIrsXQbFvLv38pmFm8+i9szahWNrGFKKjTShRT/tFsNq+ovwnT21dsL191HxNY3hJAuEg==
+ bh=yUD+XpTbt8LW2mk6S3XqNM3eI3z+Jq/uIzr7KHLWqZ8=;
+ b=UQ+ZvNMyt0g00ziPcWQNMbNNyFi62egKQdCsbP9ieELFT82/PMKgNkfx4VqSpITDRM0ywq+zZME6UJewRzgoHHkqdJsPJBlSjfAHnE9LJiQRGSM7zkxSimCO8Aj9AQvf5RAn+vzUuujUoeNZ80Y6osuYadRSl1f37EvRbzztCuebn4Vq5AJR020OimY3aIFBBJSchr4BCGgmmOBGSTuehuki5O1/eEXUNwf936m84vCzaZKutOxf5gCXQl6cAbEKTKXieuafmlTXmxazEN3tWKlkki5a5vjRNMLRoqcGFCUd4O1KkF7kKcxG/WipYADhfUYrrhCu/CWV/5IG1gNsiQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=G7DF53ghcWpVb/kF3El9E2L9+slf26vjg+WgDLait+M=;
- b=sNTTyXvta6SsVdzbX23ec8fDkMViTtSOa9vh5dLxgPgqMLXKHfBdEqKnJzjIPGJ2gdP/m9lXdhMhwUcsKEFug5jNlDb13aSt91bSFEq2WujtDmrMqOlteP7UL6mq43O65o1EZYTSRuwdiXVLBTG1TbUTPp4lbj9fMdkBGiSUiANrDzrNMeqo4OB1USvBiW2KcODKQDduTciV3cwTNYRdeA7tvetWbRg8KW4vhQ9nT1gxFCb+3SXWPHAdZ7Djy5ZZgVL2+BPhgCeibRg10gtwvmgOJ89CUs0JwLGAHNKDMgmlPrHVC+Uz/OlZyV8i4M9d3umbo5Y0p3HK8wEnOrNlPQ==
+ bh=yUD+XpTbt8LW2mk6S3XqNM3eI3z+Jq/uIzr7KHLWqZ8=;
+ b=KxcPloifcbsZSb1kWguApJAmlyzapKT2+BVPg95noKFiqLNCObRRZLFIH3oPdf4xYj5Bl2YVQ23XQXcb25k/mlhiRAvd34HOnKIzJyb5a6xllbyH180CK3IgSL68MPgOO2CFioKbq5Gn3IGKvWGXXpFDsg+/lNizoIX3Ly83V2qD6i6QBKzW12x7Kf2bPdee4GLmxMKAJLjQjvS1bKJ+uXKKARsvtxSjA0YflIfjC02kxw+Ky9p6sxsXqiftIz4C8Bh0lGpdxH9NovuIo2q7u2AEhvoPb0pF6QpycVnp+MAPm/RaTL3qLwbbeOh1ZTx7BfGr9+fGQoX08oRTPxuuRQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS1PR04MB9335.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 17:44:25 +0000
+ by PA1PR04MB10554.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 17:50:46 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 17:44:25 +0000
-Date: Wed, 9 Dec 2026 12:44:19 -0500
+ 17:50:46 +0000
+Date: Wed, 9 Dec 2026 12:50:40 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Sam Agazaryan <samagazaryan@google.com>
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
@@ -65,72 +65,72 @@ Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Zbigniew Lukwinski <zbigniew.lukwinski@linux.intel.com>,
 	Ravindra Yashvant Shinde <ravindra.yashvant.shinde@nxp.com>,
 	Bart Van Assche <bvanassche@acm.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] i3c: master: Drain IBI slot pool before freeing
-Message-ID: <axmTc9_xZiRz8VuI@lizhi-Precision-Tower-5810>
+Subject: Re: [PATCH v2 4/4] i3c: master: Preserve IBI workqueue across DAA
+Message-ID: <axmU8M14-09ijKdH@lizhi-Precision-Tower-5810>
 References: <20261205065552.2594113-1-samagazaryan@google.com>
- <20261205065552.2594113-4-samagazaryan@google.com>
+ <20261205065552.2594113-5-samagazaryan@google.com>
 Content-Disposition: inline
-In-Reply-To: <20261205065552.2594113-4-samagazaryan@google.com>
-X-ClientProxiedBy: CPAP307CA0007.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:3::12) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261205065552.2594113-5-samagazaryan@google.com>
+X-ClientProxiedBy: CPH1EPF0000054C.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::657) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS1PR04MB9335:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10554:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: edb373f8-4af7-4a0c-9e59-f183a0d82a9d
-request-id: 539652fb-8d09-4b24-fe96-08df561c10fa
-X-MS-Office365-Filtering-Correlation-Id: 539652fb-8d09-4b24-fe96-08df561c10fa
+client-request-id: c45d6b06-081b-4ef3-8f67-a8b913e299f8
+request-id: 164649ec-3781-4a88-2cae-08df561cf435
+X-MS-Office365-Filtering-Correlation-Id: 164649ec-3781-4a88-2cae-08df561cf435
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|366016|23010399003|7416014|1800799024|376014|56012099006|4143699003|5023799004|11063799006|6133799003|22082099003|18002099003|261026121527099003|10067099003|261028144727099003|261021123027099003|261021121427099003|261009223027099003|261022075727099003|261022105027099003|261009220027099003|261009221227099003|261102130727099003|261026140227099003|261022115727099003|261102123227099003|261009221727099003|261009223327099003;
-X-Microsoft-Antispam-Message-Info: m0lbDaq0DDfnbA/C2f7CFWJrjBb6cPy60flU34B9TOHDc+bBiJNEeJPF0D1kwJnGLufMMqyz52UEFDfMWfIltoIGSXROMj9sBj82Ou2pakfy3spZaTXr5dBj+keCgZfrx6Y+cENHqcaLvhhn6lrj2qYt8xaks48PWKEcc/beTeYB4Ghb+cj6VBZgKIRDSzB+j4iUgDCEN59GzK0ZEbpFpXo5551lejMCPePaPQg+yKqvtdt6LIEQGAKpFa4AiEtZUUZxtln1xkxy5hItQKBJJu8DZwX9D7jQKpAzQG9rUBI88Fo6N01R0y7OhNLLH0ROfsaYU1gFSfiZieQ+s/kqNpY6OMA0ZsWwyLiu+tO5+Npw/P7pAYRIy7ltFcspfxOBWR36ZaKKN6fFVdYo52hgsUoWQNfIw74B/MisaYkHBkbMjN6TjrdBDbFG7Wv51Wn2WYL7Zkjw31ImbHapQlgVxClnVxM9BeGS6ymZybxkferFJNZ7GqjLOm9g2fbNu3+Y1kLR80pvP1+1PAmpY2o49iPzOho4ks57WKnCI9PEErWH1cDoxuveAFxIaJ57pG3eMeV1fnSvXsTK7jFyavKoQf4ehVku137q5TmGcn22hDJV/SxYSXfcGd4tiV+qi6ma8CKdIQX/KU5t1uJ3s5s9OOiTy+cM4mVkkPtIlju0nX8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(7416014)(1800799024)(376014)(56012099006)(4143699003)(5023799004)(11063799006)(6133799003)(22082099003)(18002099003)(261026121527099003)(10067099003)(261028144727099003)(261021123027099003)(261021121427099003)(261009223027099003)(261022075727099003)(261022105027099003)(261009220027099003)(261009221227099003)(261102130727099003)(261026140227099003)(261022115727099003)(261102123227099003)(261009221727099003)(261009223327099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|19092799006|376014|366016|1800799024|23010399003|56012099006|11063799006|4143699003|261009223327099003|261009221227099003|261009220027099003|261009221727099003|261009223027099003|22082099003|18002099003|261022105027099003|261102123227099003|261028144727099003|261021123027099003|261026121527099003|261021121427099003|10067099003|261022115727099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: 434Ml3WdED6rHhXkhiKDEiDm1U0WH2JtARBYJ1857py++WNn1zq/6nBeAAUAtsyHela9dIMA37iVzBHigz0d26jb1z0H1OBSybw2AxT85uL3L33V82ozvAOb15EY5/40YyfXgw3WyMbm4aNjeHDIFdHGNNbsgVc5FD8G1/xohuJzhgVnNquyVQLXTG0xHTHkgc2J4RAxw78eeNWam1/TX9hlhtq/yHtnzrAvc/8VRO6onWna19hk9hlWDcTiBwODkCKsZC/+6zYcJ+yxl9zLSQAekr8uuq+yPp0WNadQSKyZQniSYXoGUmAizs8Kllg7IbJkWYJflGpbw2HT6FfiZ4VnIgSCGYRGYDyUz7cT9Cc4Y0NTsiao42ZYN383w5bHhKVxVE1RbYVM9MHUdIsMwNxkCehJWml9ixQoFdvxjp62A3PmCldE20g5RPYY6WXFuWW9hsUy1tXKw35OApXXJzhGYYgLmVJk2h7CridfxPE/+FP8gFsVlVnyZbrqhpDJav2ntMq2sJl+r/gT/G387STKqALRTo3iIXe7YZU2K+VpPk4IWngwg9gkniEjvE278QPlVIr6hizZ1vb/WhVi7g46sHd+T5d+tlo9lyZkmJm2Et1RtuDYuGlxW34HJkCyttbVr9s4RzQJ1vZ1f3A6VxSnAXEaHhdG81s97tHM6vs=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(19092799006)(376014)(366016)(1800799024)(23010399003)(56012099006)(11063799006)(4143699003)(261009223327099003)(261009221227099003)(261009220027099003)(261009221727099003)(261009223027099003)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021123027099003)(261026121527099003)(261021121427099003)(10067099003)(261022115727099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?9/6bb9w/3/RsrBaisFY4iEXjfNKpgGpUzbKAOPp+rtHbVg4+FG7TcuSjqSS9?=
- =?us-ascii?Q?vcD6xohYI6cFeLKPERoUWu3bA70axxWsxw5GDE5HLL1z35UjT9eo3FUnjd5q?=
- =?us-ascii?Q?GsyPbknEjqoQWbEiSbmV2AslehaA2Eq5B4HeTzlXbf8ijctKBSf7yR473qmF?=
- =?us-ascii?Q?XcmxFhuAkSRqKHleD6eEPoy+so1T+VsmAh5mop5/6tonx1OdOozIwXfFhqK4?=
- =?us-ascii?Q?EoMbuNgvgBShlvv/64HnY3t1RYKTyRvErYmZDSAB5lRnTIQVOj2rhs7WU0J/?=
- =?us-ascii?Q?yGy2KYkyGju4ZVZ2glHQd6bB+MIGdwcNknXpoYN2z5yZ2m2+BUYKlaGeKIKm?=
- =?us-ascii?Q?CgWM6m4MRpdHjahToamcRPA6lQeUR4KKS71l3tfbEfjQUWJ9y7nMUHy7kujm?=
- =?us-ascii?Q?GIEDZWKzl4e5kx5yvmsEkVkj5mo5IYaFE0+X0UBWo6PUOOWC7nI6hYnZq6XB?=
- =?us-ascii?Q?s79kvZ1QPy6hjxx+5MowIHauYDqx5LetLnoqHZNysLsWR0laILaduy4VvpnA?=
- =?us-ascii?Q?kg6lpgNf0JClviNX08W418e2lHjalU0HS5+sB2QI9IOEEGJt3W+H/4pfr28a?=
- =?us-ascii?Q?YXB5X2Uflcqa8DZFXM4QAvFOv8FWxq+VJU6utvwTFa8eAAk5htt0g43wHVgl?=
- =?us-ascii?Q?2HB4cEsNSqMTk6AXw2B804XJVIh7iq6YkOuLfUIzFZNiA6JCRj/+KKK3vxyB?=
- =?us-ascii?Q?vOTM935IJwvgTq39Sh6B9ETNfJyFq8MWeBE8CQCxEikFoRknWVNvOigzhTQP?=
- =?us-ascii?Q?W5Qam+r46RHUM4t9/33Edr1k4Z0wUN2MMY821WcUWdhxWvRM2CDNzHPrd3Xw?=
- =?us-ascii?Q?w3mZGC9pADz1mnVWV36Jf3gEMZvkAWkRjgDiWeIqbm9HboV7BAV9lYLSxVBu?=
- =?us-ascii?Q?ZKZ8k1FK48Pl28tfxB8CqZIlYRwtuozsF+C+2WJJBxQatT8tHCfd0B06P45B?=
- =?us-ascii?Q?gI2k9z2GNDqiZ25BmFDGgLATML+V2BFg4+hY/ah2QUrmt9UxiQMXVFqaQewV?=
- =?us-ascii?Q?bU4BB1XgZ9sN0NbDGaY+JqDPHysI03eOLDEfy7mzKcf0SR5GHMPvgKN8vV+c?=
- =?us-ascii?Q?E41rNIW6K4rqkFMvYAADlfzRdlAJn8YR2jjqeEKfmmJ0CBjV4+IfmGJmgAIV?=
- =?us-ascii?Q?7Olv9Zwh6wOddZoUkVKVO4xoNiCD82p5XYt8f/p6REzWu+Di6sNztvw+i9BD?=
- =?us-ascii?Q?ExqllssM2YF7XVnAblhd8E8fLX89TqzZ3/ecjTaXVmRzpPQyRmQSNz/CbXQr?=
- =?us-ascii?Q?Gnt4BsN0eFP7q14imeRax9hHcyoiNzeJVSddt/QpUa29ZySB1IB+iGAfqqxP?=
- =?us-ascii?Q?e9LhlS2GPd1azO4xD/wzn8sfPmXfn0iPJQVrxyH8U1Es+EZQ8F5Ertxj+esq?=
- =?us-ascii?Q?aWZ5gwl+0Q+6oYKoLUEDWXacpsOi81TXVeZctbm2pEtdRaHHE6XkA+CkK6ta?=
- =?us-ascii?Q?eQ9+iIh0iZNLkoFQcZ6Q+l9+miCN3BaGi6DsbCYoVpZHAQoK9A5oeBdMBZJ0?=
- =?us-ascii?Q?+jOpnyagNbDDNz+mX9uUvku9/2ph6c5be/ucB6Y6DLSrxC1aBShxavCYzQdR?=
- =?us-ascii?Q?2HM1SWgY0aHGn+OLSFvwjemn+50SJ65tbNsp4jyz7yXJPPTTjKz4yKFgrIpZ?=
- =?us-ascii?Q?u0O5HCiYeMXdjsJt+M0pZGitMkCsUd11wPWqSOOV0zfOx/0+Tou19fhD3x9R?=
- =?us-ascii?Q?ud/UII4ylVIEyS3LUVzIQvP0xpuSvRBD93aWfLGSOvKoIi1KD/VohYmOy3AB?=
- =?us-ascii?Q?60L9b+sG9z6m1JflrmKzI5kkf/44nWfQzDA81ifemt7m8NDGSZcZ?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?lp1ldYaGTeK2z3MX8FA/JzVNiBFxdoGTPe1AAbFFVLF9yUK9jgckMEkwen3F?=
+ =?us-ascii?Q?qF4YoYh1eXtNYHT+RdH/Dxej1tVVydylzAK0EDYhOWiB3ymZ3EtLybDYwoxs?=
+ =?us-ascii?Q?woYEgfhqE+JlmPffUxjBzARoAo6H+csKxVOLIdmDXhZHukUTOl7kg0dJJEfh?=
+ =?us-ascii?Q?6qV5UNeWMcFfI/E1QEvwieRlJ1W83QX/Vz+2cNn+yvzgJRlK8tgxokhOQuNu?=
+ =?us-ascii?Q?orLcd0ScUUU9Rsegj/WPMFbc1B3Udh1JQ8rCmgdewfCZ5Qd8RHIX2zYDDHJD?=
+ =?us-ascii?Q?WX68WP5ZhVYvSMIWObHuqa8frtLxnBuuRwQ7byDfLzR1zmsvbYkluXSHNrP4?=
+ =?us-ascii?Q?iJcl8ZD23Sijp21/GBh5s/hJzTb8IOy4TWHPY/ttGq+oCdpReiU5EFnH/Rxp?=
+ =?us-ascii?Q?rMS7khDPLje9GqpBosnTdu6LfkT16Mgx0NW9qKryGxfg1sicDogwjGeMa0Kq?=
+ =?us-ascii?Q?tcF5t2QOpNsIjrxIkM0z/5/1xLrrApvkSKexzmPNaDBo0Wz7lWEVmPMqKiET?=
+ =?us-ascii?Q?ZWMMNm1/HzC4x21rWhmrYf7HThIZOs124gkoxOU5Qp0If1o6X+e3xc/YfeBh?=
+ =?us-ascii?Q?Y+JutPx7GgCxYD6C0VQHcNmNJ8oqcGQ8xTizoOlQ0z7SXUgNVbMm8jNqVjnN?=
+ =?us-ascii?Q?UwiuUbv3k32r73jsWHex41RhMeTrEW/MpafsBZ6YLbBp4BMZfyJliKH2DIlR?=
+ =?us-ascii?Q?5JLz+LsXx129Y0mxHQwW1A0Q5s/zpTkOePnuPNc16N2VhNeKjXjR2S28Qsgq?=
+ =?us-ascii?Q?j5LcEvZ/o0V5fbG5oJrm16q/8cUXLyqSD/48eZgJ0CIVmA05xU/VRTzLaWI0?=
+ =?us-ascii?Q?HTfj0Yfsr9KHlCg+SqL/fR0DHvYdgszNK83mS2eMPZV3EELmspUcYrFrPPAC?=
+ =?us-ascii?Q?4vvLhIx5SGz/T/3IJiVhLsa6DAMewUrtMBOC2jLxuqdXTDC7IhVE4M81DQi8?=
+ =?us-ascii?Q?5fj6Y/JsohhYmtrg7wEFuoP++bmTYukGnQPkVczj+BalZAuZ7pwZy591mMTT?=
+ =?us-ascii?Q?AiHh/TdWS5iit1DzvPZeUJqCy/jTUqkijwgo1ONxkCkI9eD/lpv5lOsQzz06?=
+ =?us-ascii?Q?C49xd2M6Hi8QiN3PxVQ6D/IyU4g8gXX7OJtPKsqQKKiGUTKAOW+V4cAsHpEH?=
+ =?us-ascii?Q?W1nQ28SeU2ccsbsNYgZW8InvpU2Is+Xwvv9zymEbrTj4AphGDumFprA9KHvg?=
+ =?us-ascii?Q?awRgEGB9nFHSZP7aJOm/cOF4GdN2dOs3p7R2IzEsj9DDcK6raOKGZDkRFuyi?=
+ =?us-ascii?Q?0MYHzl8USWDJpgCi/7rqeqcZF5/66DAb/Ktn4VXLrKFkeU3o2Xuv1XTJLzhf?=
+ =?us-ascii?Q?gBz9hMEBIFB2FwchoxupLIc13MvmwnB2m1rSIfUzcuKupnkDoO2ppz2SdBsO?=
+ =?us-ascii?Q?ps5/s/wCL083kmkbtx0uQTXrUulWoOhMHJdmHO1c/AwCr/HaAvoTdimy2AF0?=
+ =?us-ascii?Q?RAcXeX6fMRJHkFtQlKXitK9TAuRPqFBBadMvZGr6d7Ea5xkKuwyuMDz8ngL5?=
+ =?us-ascii?Q?+OLLi8CPCjN465V4f54sYaHsd2BZoW6IrFOxeCQfcC854uJ3Os1tIiLzDo8o?=
+ =?us-ascii?Q?gt0bdt9KzP24WtddeIGilVQgN0/mASbD0a2+VsStzlEhFH+wSL5wJmhLsXU/?=
+ =?us-ascii?Q?ITMy9ljQJDcNdmiOk78N5QAL9DeoD4WPRe9LD+tSp10A/oLeu+9LyEW3jn3p?=
+ =?us-ascii?Q?claTfwxmP+YWYfO1+BzP0WLQJK/sQT3QpmEAFBAWQbxDdB58gai+CMtoUS/d?=
+ =?us-ascii?Q?xyo5nl3vHBB6uZhmzfIW7gPruYFH+VDuC0qcpm4u/P0JZFZe4agG?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 539652fb-8d09-4b24-fe96-08df561c10fa
+X-MS-Exchange-CrossTenant-Network-Message-Id: 164649ec-3781-4a88-2cae-08df561cf435
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:44:25.6733
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:50:46.7193
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 87w8GR0aPNNspI39dv5u4K/rC6xzDCaSAlmw+5jYDueQdCA8Ikh1D3GVTzlGq8ydA/BBrbaTKGjjHxBp+hb0yTqi+wjQIobThtCC4kmK5f9U8N5tzhaH7B5RjyU1QzNq
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR04MB9335
+X-MS-Exchange-CrossTenant-UserPrincipalName: vDbnsk73Q6sXmSIUUgkQP3bbVI4bINhkV1I+mqIYls9UvRo5FFgrFY7RXD67AHkQrPUeprJQz1qHQVH48vG2nKxUug8yAidS/uatUeAuZ9u5Bey+DCyD9ZQGOYhvD+y4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10554
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_094431_336818_4522E865 
-X-CRM114-Status: GOOD (  34.36  )
+X-CRM114-CacheID: sfid-20261209_095053_896779_B56B8D96 
+X-CRM114-Status: GOOD (  29.93  )
 X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -151,383 +151,113 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 05, 2026 at 06:55:51AM +0000, Sam Agazaryan wrote:
-> When DAA re-adds a device that is already known, as on a Hot-Join after
-> a target reset, __i3c_master_add_i3c_dev_locked() clears
-> olddev->ibi->enabled before calling i3c_dev_free_ibi_locked(). That
-> skips the wait for pending IBIs, so the controller frees its IBI pool
-> while slot work is still queued or running on dev->ibi->wq. The handler
-> then recycles its slot through the controller, whose per-device IBI
-> data is already gone:
+On Sat, Dec 05, 2026 at 06:55:52AM +0000, Sam Agazaryan wrote:
+> When DAA re-adds a device that is already known,
+> __i3c_master_add_i3c_dev_locked() runs with the bus maintenance lock
+> held and calls i3c_dev_free_ibi_locked() on the old descriptor. That
+> destroys its IBI workqueue, which waits for any handler still running.
+> If that handler starts a private transfer, as mctp_i3c_ibi_handler()
+> does, it blocks on the bus lock and the two deadlock:
 >
->   Internal error: Oops: 0000000096000004 [#1] SMP
->   Workqueue: 10-20a0168000f i3c_master_handle_ibi
->   pc : hci_dma_recycle_ibi_slot+0x1c/0x38
->   lr : i3c_hci_recycle_ibi_slot+0x2c/0x40
+>   INFO: task i3c-hub-detecto:895 blocked for more than 120 seconds.
 >   Call trace:
->    hci_dma_recycle_ibi_slot+0x1c/0x38 (P)
->    i3c_hci_recycle_ibi_slot+0x2c/0x40
->    i3c_master_handle_ibi+0x78/0xe0
->    process_one_work+0x154/0x3b0
->    worker_thread+0x28c/0x3a0
+>    __flush_workqueue+0x104/0x3a8
+>    drain_workqueue+0xb4/0x158
+>    destroy_workqueue+0x5c/0x2c8
+>    i3c_dev_free_ibi_locked+0x50/0x88
+>    i3c_master_add_i3c_dev_locked+0x248/0x3b8
+>    hci_cmd_v1_daa+0x214/0x448
+>    i3c_hci_daa+0x1c/0x30
+>    i3c_master_do_daa+0x58/0x130
 >
-> A controller can also free the pool while it still holds a slot it has
-> not queued yet. mipi-i3c-hci in PIO mode, for example, keeps a slot
-> across interrupts until the whole IBI payload has arrived.
+>   INFO: task kworker/u16:1:141099 blocked for more than 121 seconds.
+>   Workqueue: 10-20a0168000f i3c_master_handle_ibi
+>   Call trace:
+>    rwsem_down_read_slowpath+0x21c/0x528
+>    down_read+0x48/0xd0
+>    i3c_bus_normaluse_lock+0x18/0x28
+>    i3c_device_do_priv_xfers+0x7c/0xb8
+>    mctp_i3c_ibi_handler+0x170/0x308
+>    i3c_master_handle_ibi+0x60/0xe0
 >
-> Make the pool safe to free while slots are in use. Each slot now records
-> its pool, and i3c_master_queue_ibi() records the IBI info and device the
-> handler needs, so i3c_master_handle_ibi() no longer uses slot->dev and
-> returns the slot straight to its pool. The pool counts the slots it has
-> handed out. i3c_generic_ibi_free_pool() stops handing out slots and
-> cancels IBI work that has not started, and the pool is freed when its
-> last slot comes back: in i3c_generic_ibi_free_pool() itself, when the
-> controller returns a slot it still held, or when a running handler
-> finishes.
+> Free only the controller IBI resources of the old descriptor and move
+> its IBI info, workqueue included, to the new one.
 >
-> This assumes every slot passed to i3c_master_queue_ibi() comes from a
-> generic IBI pool, which is true for all in-tree drivers. A slot that a
-> controller never returns now keeps its pool allocated, where
-> i3c_generic_ibi_free_pool() used to warn and free the pool anyway.
+> If requesting controller IBI resources for the new descriptor fails,
+> keep the IBI info on it anyway, marked as having no controller
+> resources. A handler may still be running on its workqueue, and keeping
+> it there means i3c_device_free_ibi() still waits for that handler when
+> the driver unbinds. Enabling IBIs on such a device fails with -ENODEV,
+> and disabling or freeing them skips the controller.
+>
+> This depends on the previous patch, since the controller now frees the
+> old IBI pool while a handler may still be running. IBIs queued for the
+> old descriptor that have not started are dropped, and a handler that is
+> already running completes against the new one.
 >
 > Fixes: 9fd00df05e81 ("i3c: master: handle IBIs in order they came")
 > Fixes: 36faa04ce3d9 ("i3c: master: Remove i3c_dev_disable_ibi_locked(olddev) on device hotjoin")
 > Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
 > ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
 >
 > Notes:
 >     Changes in v2:
->     - Count slots in use and free the pool when the last one comes back,
->       instead of from a work item on the IBI workqueue. This also covers a
->       slot the controller has taken but not queued yet (Sashiko).
->     - Use guard() and scoped_guard() for the pool lock (Frank).
->     - Track queued slots on the existing pool->pending list.
->     - Document the pool and slot structures, including what the lock
->       protects.
->     - Update the IBI slot API documentation now that the core returns slots
->       to their generic pool itself (Sashiko).
+>     - If requesting controller IBI resources for the new descriptor fails,
+>       keep the IBI info on it, marked as having no controller resources,
+>       instead of destroying its workqueue from a system workqueue. Driver
+>       teardown then still waits for a running handler (Sashiko).
+>     - Drop the destroy_work member this made unnecessary.
 >
->  drivers/i3c/master.c       | 178 +++++++++++++++++++++++++++++--------
->  include/linux/i3c/master.h |  12 +--
->  2 files changed, 149 insertions(+), 41 deletions(-)
+>  drivers/i3c/master.c       | 52 ++++++++++++++++++++++++++++++--------
+>  include/linux/i3c/master.h |  5 ++++
+>  2 files changed, 46 insertions(+), 11 deletions(-)
 >
 > diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-> index 17f9e8025e49..e52254f65145 100644
+> index e52254f65145..58112c0dd5fd 100644
 > --- a/drivers/i3c/master.c
 > +++ b/drivers/i3c/master.c
-> @@ -3660,14 +3660,41 @@ static void i3c_master_unregister_i3c_devs(struct i3c_master_controller *master)
->  /* Approximate time for IBI handler to run */
->  #define I3C_WAKEUP_PROCESSING_TIME_MS 100
->
-> +/**
-> + * struct i3c_generic_ibi_slot - slot of a generic IBI pool
-> + * @node: entry in the free_slots or pending list of @pool
-> + * @base: the slot handed to the controller driver
-> + * @pool: the pool this slot belongs to
-> + * @ibi: IBI info of the device the queued IBI came from
-> + * @i3cdev: device passed to the IBI handler
-> + */
->  struct i3c_generic_ibi_slot {
->  	struct list_head node;
->  	struct i3c_ibi_slot base;
-> +	struct i3c_generic_ibi_pool *pool;
-> +	struct i3c_device_ibi_info *ibi;
-> +	struct i3c_device *i3cdev;
->  };
->
-> +/**
-> + * struct i3c_generic_ibi_pool - generic IBI slot pool
-> + * @lock: protects @num_in_use, @stopping, both slot lists, and the @ibi and
-> + *	  @i3cdev members of each slot
-> + * @num_slots: number of entries in @slots
-> + * @num_in_use: slots handed out and not returned yet
-> + * @stopping: set by i3c_generic_ibi_free_pool(). The pool is freed once
-> + *	      @num_in_use drops to 0
-> + * @payload_buf: payload storage shared by all slots
-> + * @free_slots: slots available to the controller driver
-> + * @pending: slots queued to the device IBI workqueue whose handler has not
-> + *	     started yet
-> + * @slots: the slots
-> + */
->  struct i3c_generic_ibi_pool {
->  	spinlock_t lock;
->  	unsigned int num_slots;
-> +	unsigned int num_in_use;
-> +	bool stopping;
->  	void *payload_buf;
->  	struct list_head free_slots;
->  	struct list_head pending;
-> @@ -3684,14 +3711,32 @@ struct i3c_generic_ibi_pool {
->   */
->  void i3c_master_queue_ibi(struct i3c_dev_desc *dev, struct i3c_ibi_slot *slot)
+> @@ -2768,6 +2768,7 @@ static void __i3c_master_add_i3c_dev_locked(struct i3c_master_controller *master
+>  					    u8 addr, bool probe)
 >  {
-> -	if (!dev->ibi || !slot)
-> +	struct i3c_generic_ibi_slot *gslot;
-> +	struct i3c_generic_ibi_pool *pool;
-> +
-> +	if (!slot)
->  		return;
+>  	struct i3c_device_info info = { .dyn_addr = addr };
+> +	struct i3c_device_ibi_info *old_ibi = NULL;
+>  	struct i3c_dev_desc *newdev, *olddev;
+>  	u8 old_dyn_addr = addr, expected_dyn_addr;
+>  	struct i3c_ibi_setup ibireq = { };
+> @@ -2810,10 +2811,9 @@ static void __i3c_master_add_i3c_dev_locked(struct i3c_master_controller *master
+>  			newdev->dev->desc = newdev;
 >
-> -	if (device_may_wakeup(&dev->dev->dev))
-> -		pm_wakeup_event(&dev->dev->dev, I3C_WAKEUP_PROCESSING_TIME_MS);
-> +	gslot = container_of(slot, struct i3c_generic_ibi_slot, base);
-> +	pool = gslot->pool;
-> +
-> +	scoped_guard(spinlock_irqsave, &pool->lock) {
-> +		if (!pool->stopping && dev->ibi && dev->ibi->wq) {
-> +			if (device_may_wakeup(&dev->dev->dev))
-> +				pm_wakeup_event(&dev->dev->dev,
-> +						I3C_WAKEUP_PROCESSING_TIME_MS);
-> +
-> +			gslot->ibi = dev->ibi;
-> +			gslot->i3cdev = READ_ONCE(dev->dev);
-> +			list_add_tail(&gslot->node, &pool->pending);
-> +			atomic_inc(&dev->ibi->pending_ibis);
-> +			queue_work(dev->ibi->wq, &slot->work);
-> +			return;
-> +		}
-> +	}
->
-> -	atomic_inc(&dev->ibi->pending_ibis);
-> -	queue_work(dev->ibi->wq, &slot->work);
-> +	/* The pool or the device IBI is being torn down, drop this IBI. */
-> +	i3c_generic_ibi_recycle_slot(pool, slot);
->  }
->  EXPORT_SYMBOL_GPL(i3c_master_queue_ibi);
->
-> @@ -3699,18 +3744,35 @@ static void i3c_master_handle_ibi(struct work_struct *work)
->  {
->  	struct i3c_ibi_slot *slot = container_of(work, struct i3c_ibi_slot,
->  						 work);
-> -	struct i3c_dev_desc *dev = slot->dev;
-> +	struct i3c_generic_ibi_slot *gslot =
-> +		container_of(slot, struct i3c_generic_ibi_slot, base);
-> +	struct i3c_generic_ibi_pool *pool = gslot->pool;
-> +	struct i3c_device_ibi_info *ibi;
-> +	struct i3c_device *i3cdev;
->  	struct i3c_ibi_payload payload;
->
-> +	scoped_guard(spinlock_irqsave, &pool->lock) {
-> +		list_del(&gslot->node);
-> +		ibi = gslot->ibi;
-> +		i3cdev = gslot->i3cdev;
-> +	}
-> +
->  	payload.data = slot->data;
->  	payload.len = slot->len;
->
-> -	if (dev->dev)
-> -		dev->ibi->handler(dev->dev, &payload);
-> +	if (i3cdev)
-> +		ibi->handler(i3cdev, &payload);
-> +
-> +	/*
-> +	 * Recycle the slot directly into its pool rather than through
-> +	 * i3c_dev_recycle_ibi_slot_controller(slot->dev, slot), as slot->dev
-> +	 * may have been detached and freed during DAA while the handler slept.
-> +	 * This can free the pool, so the slot must not be used afterwards.
-> +	 */
-> +	i3c_generic_ibi_recycle_slot(pool, slot);
->
-> -	i3c_dev_recycle_ibi_slot_controller(dev, slot);
-> -	if (atomic_dec_and_test(&dev->ibi->pending_ibis))
-> -		complete(&dev->ibi->all_ibis_handled);
-> +	if (atomic_dec_and_test(&ibi->pending_ibis))
-> +		complete(&ibi->all_ibis_handled);
->  }
->
->  static void i3c_master_init_ibi_slot(struct i3c_dev_desc *dev,
-> @@ -3720,13 +3782,7 @@ static void i3c_master_init_ibi_slot(struct i3c_dev_desc *dev,
->  	INIT_WORK(&slot->work, i3c_master_handle_ibi);
->  }
->
-> -/**
-> - * i3c_generic_ibi_free_pool() - Free a generic IBI pool
-> - * @pool: the IBI pool to free
-> - *
-> - * Free all IBI slots allated by a generic IBI pool.
-> - */
-> -void i3c_generic_ibi_free_pool(struct i3c_generic_ibi_pool *pool)
-> +static void i3c_generic_ibi_destroy_pool(struct i3c_generic_ibi_pool *pool)
->  {
->  	struct i3c_generic_ibi_slot *slot;
->  	unsigned int nslots = 0;
-> @@ -3747,6 +3803,42 @@ void i3c_generic_ibi_free_pool(struct i3c_generic_ibi_pool *pool)
->  	kfree(pool->payload_buf);
->  	kfree(pool);
->  }
-> +
-> +/**
-> + * i3c_generic_ibi_free_pool() - Free a generic IBI pool
-> + * @pool: the IBI pool to free
-> + *
-> + * Stop handing out slots from a generic IBI pool and cancel IBI work that
-> + * has not started yet. The pool is freed once all its slots are back: right
-> + * away if none is in use, otherwise when the controller or a running IBI
-> + * handler returns the last one.
-> + */
-> +void i3c_generic_ibi_free_pool(struct i3c_generic_ibi_pool *pool)
-> +{
-> +	struct i3c_generic_ibi_slot *slot, *tmp;
-> +	struct i3c_device_ibi_info *ibi;
-> +	bool destroy;
-> +
-> +	scoped_guard(spinlock_irqsave, &pool->lock) {
-> +		pool->stopping = true;
-> +		list_for_each_entry_safe(slot, tmp, &pool->pending, node) {
-> +			/* A handler that has started returns its own slot. */
-> +			if (!cancel_work(&slot->base.work))
-> +				continue;
-> +
-> +			ibi = slot->ibi;
-> +			slot->ibi = NULL;
-> +			list_move_tail(&slot->node, &pool->free_slots);
-> +			pool->num_in_use--;
-> +			if (atomic_dec_and_test(&ibi->pending_ibis))
-> +				complete(&ibi->all_ibis_handled);
-> +		}
-> +		destroy = !pool->num_in_use;
-> +	}
-> +
-> +	if (destroy)
-> +		i3c_generic_ibi_destroy_pool(pool);
-> +}
->  EXPORT_SYMBOL_GPL(i3c_generic_ibi_free_pool);
->
->  /**
-> @@ -3788,6 +3880,7 @@ i3c_generic_ibi_alloc_pool(struct i3c_dev_desc *dev,
->
->  	for (i = 0; i < req->num_slots; i++) {
->  		slot = &pool->slots[i];
-> +		slot->pool = pool;
->  		i3c_master_init_ibi_slot(dev, &slot->base);
->
->  		if (req->max_payload_len)
-> @@ -3813,10 +3906,10 @@ EXPORT_SYMBOL_GPL(i3c_generic_ibi_alloc_pool);
->   *
->   * Invoke the current controller's IBI slot recycling callback.
->   *
-> - * Context: Called from the generic IBI work handler in workqueue context.
-> - * No bus lock is taken here: the controller owns its IBI pool and is
-> - * responsible for synchronizing access to it. The generic pool
-> - * implementation uses its own spinlock.
-> + * Context: The generic IBI work handler no longer calls this, it returns
-> + * slots to their generic pool directly. No bus lock is taken here: the
-> + * controller owns its IBI pool and is responsible for synchronizing access to
-> + * it. The generic pool implementation uses its own spinlock.
->   */
->  void i3c_dev_recycle_ibi_slot_controller(struct i3c_dev_desc *dev,
->  					 struct i3c_ibi_slot *slot)
-> @@ -3836,22 +3929,27 @@ EXPORT_SYMBOL_GPL(i3c_dev_recycle_ibi_slot_controller);
->   * The slot should be returned to the pool using i3c_generic_ibi_recycle_slot()
->   * when it's no longer needed.
->   *
-> - * Return: a pointer to a free slot, or NULL if there's no free slot available.
-> + * Return: a pointer to a free slot, or NULL if there's no free slot available
-> + * or the pool is being freed.
->   */
->  struct i3c_ibi_slot *
->  i3c_generic_ibi_get_free_slot(struct i3c_generic_ibi_pool *pool)
->  {
->  	struct i3c_generic_ibi_slot *slot;
-> -	unsigned long flags;
->
-> -	spin_lock_irqsave(&pool->lock, flags);
-> +	guard(spinlock_irqsave)(&pool->lock);
-> +	if (pool->stopping)
-> +		return NULL;
-> +
->  	slot = list_first_entry_or_null(&pool->free_slots,
->  					struct i3c_generic_ibi_slot, node);
-> -	if (slot)
-> -		list_del(&slot->node);
-> -	spin_unlock_irqrestore(&pool->lock, flags);
-> +	if (!slot)
-> +		return NULL;
-> +
-> +	list_del(&slot->node);
-> +	pool->num_in_use++;
->
-> -	return slot ? &slot->base : NULL;
-> +	return &slot->base;
->  }
->  EXPORT_SYMBOL_GPL(i3c_generic_ibi_get_free_slot);
->
-> @@ -3860,22 +3958,32 @@ EXPORT_SYMBOL_GPL(i3c_generic_ibi_get_free_slot);
->   * @pool: the pool to return the IBI slot to
->   * @s: IBI slot to recycle
->   *
-> - * Add an IBI slot back to its generic IBI pool. Should be called from the
-> - * master driver struct_master_controller_ops->recycle_ibi() method.
-> + * Add an IBI slot back to its generic IBI pool. The core calls this once the
-> + * IBI handler has run. A controller driver calls it to return a slot it took
-> + * with i3c_generic_ibi_get_free_slot() but did not queue. If
-> + * i3c_generic_ibi_free_pool() has been called and this was the last slot in
-> + * use, the pool is freed.
->   */
->  void i3c_generic_ibi_recycle_slot(struct i3c_generic_ibi_pool *pool,
->  				  struct i3c_ibi_slot *s)
->  {
->  	struct i3c_generic_ibi_slot *slot;
-> -	unsigned long flags;
-> +	bool destroy;
->
->  	if (!s)
->  		return;
->
->  	slot = container_of(s, struct i3c_generic_ibi_slot, base);
-> -	spin_lock_irqsave(&pool->lock, flags);
-> -	list_add_tail(&slot->node, &pool->free_slots);
-> -	spin_unlock_irqrestore(&pool->lock, flags);
-> +	scoped_guard(spinlock_irqsave, &pool->lock) {
-> +		slot->ibi = NULL;
-> +		list_add_tail(&slot->node, &pool->free_slots);
-> +		pool->num_in_use--;
-> +		destroy = pool->stopping && !pool->num_in_use;
-> +	}
-> +
-> +	/* The last slot is back after i3c_generic_ibi_free_pool(). */
-> +	if (destroy)
-> +		i3c_generic_ibi_destroy_pool(pool);
->  }
->  EXPORT_SYMBOL_GPL(i3c_generic_ibi_recycle_slot);
->
-> diff --git a/include/linux/i3c/master.h b/include/linux/i3c/master.h
-> index b04fdadbbe69..f0b8fe89a3cc 100644
-> --- a/include/linux/i3c/master.h
-> +++ b/include/linux/i3c/master.h
-> @@ -111,8 +111,9 @@ struct i2c_dev_desc {
->   * slot in its IBI slot pool, retrieve the IBI payload and queue the IBI using
->   * i3c_master_queue_ibi().
->   *
-> - * How IBI slots are allocated is left to the I3C master driver, though, for
-> - * simple kmalloc-based allocation, the generic IBI slot pool can be used.
-> + * IBI slots must come from a generic IBI slot pool, see
-> + * i3c_generic_ibi_alloc_pool(). Once the IBI handler has run, the core returns
-> + * the slot to its pool.
->   */
->  struct i3c_ibi_slot {
->  	struct work_struct work;
-> @@ -467,10 +468,9 @@ struct i3c_bus {
->   *		 flag set and then deactivate the hardware IRQ on the
->   *		 controller end.
->   *		 This method is mandatory only if ->request_ibi is not NULL.
-> - * @recycle_ibi_slot: recycle an IBI slot. Called every time an IBI has been
-> - *		      processed by its handler. The IBI slot should be put back
-> - *		      in the IBI slot pool so that the controller can re-use it
-> - *		      for a future IBI
-> + * @recycle_ibi_slot: recycle an IBI slot. The core no longer calls this: it
-> + *		      returns IBI slots to their generic pool itself once the
-> + *		      IBI handler has run.
->   *		      This method is mandatory only if ->request_ibi is not
->   *		      NULL.
->   * @enable_hotjoin: enable hot join event detect.
-> --
-> 2.56.1.915.g69d5ec7298-goog
->
+>  		/*
+> -		 * We need to restore the IBI state too, so let's save the
+> -		 * IBI information and try to restore them after olddev has
+> -		 * been detached+released and its IBI has been stopped and
+> -		 * the associated resources have been freed.
+> +		 * We need to restore the IBI state too, so save the IBI
+> +		 * information and move it to newdev once olddev has been
+> +		 * detached and released.
+>  		 */
+>  		mutex_lock(&olddev->ibi_lock);
+>  		if (olddev->ibi) {
+> @@ -2829,9 +2829,21 @@ static void __i3c_master_add_i3c_dev_locked(struct i3c_master_controller *master
+>  			 * a new address. This will result in NACK or timeout.
+>  			 * So, update the olddev->ibi->enabled flag to false
+>  			 * to avoid DISEC with OldAddr.
+> +			 *
+> +			 * Free only the controller IBI resources and hand
+> +			 * olddev->ibi, workqueue included, over to newdev.
+> +			 * Destroying the workqueue here would wait for any
+> +			 * running IBI handler while we hold the bus
+> +			 * maintenance lock, and the handler may be waiting
+> +			 * for that lock.
+>  			 */
+>  			olddev->ibi->enabled = false;
+> -			i3c_dev_free_ibi_locked(olddev);
+> +			if (olddev->ibi->has_controller_resources) {
+
+I remember you add dev information in ibi. Can you check if (olddev == ibi->dev)
+instead of adding new has_controller_resources?
+
+Frank
 
 -- 
 linux-i3c mailing list
