@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75308606A32D
-	for <linux-i3c@archiver.kernel.org>; Wed,  9 Dec 2026 17:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47230606A330
+	for <linux-i3c@archiver.kernel.org>; Wed,  9 Dec 2026 18:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rcyG7LuE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=N7k+WYit
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GaVhUa0X;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=eOz0rYV7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,121 +14,126 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RvPD1gYr07uZGzDxbZvs5roDVDKPndeCJZ00DFt90zs=; b=rcyG7LuEwQLrR8ZguBR1zYATm4
-	Ecf/jJhGYCi0pubeZ+15WnT0qf6bAjXwfSV/s0QWdwfqmWazYgVd2YQMqkcw/xdNtZKCD3BVWspdE
-	ordGMOZn+BdwVPLowIg975wZGfWmYbZR6WRUYrio8fyVknZ6bi25YRyXdVpEzYdVhIO22SnX7bGDP
-	ImD/GN3a/r9RQHuS9u6T4uYlrgshiXpL7KduV6iIRfYDra0XZpVkYlWga0WFVXhkJXAVXgLzcNCMH
-	q67aH4/Z5Qyri9pH2UZWtLDQFjzoKr7KPOBZU4X+jR2n0w67L3JPQCRPLODuLr5V/AfjAo3DxfzGn
-	slZ2Rc0Q==;
+	bh=3A2DJ8qHXxy0yGlfCOpDRwc/R/rXQU14ZSUwL2f2y5E=; b=GaVhUa0Xvgn2yadK3UYnLzWMpU
+	vvzLLOtbbID9yOuJtfoi4Vfsl+O8Ts34mhW/Z6buo7SjmHA5d6Y77mh7NHm6vBoWIACaqomCkPVB1
+	+NnxkVsJk9Rpd+SQ55CtahlvWf6PpjuivkTAHwpkGA+i8OF5cNFEGCgPPbeUerTnNBA/ieNHPa2l3
+	vnvbx6GRNy96ZFD1n/UOdBtx4ISmGHEDwKQ93LNgETcQNRDWBps2JlVnZ0axCOWTBCKbtiYLa7biw
+	eCRTmIM/Udt/eelPwlDlep8ZAez/nA/ez0qS/7vUtxpJ9BuxH78Y7tuCgn+Fy6m7aXXRNE7gUX1HS
+	wzp/xHeg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLto-0000000CvBd-0u54;
-	Wed, 09 Dec 2026 17:56:16 +0000
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	id 1xbLxq-0000000Cvih-0ACH;
+	Wed, 09 Dec 2026 18:00:26 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLtl-0000000CvAL-1g8a
-	for linux-i3c@lists.infradead.org;
-	Wed, 09 Dec 2026 17:56:14 +0000
+	id 1xbLxm-0000000Cvi8-1YjF;
+	Wed, 09 Dec 2026 18:00:24 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Pq4OEvIIS+Y23FMgo0YeZp7D5vhx8S6r31uKsV83L28Pt/8FCSYCJouXII+X//jKku6U1WVD1vVnh6OccX22wOSMQfsy2OdyMH1IgC9l+TjLlsfF+/vOFJ6Iqfn7dmGov1LYWqPzCVijh95JoFt0DSkDfG6snguSP1bxzFzgD8Ay1omrxBQNNm+stZ+lalAPBtjsVzsgz3jvWHE8fU43jTKOLXN3vwTNCTkC1B1HQT6Va7ClRw4En33kU64jj3YKSk/i6GGIfETKQtGJmF5JQq9iAywky6COQlvHGwTi7apitrdH2y2/tWLUdm39EkS1NL3aJuTUuvMDrfELA86SMw==
+ b=JVQKWJNhWv19eDjNMefdy6VaIhOEu/ncR7DDMq2X8GIJfK/VXeM9OKq+4FGcACwq6e0s0+ulQm0Hi1bSZKL3nVtjciwYq+ofEkHL58+N69AV0MUJyluHVTTMJbkMtJvENJpRp4wLo1Txz7LvLOsa0NtZpOo1jjZAPTJYFMFGbCYN8LR/FzHcrPy+jEaEZX1ny40pvFBRlZNptB1TPedKob6YgD+zykpR0LcXOxXinS5KhKoID7B9ezVZPwY15jiAwSfbAlGsCSs8MLZl7nT2i6Eo5Y0lDqAjFhcBnjxTrc3E1P1niQlaDu6T0gVVJuoPUa0O9JRkQYrTB6BAu/yO5w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VPenwelbD28gSS+gXHxeHvTZ8pw/WoGEyGj6l2ORqzc=;
- b=L/AEPRP4q/KODeCGguLC6tJXabjjQ04nNxGOGXZkdbTGcXBEDVUTv31iXOOCebOfJy5wTAE1JlHZ+v7vFF7wMgsLl+9aASoJFL2VEMJSzsOWIlQA7Sf5GDWgBwKfwmeNswGMMNs6b8iIloaNoOco3OMOLcZn2FKxko2rvxypd9vVI2Lszp4EpqfgMX3yBL7itIHJ4Cg07fcvPMFZ/A62xykxJm/Cfk7asuVhPS8HXEy/jkvuRtET2W9rGSvNAyb9VwuppYcxYSsSk3lW6M+kBQLf0RPlzM2GtReYELqwZXjqSuEgMMcSGDZgx7dmma3h1GtScCiUgvTAQjg5aXxKew==
+ bh=TQbf+k8w5zuQmhmKlsSCcrf1Juz+37GpbrDJ9X7s8wI=;
+ b=clF2fIDtQgu9lj7FyrYiIloam2M6nPvJxUkBl2DhtiKn8l3KoQMJfsm9fd/Nap9E2bisVlXAOzwFlnPIuCShZgK3UCp734U9ayft/UvR2vQtNqLI8Zdskb2c0oaGFDxICFh+HrasytCn+FA7HaYtHPv/NBm8/6hHAaCSjcpAHBAg3MvDDthvLUKeM8iB3yoBk44H1/J3ZixfTqLrKgr0VP3/RjzmmkESWeWu7oX1Oas7qvovYLSHnNzCBukl4D18Is/y4sfxHCxEWGTCDuHN+fz/3mmlIgQ2dRwJ1lWTXbmM5YcN0ruJ9YXIjdYuEz74yXj7PxVQtdNaaCxOfSu4tg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VPenwelbD28gSS+gXHxeHvTZ8pw/WoGEyGj6l2ORqzc=;
- b=N7k+WYitUzbsyn/SRonn+VJ4QzCNCOpOouUacbY6hlFXNbSZackYyo/e5Gb/iAYb0uHnUkIh55LYw2KcOWIJ1mRgDT8UkHv5ricXIannsrSxP+FNwWm86F4lShsqtb1JhggIstnLDCVy8IhvkVra3a9zZOAwGRUiyQzJDIgyfGb+WVqkvk4rDsINR707NVfBTUtsIwSv6kA/G+HFTS8a4vC7DtKjENg8DPNUXNgZUHw570TfE9nwjjyZWfZeX+3h0BVpKlZXO4CNMe/XvqddA1cIork0pqaQC1otUaNEbjvmGHdC11tpO/O6GJLVE7HkWG7xicUE5dX7A9h3RU1qag==
+ bh=TQbf+k8w5zuQmhmKlsSCcrf1Juz+37GpbrDJ9X7s8wI=;
+ b=eOz0rYV7Q631NJhPDPDfJhQS7tPNx2GUp9pq9INpdFNbxEpXReuAnXJeznmXddMLlxyAm+skC9Qa9q+1ZRK9cj7c8AotwhaoTAlIeZq+u7kx8gYBsi1dfl4pqBff9ZbqgeVWpM9FKUNOmosoiDPTxsmM4whDtzFiLW+edGSoL39MXJ5bwVC/gmLY6Q49we6Y9caInSIhUlnod82hm9ydQ38DLCaSMwFeiroOg4XWgGrN6OTsv6SD22g+0R8buSADYEdMyJZVEILuKspMhG/jBBIe6E0d+6sUCrfYPX8KEg3QCg7wDnCZPXzMV6yiDC3Ko1CpvjAFW5+tfM0uaNutgw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PAXPR04MB8391.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 17:56:01 +0000
+ by DB9PR04MB8480.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
+ 18:00:16 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 17:56:01 +0000
-Date: Wed, 9 Dec 2026 12:55:53 -0500
+ 18:00:16 +0000
+Date: Wed, 9 Dec 2026 13:00:07 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
-To: alexandre.belloni@bootlin.com
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>, linux-i3c@lists.infradead.org,
+To: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>, tbevis@amazon.com,
+	linux-i3c@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] i3c: master: Give I3C devices their own fwnode
- reference
-Message-ID: <axmWKXwshRrucBXk@lizhi-Precision-Tower-5810>
-References: <20261202223014.696672-1-alexandre.belloni@bootlin.com>
- <20261202223014.696672-2-alexandre.belloni@bootlin.com>
+Subject: Re: [PATCH v3 01/10] dt-bindings: i3c: Document generic bus timing
+ properties
+Message-ID: <axmXJ3hBexNS-3Pq@lizhi-Precision-Tower-5810>
+References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
+ <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
 Content-Disposition: inline
-In-Reply-To: <20261202223014.696672-2-alexandre.belloni@bootlin.com>
-X-ClientProxiedBy: PH8P220CA0030.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:348::15) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+X-ClientProxiedBy: PH7P220CA0024.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:326::11) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAXPR04MB8391:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB9PR04MB8480:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: f46567d5-9114-4986-8590-3bc2a4712df0
-request-id: b8ca3dbb-8117-4558-a2a7-08df561dafd3
-X-MS-Office365-Filtering-Correlation-Id: b8ca3dbb-8117-4558-a2a7-08df561dafd3
+client-request-id: 807805de-187b-4759-9f83-175bf806e348
+request-id: 8a8bb431-9179-4a34-79e9-08df561e47f1
+X-MS-Office365-Filtering-Correlation-Id: 8a8bb431-9179-4a34-79e9-08df561e47f1
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|19092799006|22082099003|10067099003|261021121427099003|261022075727099003|261021123027099003|261009223027099003|261009223327099003|261009220027099003|261009221727099003|261102123227099003|261009221227099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|18002099003|56012099006|5023799004|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: 7UFzq3H1eY0MmDQdIQlvVOXRqZaThCdEVQt9JEBcte490FkdeqnEpZt1vnAeJPD9EN/zTsG+b21tI+AEkKGJ5kXJUDqdAvZUdRHZP9iaz8ztCpqPiVhwZ/Eqwd3lJjSvHsbqB2di90hzdpfLHu55IMh5tHGTqlPSWtJ+GLWSoH173PVeNBtYMvxHzHgPxjNoiTaxbLRXjnUnFu/vb9SVYTNWuXfCB/RwaSUJ1dYZiI2xRBCQWaoCB3AKnyXBUuiIDQ1Bf2V73QKeAobIh+1J/cb9ojftQug7D9L/xh+I3KzBcksr10v9jC3f4PPKb6AJuZ79ECfwuUpcvBVI7h5Zhdb8WwleBaSgl7hoo9PpFjA2LdmSuQanLgpp6JQZhVWAaPr8w0RkWLmcFzUeP78cwRrO3TV9704/5yVO7AYWyT78/7SLQAKwSXzliZwkjBJA09G2T25tbi/qRQpAXECYHDri1vsNcHPN6IB+RkQBOsmXgvjp2ddPPogrIbX8kDFcgLXfS3qh6FWph+RGi2Sa2KzHBgD0cnMNh64EzlVvZ5N9a/0nKvop5DS3spEbSH/A54sOu+yDaISnSbfGL1dYN6x5uhLhGeqo1qXhdQANZI3Yg6pSLy7efd+QrQbbn/y5QjCoAIarOFl2paILtE0Rb/7VWyGGLBDt3nZYoVAKrZ4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(22082099003)(10067099003)(261021121427099003)(261022075727099003)(261021123027099003)(261009223027099003)(261009223327099003)(261009220027099003)(261009221727099003)(261102123227099003)(261009221227099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(18002099003)(56012099006)(5023799004)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|23010399003|366016|376014|1800799024|19092799006|261022105027099003|261026140227099003|10067099003|261028144727099003|56012099006|261102123227099003|261009223027099003|261022075727099003|261026121527099003|261021121427099003|18002099003|22082099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: Y874Np46Nen7PjhJHscpn4qmRf5yYvL/5mwd3OVH/n+DAJ8ESMlmHb+HdMCSJWxb3D2VZslOcymuqayU/UtBP/qYMygNfqv/tyS+a8LVAuUKS62u08ixWjA9sf8JLOT5ujHLJrp0nOJc+jfqIYoiFqnYuSRwqBoAI5EaE+yrkU/Yp24MSxCM2BKMerWBeF8fCd9cbZvAWWsnSuvqOla5rKYAN8NGHKb4/jLYnrmkeylt4REx0/v0AqUjnBymFt6sZO7JjslpvTltyaiS4kRukN728YRDPApHNVNUSDCiZmwK+vIBLmmuLCKQX/F3FP3ZsMKCBZOGpEXA5ynL5S5yW71OPY94fuwflXHy+nchOhzwBSZRhKj7Ff62l8pBsvg7dmZswLyeVqTVaNtL3lofBSkCXsqilEkZh+ziv7vAKnAm1gu66Nk9B0Hp75ckSXjU3Aj9JYhHjvKiJc2K7M7GxId/4+eJOZqsV4KAFbkhsgXBWBezRSjL3wbgfLYcKCjsp8wk5JUrSHVM5yeIDSF6ROjlDyEA8VktjfiNC+/+nQ2YdQnqskFSA/0WH+Nnwh7KD7iBZ3gbWT0a08sTAMhKL6So/wi7ZFt6D5qZKsJH1sqgD9u8h2w2bH5uJaaOdrOFoVl4YInPeaZ09+RFXNgaUYwTSmTUnxGKd+gdECMk+E8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(376014)(1800799024)(19092799006)(261022105027099003)(261026140227099003)(10067099003)(261028144727099003)(56012099006)(261102123227099003)(261009223027099003)(261022075727099003)(261026121527099003)(261021121427099003)(18002099003)(22082099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Jd69TdPbpXh0moisMesewwyDrk5cOg7GFw7RQVo81Qa18Y70LLfFB/tozzgN?=
- =?us-ascii?Q?nLqykLO7BV5PGKwkWhDB4TxciOuYfNwpckecSiKyYCRet64WN431I4b2XTeT?=
- =?us-ascii?Q?5QO9M0sOanWAZdubXb4HvwBfqoeNnqsErBlkJlsZQoScFwVIpwpTOTi9fIxa?=
- =?us-ascii?Q?jfQsHW/AbtVFJ3BYzxsLPBzn1JF/ZSTBuOkZ9/wYH7DIwmJlwFyghiFSYUoN?=
- =?us-ascii?Q?Cvc00n+e7wSY3UgF54+jtY0lTw4t91srv/mxrv8wYSBvbm2/g4Ql/IPV1+wt?=
- =?us-ascii?Q?7kvsJzQMoNoh2MPlmRqbBKGs/yTlVf+b5tfmkhThAXLmNT15x9CPa1UGC+q8?=
- =?us-ascii?Q?AZmRH2OSoHPr8bd5NblmksUS3RzeX9X1fBDoBEbKt8zz4IiY7B2wxqmYwRCa?=
- =?us-ascii?Q?nnHKJRN4ikd+Knjb3O7lUcqbpKUd6hktYZXmBOr4YtktUwuaecQ2mkgbt0J8?=
- =?us-ascii?Q?jfIJQdSk5IsnwN+NoN1Vem8jhXUiQdtzmfjO5pRiLWbRQMDjx5g5k8BerBWk?=
- =?us-ascii?Q?hUfFN8EluENdQmvxe/0xIh2YQvg4R1JRHCdoWVTfpJ518cRM1KAq+zpWvkhF?=
- =?us-ascii?Q?bBJUEGE9cRwWk440y7nByAPAjTKNp4jjvY0t36xUoHDiBaHEnxmbgZYgYXoM?=
- =?us-ascii?Q?ZSM2M95DEua24iC8bZj/+aFmfHK/sTRJm0ORqCK3dPeDtQdlUWmzPS8uulvZ?=
- =?us-ascii?Q?XOK1TBG5c1rM6KkA540rmvK3nZBuRmdpcnKJhjgvnrXeTdEx9Du8AyZmONDj?=
- =?us-ascii?Q?jqcd1Ax7T2C6F1x/hP+PM6F4c0geXMejFzwkTdXk9omgnRF1vV3asI8o3P6Y?=
- =?us-ascii?Q?PpL2uECV7m3F5czAkNwKr4av22NF7qZ1kK78uH6tccKYegRKGbxY4wTeSa8j?=
- =?us-ascii?Q?mykPwa+tN2bjBu1zy5mm7AbIEE4OsgsS+FJndMAzEtMjQYbgmn8gZBf9aJVM?=
- =?us-ascii?Q?5M0DG7qPBhvGSLLgIKCAe30sv9z7CJrsGM3S84jEYLPY+34oj6MG3dQsc/Pr?=
- =?us-ascii?Q?klRocN5L2p0HRI3tPxAGBwjKtH0i5hf9xnt6p+13qM59a55JM9ekRjRuOMWr?=
- =?us-ascii?Q?sHItIvsWcYl4h1GN5n1pQ+Vy22yJx9YF8dv0UmrcZqh5rwxzjTC5i4GaYIyN?=
- =?us-ascii?Q?huf9k3o5gewCVr2tt5n68vfRd0EAOdAkfKqyBX0ubJQ//4q8q/FRdkNBTxBG?=
- =?us-ascii?Q?ULP4l34G/TJi4Tlt6NDX/NzVai7IsUMgFA7EUYKpR94d8ygDQYO/oBJJwd3h?=
- =?us-ascii?Q?+dqLb3kPJFYvWFPXhkCuVPWPqmIYCAvkmw32wiGMb+YexG3Wkr+3Md03sL1A?=
- =?us-ascii?Q?BoARzOh7cq0IUU3LXd0j7O62m1Ywrq2UXyuaO0ouwmA3h5hJAMRoTnHxYP7H?=
- =?us-ascii?Q?ZhLMJcvvvmhqJ4kNSegl0xRbGfYZwMER4r17PyZyneYB1CiODY0mPf/mAA/p?=
- =?us-ascii?Q?6a2z/Xi5EkiJURYGTHw4ahVxQmgzfnMHNyUf9qqo6g9OhEaKxCpCQZ4fJn45?=
- =?us-ascii?Q?Lr4+DgERrT1KSF3nfmwO+CnIiLmSpoQFEzT7IICKOpKj6cMMcmIQx8Ghx3zP?=
- =?us-ascii?Q?AE57DYWlEzYagVMV6FtGp8zX8/8Sjkg65RAgFyIqU1iUX8MpN7BJH2RYpBrX?=
- =?us-ascii?Q?7C0xPedWYaFYI7kdA3SePK9k5b0AcuLL1La32/dlGCM2ACVxy5CJxnWqGZBw?=
- =?us-ascii?Q?oGbXPXh9EjMQd8Ypog7o9bSNHk25EaKlXOU/LniAfELdOz9ePecjMVwWdsTY?=
- =?us-ascii?Q?zkHpVeCtsfgpB8BPKeLi/cSF5Yo7GZlHOEjnGJf1hE3UQCWOgGHC?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KOwu5cZpBem2jgBLznsMfVV9tfDM8XKiXtkw78mZrU8dsyju0d5ITNnBRbae?=
+ =?us-ascii?Q?I6n5ANogR85cbJZBBUSxg4P+LZLhO4RIXaZ3jWN9PBIS7J/6LwKKovW8dPGz?=
+ =?us-ascii?Q?6oA66QQZhx9dgFMiB2xTS0Avw8WXXVZSYzFScJlF3aBWDgKnOASSJQwapNLo?=
+ =?us-ascii?Q?9r9GD1Omuj+uu4Mlxpi0yatJELJ78ljHfUCfUHgzs3dcYI25nLEGTot9yII6?=
+ =?us-ascii?Q?I00Y3NdBQYDQxVgNnjROcklALLhGDLcZ87ZSIFoATjqra79kkD3NLEwgk8wR?=
+ =?us-ascii?Q?WeRKlf6VTgPqH6E7h2tkQG/rHQWuhBA1Rn4o7wjZPjR2GfRYiVTtAnCqBr7b?=
+ =?us-ascii?Q?Ntzt3Roe1UFAyJIWtcNN6shQ6fEjyctwJtTLV3vU2HzOpKB5j/l6lY1+PVkp?=
+ =?us-ascii?Q?Fixw9Y7DlWfw0TcAAKLnH/gwjih2PUxnI8c0T9qBGoHMZH0LsopCc0tZiTTQ?=
+ =?us-ascii?Q?o2BQAzlv7MisaHg1nFgc4wV3hiHmfDCidhQnddeYTENjP1sKbNrrJLnWIih+?=
+ =?us-ascii?Q?l/HJzB7HBmQoiclYLm195hCFhORh+Fh3e+MvdiaCuUj5KycWotnxCWHpo2Ln?=
+ =?us-ascii?Q?o2nDqHoMy5OKJT5NGne4lKGGiKs0Pzs8+34ngPEoqZLu58M4x3ZQt6j6N9ML?=
+ =?us-ascii?Q?RgP6oU9zivG58kGUEddPYCeM/x1OFHcmkSe4XkoDqJl7xTN/3FkZ9X64mhTu?=
+ =?us-ascii?Q?8cdAEQlFDC5+WFn19ah2eEOwoNjbi8ASDKIHz/x81LJTkV5Jctcc+RPYfhzj?=
+ =?us-ascii?Q?5dAQLSTRzPwBNHxEc5XicM2PuxsVapvXX9Ck1tm+JpMPBgWX2CcUnKzP/uVc?=
+ =?us-ascii?Q?6OaHcQI2McmWTSnDE5/SZ1HwOWHFrOATMHvr7XNlpqhx90gIVBkFZDeryouv?=
+ =?us-ascii?Q?wuI7PATcLP5JZozJFzL4KII96XeaOS5lSz/P9VyWshj/puogaqMKXQ2CnWdY?=
+ =?us-ascii?Q?dIN/IdLefD40W4wuJ4UPljawOIPRYc9N/WMhrKTVlF8Ih5xGYG+HPK9ErZSx?=
+ =?us-ascii?Q?6NfmOnaY7df9R4dqhWWjma6aN9AXjYYnVp/3RoD4KROlrsDHeHDl+5mKYnKx?=
+ =?us-ascii?Q?y8nTV88gfiTUd80wbw0l1vcLz0CN6/2JbOUhe1kmWUTEwPQKxDsN1PFXvfZp?=
+ =?us-ascii?Q?R7YhP37G1hNWNDezMKxztpor4zeyHEU5N6k+SGnAbOeTYWve+5eOvUe9/028?=
+ =?us-ascii?Q?PYqAHzKeJOorw5SAPvK0qYZ680HEXn/IJkMAzolbGibZ1jDzSO0ZCU+4DCsQ?=
+ =?us-ascii?Q?J7X7b6z0t342UjhjpKhGCsZLEPrd5xRR2cXLIFPY6iRb1nZg4v5XbVaFHcae?=
+ =?us-ascii?Q?DMYMV7jNJrhXa7EjKhBdHNejLBa0JGqxm/3d0sqVGC21ZzsaIIAgS07mu+Jv?=
+ =?us-ascii?Q?gPMxL0vOYSP50FmJeYvfmZB0NMjUhGaEAF+W/yA4NvGnDqj4cjL+RWjPfIE5?=
+ =?us-ascii?Q?EAWOF1dr2+PDaNzHG0bSoqob17TuEF3L1xa9qgW1bLRxbYvwWtdZWzXNbAMc?=
+ =?us-ascii?Q?crbAb2Ls2UUMiS0x/LROKeL9ON3rRdv8uN/mvp2Y/zsZxmdVSIVYQfiJ1Rfy?=
+ =?us-ascii?Q?2e8Vs1C85gBY5YPs7uYmRUDEhBEq0MZ0Gv+r2oTXtyhiwKn5oJJ2XOya5LmI?=
+ =?us-ascii?Q?HP/E/iZ0W6u4CZKvs448Ik5ulO0lENSD61qN0nLKrSZ8AQCRTvUZCzHi2bIb?=
+ =?us-ascii?Q?Qn/+fgdio2V5Mo9vsblyFwQySzRb5SBJeOSN9w7lJ2FlRfTA3O+GE8cRelr4?=
+ =?us-ascii?Q?kkLxMkOsIhtvbqMo30yzstH3EtAYui903oNMmBs+w32C0w5Ul99T?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b8ca3dbb-8117-4558-a2a7-08df561dafd3
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8a8bb431-9179-4a34-79e9-08df561e47f1
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:56:01.4717
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:00:16.6903
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9L7R1aJBsrj2QM8ByNLxmI053uFOcfIXYeDotIOJNUizPIswtHrQl+y06nJWZ9ENfhQWmNh3OkiSzTNDIICfQDyPQm6SxNHp76Sta8qim8U2rNZMqy8V/iAebScv4nmP
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8391
+X-MS-Exchange-CrossTenant-UserPrincipalName: OBYOZjZF91mFDxN+xlf+spR5nsTh8rImvndUJNNAhYjp9hJHCuYWNUWYwQNBhpncGFZS7GcS12SEHRVM7IykSVqktC/xNPJi2z4jojdLSzpK0N1cEL2L/wJkaFRzb1cQ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8480
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_095613_442618_84D06CAD 
-X-CRM114-Status: GOOD (  24.96  )
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261209_100022_794674_A1F99EB1 
+X-CRM114-Status: GOOD (  21.55  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,92 +153,161 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 11:30:13PM +0100, alexandre.belloni@bootlin.com wrote:
-> From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+On Thu, Dec 03, 2026 at 11:07:26AM +0800, Billy Tsai wrote:
+> The push-pull and open-drain SCL periods, push-pull SDA output hold
+> time, and the tCAS/tCBP periods around START and STOP conditions are
+> normally derived from i3c-scl-hz, but board-level trace length,
+> pull-up strength and capacitive loading can require different values
+> than what that derivation produces for a given board.
 >
-> i3c_dev_boardinfo entries take a reference on their fwnode, which is
-> transferred to the I3C device created from the boardinfo by a plain
-> pointer assignment in i3c_master_register_new_i3c_devs().  This leaks a
-> reference for boardinfo entries that never match a device on the bus
-> (the boardinfo is devm-freed with the master without dropping it), and
-> if two device descriptors ever match the same boardinfo, both devices
-> would release the single transferred reference, underflowing the fwnode
-> refcount.
+> Document properties to override each of these independently, naming
+> them after the MIPI I3C Basic Specification v1.1.1 timing parameters
+> they adjust:
 >
-> Let each holder own its own reference: devices take a fresh reference
-> in i3c_master_register_new_i3c_devs(), balanced by the existing
-> fwnode_handle_put() in i3c_device_release(), while the boardinfo drops
-> its own reference through a devm action when it is released.  Devices
-> are unregistered before the devm resources are released at master
-> unregistration, but each reference is independent so the order does not
-> matter.
+>  - i3c-pp-scl-high-period-ns, i3c-pp-scl-low-period-ns
+>    tHIGH, tLOW: Table 87 (I3C Push-Pull Timing Parameters)
 >
-> Fixes: 3a379bbcea0a ("i3c: Add core I3C infrastructure")
-> Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+>  - i3c-od-scl-high-period-ns, i3c-od-scl-low-period-ns
+>    tHIGH, tLOW_OD: Table 86 (I3C Open Drain Timing Parameters)
+>
+>  - i3c-pp-sda-hold-ns
+>    tHD_PP: Table 87 (I3C Push-Pull Timing Parameters)
+>
+>  - i3c-cas-period-ns, i3c-cbp-period-ns
+>    tCAS, tCBP: Table 86, Figures 144/145 (I3C Open Drain Timing
+>    Parameters). These carry the protocol minima as constraints.
+>
+>  - i3c-sr-p-scl-low-period-ns
+>    The SCL low period held while a Controller stalls the clock in
+>    the T-Bit phase before a STOP or repeated START, per Section
+>    5.1.2.5 "Controller Clock Stalling" (Figures 19 and 20). The
+>    specification describes this requirement qualitatively and does
+>    not assign it a dedicated timing symbol, unlike the other
+>    properties above.
+>
+> Any property left out keeps the derived default.
+>
+> Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 > ---
+>  Documentation/devicetree/bindings/i3c/i3c.yaml | 89 ++++++++++++++++++++++++++
+>  1 file changed, 89 insertions(+)
+>
+> diff --git a/Documentation/devicetree/bindings/i3c/i3c.yaml b/Documentation/devicetree/bindings/i3c/i3c.yaml
+> index 5603f2e7807d..7bbc6a66cf88 100644
+> --- a/Documentation/devicetree/bindings/i3c/i3c.yaml
+> +++ b/Documentation/devicetree/bindings/i3c/i3c.yaml
+> @@ -57,6 +57,85 @@ properties:
+>
+>        May not be supported by all controllers.
+>
+> +  i3c-pp-scl-high-period-ns:
+> +    minimum: 24
+> +    description: |
+
+Nit: suppose use > should enough to maintaining line breaks on double line breaks
 
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
->  drivers/i3c/master.c | 21 ++++++++++++++++++++-
->  1 file changed, 20 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-> index 677d547bc12f..409545a6eda3 100644
-> --- a/drivers/i3c/master.c
-> +++ b/drivers/i3c/master.c
-> @@ -2242,8 +2242,13 @@ i3c_master_register_new_i3c_devs(struct i3c_master_controller *master)
->  			dev_set_name(&desc->dev->dev, "%d-%02x", master->bus.id,
->  				     desc->info.static_addr);
->
-> +		/*
-> +		 * The device takes its own reference on the fwnode, which
-> +		 * is dropped by i3c_device_release().
-> +		 */
->  		if (desc->boardinfo)
-> -			device_set_node(&desc->dev->dev, desc->boardinfo->fwnode);
-> +			device_set_node(&desc->dev->dev,
-> +					fwnode_handle_get(desc->boardinfo->fwnode));
->
->  		/* If the device has IBI capability, set as wakeup capable */
->  		if (master->ibi_wakeup && (desc->info.bcr & I3C_BCR_IBI_REQ_CAP))
-> @@ -3197,6 +3202,13 @@ i3c_master_add_i2c_boardinfo(struct i3c_master_controller *master,
->  	return 0;
->  }
->
-> +static void i3c_master_i3c_boardinfo_fwnode_put(void *data)
-> +{
-> +	struct i3c_dev_boardinfo *boardinfo = data;
+
+> +      Push-pull SCL high period override, in nanoseconds (tHIGH, MIPI
+> +      I3C Basic Specification v1.1.1 Table 87). When undefined, the
+> +      value is derived from i3c-scl-hz.
 > +
-> +	fwnode_handle_put(boardinfo->fwnode);
-> +}
+> +      May not be supported by all controllers.
 > +
->  static int
->  i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
->  			     struct fwnode_handle *fwnode, u32 *reg)
-> @@ -3205,6 +3217,7 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
->  	struct device *dev = &master->dev;
->  	enum i3c_addr_slot_status addrstatus;
->  	u32 init_dyn_addr = 0, static_addr_method = 0;
-> +	int ret;
->
->  	boardinfo = devm_kzalloc(dev, sizeof(*boardinfo), GFP_KERNEL);
->  	if (!boardinfo)
-> @@ -3266,7 +3279,13 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
->  	}
->
->  	boardinfo->init_dyn_addr = init_dyn_addr;
+> +  i3c-pp-scl-low-period-ns:
+> +    minimum: 24
+> +    description: |
+> +      Push-pull SCL low period override, in nanoseconds (tLOW, MIPI I3C
+> +      Basic Specification v1.1.1 Table 87). When undefined, the value is
+> +      derived from i3c-scl-hz.
 > +
->  	boardinfo->fwnode = fwnode_handle_get(fwnode);
-> +	ret = devm_add_action_or_reset(dev, i3c_master_i3c_boardinfo_fwnode_put,
-> +				       boardinfo);
-> +	if (ret)
-> +		return ret;
+> +      May not be supported by all controllers.
 > +
->  	list_add_tail(&boardinfo->node, &master->boardinfo.i3c);
+> +  i3c-od-scl-high-period-ns:
+> +    description: |
+> +      Open-drain SCL high period override, in nanoseconds (tHIGH, MIPI
+> +      I3C Basic Specification v1.1.1 Table 86). Open-drain timing is not
+> +      a function of i3c-scl-hz; when undefined, the controller uses its
+> +      own default.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-od-scl-low-period-ns:
+> +    minimum: 200
+> +    description: |
+> +      Open-drain SCL low period override, in nanoseconds (tLOW_OD, MIPI
+> +      I3C Basic Specification v1.1.1 Table 86). Open-drain timing is not
+> +      a function of i3c-scl-hz; when undefined, the controller uses its
+> +      own default.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-pp-sda-hold-ns:
+> +    description: |
+> +      Push-pull SDA output hold time override relative to the SCL edge,
+> +      in nanoseconds (tHD_PP, MIPI I3C Basic Specification v1.1.1 Table
+> +      87). When undefined, the controller uses its own default.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-cas-period-ns:
+> +    minimum: 39
+> +    description: |
+> +      Clock-after-start (tCAS) period override driven after a START
+> +      condition, in nanoseconds (MIPI I3C Basic Specification v1.1.1
+> +      Table 86, Figure 144). When absent it is derived from the SCL low
+> +      period of the applicable bus context, clamped to the protocol
+> +      minimum.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-cbp-period-ns:
+> +    minimum: 20
+> +    description: |
+> +      Clock-before-stop (tCBP) period override driven before a STOP
+> +      condition, in nanoseconds (MIPI I3C Basic Specification v1.1.1
+> +      Table 86, Figure 145). When absent it is derived from the SCL low
+> +      period of the applicable bus context, clamped to the protocol
+> +      minimum.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-sr-p-scl-low-period-ns:
+> +    description: |
+> +      SCL low period override used while extending (stalling) the clock
+> +      in the T-Bit phase before a STOP or repeated START condition, in
+> +      nanoseconds (MIPI I3C Basic Specification v1.1.1 Section 5.1.2.5
+> +      "Controller Clock Stalling", Figures 19 and 20; no dedicated
+> +      timing symbol is defined there). Kept separate from the push-pull
+> +      SCL low period to satisfy that requirement. When undefined, the
+> +      controller uses its own default.
+> +
+> +      May not be supported by all controllers.
+> +
+>    mctp-controller:
+>      type: boolean
+>      description: |
+> @@ -67,6 +146,16 @@ required:
+>    - "#address-cells"
+>    - "#size-cells"
 >
->  	return 0;
+> +dependencies:
+> +  i3c-pp-scl-high-period-ns:
+> +    - i3c-pp-scl-low-period-ns
+> +  i3c-pp-scl-low-period-ns:
+> +    - i3c-pp-scl-high-period-ns
+> +  i3c-od-scl-high-period-ns:
+> +    - i3c-od-scl-low-period-ns
+> +  i3c-od-scl-low-period-ns:
+> +    - i3c-od-scl-high-period-ns
+> +
+>  patternProperties:
+>    "@[0-9a-f]+$":
+>      type: object
+>
 > --
-> 2.56.0
+> 2.34.1
 >
 
 -- 
