@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1848E606A31D
-	for <linux-i3c@archiver.kernel.org>; Wed,  9 Dec 2026 16:42:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2419260A2623
+	for <linux-i3c@archiver.kernel.org>; Wed,  9 Dec 2026 16:52:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b+Yoa4ER;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UqndrI6d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rBEVAaKT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZYZJTO6C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,123 +14,142 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1Lnz8BO110n59Dx+thmSTRVdxHkWOwB105c3xyyf6ds=; b=b+Yoa4ERHta6vqLs0Ed1FNFPmM
-	hciK+9ApgFX3iS/5Zw/9BNNvrfWE2E31oUE/6p2YB55y0jvkPzpC6FExpB3/llTErXWI2cv6Z/0O5
-	wtMbIqnIJLhojjvNm3kyKdVaNbvuH35Hl+Kl0HgtLhf3ZsBZIeZGMwqqNSUR39my2DY25Bh9tVSb5
-	BrF24J5bXt1+nOfB9Y+K6JRL03r2blMQ8H9whPejV4F5/USDOJk6Z7nYrxDVDsx8e49VEADgiGJ5f
-	3ZWdVgkcdjtv8+29k24pgtgcwSf75xJn9ZzmA0pM/N9/icY0Omx5QDzQ8lqdM4UeBOmpH4r7owCTO
-	ZrmYyfPg==;
+	bh=siJPrlBMEkxNEK//QhuGiXoMJQuKxmfaB6XnYerEdLc=; b=rBEVAaKTu8yC4fa6FePS9r7B4W
+	6H9wixpJ4RUQvP2SFMMQ/Jxqw/60qbTEp/DJkvY9YtqSKql0vc7bhFUh+rlwoRvjaZC2C8XLqXlAm
+	ahlovFqKVzXA1KeVv/o6dbgOzdsjApFsMd/tq9Qe42xYzbY2l79Ma9itAGwvkH+YVWRYMJBG4gwN9
+	5YzSxuEctLVC7ii9O73fMaQfwAyp4e7lqRVB4cpV8djv3RraX241z3scKrv/36ELIQKHTg0jyzqmC
+	37EwNmduG/F3xHTua6jPl8BkoBnL79hewn2uVETK61VBt2gIahYhn4+YNqQMZn9GAvDr+H6wAz0yj
+	KnI2vG3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKkR-0000000Cgjj-3Cq1;
-	Wed, 09 Dec 2026 16:42:31 +0000
-Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xbKtu-0000000CkSn-36Eg;
+	Wed, 09 Dec 2026 16:52:18 +0000
+Received: from mail-westeuropeazon11013016.outbound.protection.outlook.com ([52.101.72.16] helo=AM0PR02CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKkF-0000000CgXu-3kQE
+	id 1xbKtn-0000000CkLL-14cL
 	for linux-i3c@lists.infradead.org;
-	Wed, 09 Dec 2026 16:42:21 +0000
+	Wed, 09 Dec 2026 16:52:17 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=szzT/7QN6fisdspHEDsOe0wuw7jpYy/4atQMNgh7Ay5dgvKFxEug05qzOeyt9HNJNY27t2XVn9QnnLV2gFREQu/WgX3B3JuXH1GHe0naxpxmN4LaDMir3hu8KvpSaNi0u/cknqKfl+a4ocYp/mXqV2pJUVIS9UyMk6MIKwWS/Sf7TZ377sWQLIm9BRBhMeyjOQy7XthZ6qQjfLRb54upVrUWCQWkwSiISgftXw7P72y2g9LBmdLNVzCxUGz/1/2YrsgSADybGvlj42y6b7mbqfVa4NcLh5BmdzAMK1OH6SfYaYNCUEbmpnbwz9L93dEAM3KrqPpS3+KCB4HfPNkKWw==
+ b=NUEL3KFGGfEEfx5XHUkaxVxX7nvTWtqd9I5NmkMnfwv37LAmjrNfgz5WjK7MVGmCR2IbEV6WqQMCzQNqEKaN09ifJVDm81NXZuAugq2lgga0JqRGa/UdR5xKA6INsa4F9GtUNeuaxXmw0rwborNlmQAbbDeox3DSd21vBevCxlXj4ed2s3ZKur9OLArAl8lDrjLdtwZQ/e0Jc3iCgfndInDRy1X3s1BNLcaJc6YiaZERwXhSh4PbHeoiUkcczDp9AOf/1G+WqYIsNXltUBoH+phmBdeDSaGVUyW0qN5uggnl0gxpmqgbh32cSTNnt/MA2CTvjIFkgG9Z2cw8dCosuA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EippUnBJPKH/GXYHs56zv/4ZHRosJGniyaUCQl3BI+c=;
- b=fwiKxT5KJmZqke4RPiKYZSb9nIyyf0ju1DmqjyHPsTcmapKScmrpm1+5Dao0Ntk27rHvyBAuJMWa9jDhZRE6+SPUO0bpy9nY+wlfKpE0W60SQwN/Tniy5oABykhnuSXq9BLza6XCKwKjvLzI6Vpr4r1iLfIDd6+ZiSCmiMa9uI5pcs+hskUT0o+uVTmx/6o+qkLvAAWAq2vlJkXt3u87aXXyM9AnZTE2kI/+U34XNcKXC/8Lf6fHeTLaqwOu1d3qRFFd9bhisgIrZm40SgSjQm7nqePm4cRjh/Zla9abp1V9NPpwQjSP15zrfDu09s7O3KM9j4cQtTsDPlSWy/vkgQ==
+ bh=OGtgDFQavXwwe8fSiAfX5VFWfgtrdN+s/Fcmsu3eOq8=;
+ b=Rr4EliyPXZg6SczKtWb4Op+FiX1XiITi95pkRNCXWve3kiDpNcvM3ZWPvOEtfB7k5cblYDNVOVwG+c5ZfqgJLx08yHmSmt1i9vFxRmkFgE8m1T8gC+xaXzYrMD8XT5JA7Xevte/nkSaXjhZ20m7f1fyMEeO0csvCRF/484y1Jb2ab107FKTJTCTExA/oI4F1KYKSD+wm1cqZWDVX6pYuZiqMKB2HLuURDwm9WU+UBmC0h6cx5xkug5pQDYYDCUVpcGzNEFfumTEhyHvSx/W2pCvgJFXMc6YLNAuOzRJc3WZATkyvbFv8pZdeWv05K2De5HCVZn6y1T2yweKkQtHSTw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EippUnBJPKH/GXYHs56zv/4ZHRosJGniyaUCQl3BI+c=;
- b=UqndrI6dQzlLtn8OR5FhX1TuSkkrE003FfK8T/9X6nnEH3AXY70Sr+XYcgGQf3myZSxMlrCdM7k8+rG2HNfDoyQwLEK4P2/5B9OFloVVmIsOAbp8lrvrEDs7vZmSSEi4iXna/Oys9LDSbk0W5BJx6Tv6FMYS7fyoHYX9TrJGhGO4qCis1h8ykLvaUfyU6dsw+3sXXZwvVbfArUaYnQufv9IPwNI4XFrqoBGi7aGkzPuHau8rGmXGAXSzR8lWJ5sm3VSGfa1jLEfsnIgKc38dgvgxRGqheQUltqYqt/uj7UYSelPB/lrNuNP2yQ9pfkfBPA+hc/rVWa08WY4aADCKvw==
+ bh=OGtgDFQavXwwe8fSiAfX5VFWfgtrdN+s/Fcmsu3eOq8=;
+ b=ZYZJTO6CzTHUpILZQqABgM2Sem+xJ9NIiwGHGQoI64PFILUGMBCNq3M2dcH0DwhkpCQ8vFWdZH5x7SQPuw+3fla65DvBpA52jrJk63McXA4A2dkqpeGQ8WPGn7Zi21ilu+TNOFmKOuoopO3u0iMH6kb3HhwQU/C8DzdxNiDoUAMbBN9hJOv25pC+8ISkbykL8fNNLScx6gyrFyZ3+yA9ZRCzsGF5oybDqtJemghBAorCvVX05PHJwDKeMhm7VtuiLqEKMfBjPsOXcumvygamoY+k+NbbCRwfpFKyYFsIuLN1X7s0kfpxv2752OEY/KLy8XIza8ZRbi/TK+Ek04LL+A==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM0PR04MB6834.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 16:42:11 +0000
+ by AM0PR04MB12033.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 16:52:04 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 16:42:10 +0000
-Date: Wed, 9 Dec 2026 11:42:02 -0500
+ 16:52:04 +0000
+Date: Wed, 9 Dec 2026 11:51:50 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Sam Agazaryan <samagazaryan@google.com>
-Cc: Jeremy Kerr <jk@codeconstruct.com.au>,
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-i3c@lists.infradead.org, Frank Li <Frank.Li@nxp.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Asutosh Pathak <asutosh.pathak@linux.intel.com>,
+	Vitor Soares <vitor.soares@toradex.com>,
+	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Jorge Marques <jorge.marques@analog.com>,
+	=?utf-8?Q?Przemys=C5=82aw?= Gaj <pgaj@cadence.com>,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Jeremy Kerr <jk@codeconstruct.com.au>,
 	Matt Johnston <matt@codeconstruct.com.au>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Leo Yang <Leo-Yang@quantatw.com>,
-	Bart Van Assche <bvanassche@acm.org>, netdev@vger.kernel.org,
-	linux-i3c@lists.infradead.org
-Subject: Re: [PATCH net] net: mctp: i3c: fix deadlock on device removal
-Message-ID: <axmE2giLzAfJK432@lizhi-Precision-Tower-5810>
-References: <20261208075450.3594767-1-samagazaryan@google.com>
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, netdev@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH v6 1/4] i3c: use actual_len for read transfers
+Message-ID: <axmHJo52PkPPLXV8@lizhi-Precision-Tower-5810>
+References: <20261208002704.2542659-1-samagazaryan@google.com>
+ <20261208002704.2542659-2-samagazaryan@google.com>
 Content-Disposition: inline
-In-Reply-To: <20261208075450.3594767-1-samagazaryan@google.com>
-X-ClientProxiedBy: PH8PR02CA0027.namprd02.prod.outlook.com
- (2603:10b6:510:2da::18) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261208002704.2542659-2-samagazaryan@google.com>
+X-ClientProxiedBy: PH7PR17CA0027.namprd17.prod.outlook.com
+ (2603:10b6:510:323::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM0PR04MB6834:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM0PR04MB12033:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: f6c5f25d-adca-4c7b-9a3c-89226f846a28
-request-id: c5567a29-df03-411d-2f56-08df56135ec6
-X-MS-Office365-Filtering-Correlation-Id: c5567a29-df03-411d-2f56-08df56135ec6
+client-request-id: 4cf5d7d0-98ae-4f95-9df2-116025a182b0
+request-id: 34349bc5-e4ed-4570-d5ba-08df5614c05a
+X-MS-Office365-Filtering-Correlation-Id: 34349bc5-e4ed-4570-d5ba-08df5614c05a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|19092799006|23010399003|10067099003|56012099006|261022105027099003|261009221727099003|261022115727099003|261009221227099003|261102123227099003|261009223027099003|261009220027099003|261009223327099003|261021123027099003|261026140227099003|261028144727099003|261021121427099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info: NlPYeBegn81R5rGsq3RjQwXRtEpIer414TDXr3Yyg2nEIgXoSCriATgK6paYLMZeExjNkUZeOO7UBTVu5Cnx8SBiAvxVd1rfpzuSADQKyRKINlKChHj3wboPzTUcgUl3aNT/h6kqfWD1XexqBw1YwNuKGU61iLvjG0Tq2u6eK3+g4qBQiXNSuIaBHr7RL6SW6eHBdiRZITzxyRkcCnKaTDW7F+A1DL7hkNfwmkKbT7J2u2Dz8tJBo+XDxJjtxB+/QY3i1fmY2cMO0qaV/RS3lIlAUeeQ/ovgWpsLD3G99mHlfNLu/znXNZStr2jFRzq6zXYF6uJmm6uO8cwGUhmgnSgkBg5TGr2rbDN29SoP3er3lAi1i3yE0B7aBX3Cbo/aRztCplRa8V2R0uLUGfrbttgeYcWEC07fe3HI3zJQOYgeshCdLSDPdUs/8hytbfvr6B/q0gh/hOZUjAzoyHzynbORKA2OW6sO1Ue/AN6zkJbcd2xkulE/tosG1ZIQLvZZEKf+reCpCm1t+Om46u0SNbbI2vZzL1nwfTCyLIdPNkbWfos0g7m8pxWyrfePqDy72OaHZ2K5rqGAw0vKW6vErvyQ0YwCWTrl6lBfLMzwceJ920oVFrKJ4z3t/zDuNyXADep1AmCcugaV+yG9axWnzksCDdoTmaLnfOlLECFb4Lg=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(19092799006)(23010399003)(10067099003)(56012099006)(261022105027099003)(261009221727099003)(261022115727099003)(261009221227099003)(261102123227099003)(261009223027099003)(261009220027099003)(261009223327099003)(261021123027099003)(261026140227099003)(261028144727099003)(261021121427099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|19092799006|23010399003|366016|18002099003|22082099003|10067099003|56012099006|261022105027099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261022115727099003|261026140227099003|261009223027099003|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: HCsH9WyrKnBMeeWJNASdQJk2bjFkpRV0jXSS7HsFQsKFBvN2RAgNFoRLMlXx64XI5WMQDZNYS381iejt9n5nV9RxjkZ0XMpg/uWaVAaRpU7G9FbQarc/fkjsLyX89fTHY33MA+//pQFMFGB/Sd0Rmv1TVSNSypZivviHiUMIjF9OUgBfuBkt58ZxVcPRMXkezh7Wjs0nxnWcngdM4ieH3hhL7Q3VeV3CqUc8D8Bx8Jpb/yB5bU3MHtScocZBiuDHLjc/WQQMZvVLDWvrQU33JLrN/s+/3lIBdQSUicFD0+EH5+Wwjl7AF9gqFyn3DycBB74DzVw9z+usjgnsAPLqPp84eVrpLlqzMDvboisy/L8ZXrpeJv2tLWGmNGoqv7I4bYNIhxR6aXn/a/QPtq1EcuZhKOhmGOMyR/ANLvaMYIYHlWVHELjHBwAwzX237pQT7hBOCvyVQbPpmpNph7n+e3iFhjEZnnu2qXmYDscyRuEk3lb825vFRaFbmoTR9uC/zYGExAEh/yBezg+7vBG7T/jqsLDTigYFQiK299AD/NuGmlGfopP4uoadVlISR3cq5QUVOkrKbtoLmo9YmuyrP5Susy8RoBP3cOONpNrXE+2F33cM9FoUcJAS9vg3uGKh8Tal6I7HNVRSlomhTsf/1iZjlM74a7au1KTYAomKQCM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(19092799006)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022115727099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ICvTKnj+AQvTNrGborNPNGYD0ed/kMY+P3Zdw6+qK60E2gi9aRqjAVowRdNg?=
- =?us-ascii?Q?dvBcjjSXfXGKqi1Qb1BaWrUbdmpeW53Ylv/hGznJWVVOExOTuTl+/cIzbu8S?=
- =?us-ascii?Q?vNgYV8P8Fi4wD1dBD6oEQOe9dPB0uiilV8RlG9VFvMdw27j+USM/mIjKJ9Pb?=
- =?us-ascii?Q?kdIScZfpmJnuqC9RybxZ0Z1WPM6TH9K9Dvqe21LTd5YpZI/dgFyZybn5ZRW7?=
- =?us-ascii?Q?NHalDY/OTnRlkcWeb6+Oe6Dzf03ByJmjh1hLW/p4PFz5jDDnKKRaEyf8CbJi?=
- =?us-ascii?Q?a82c13nGWnuFTKwilKxt8deLK9y32FuP08XIJ/bnlrBrVYLZ5cqkFLTGi6Mq?=
- =?us-ascii?Q?bokyWlJIjgHF/oD14ie/ZUEqphIWGliSwjVmvSSI/VlnrCmHwMlJ1ku+9yJA?=
- =?us-ascii?Q?qbBxLR29pGSkZB7nShlhzfYOppgI/JDfDfX0vBSHhZEPcx6elzQgFzOzSQx2?=
- =?us-ascii?Q?VxZPS19r0frQcbClDPqkV+iWoGodc+8Yg/oRBJyI/e4xb4JQr4Zh5xbNsfZ7?=
- =?us-ascii?Q?3DXHDUZTnZA2RUvNsIk4izYNStsIzKcYf8q26HDFBsDa0SAXnCCvxzDJocQe?=
- =?us-ascii?Q?N7YGJa6RUbOy107T3Bt4jVQdLx3TtNIouK81Ct3Mo9cx+KYBi/fgQXVyXDsD?=
- =?us-ascii?Q?/5+xslUgnsyQGOwK1nzkyM4aWgxR5byfQFtrua5Nivmy4hRVYcvSEW0A4SVi?=
- =?us-ascii?Q?yvCZCi+FLhRRIbOgd2ZTOdpz+EsrATt99or7l38RE4QRTcdkOjAs4JmLXzZt?=
- =?us-ascii?Q?4+WgaEcW9X7hcufAPdm/3v5XWGR8btY3j3+avDALnDQbUAwqyy6BGfbtQ/le?=
- =?us-ascii?Q?cgjZyFzF5qPM9rZSzMxP1kiz4+ScTxUJAlXD84MS1CBDu3V7pSedhS7FpoyY?=
- =?us-ascii?Q?Zk8lCjsNaWepliDhq5phIqYYwO8Rxjbvc+vnCHDBQYr3hzaPVYfvfPwZl3KR?=
- =?us-ascii?Q?42mTLe+m5mzTcOPrZDzLOzY+sFHe4kuDsf5eb6U5SEpGP0Wtgu4rNgZKrif/?=
- =?us-ascii?Q?aobYlpiv3jE7QrdgblX+g1p7Ew1n6NDBNhctrWoVbMl5a/RN2Ts0Qs5777VV?=
- =?us-ascii?Q?jOJRKcpdDbjLDx+PF05LlJXP4jYLeHtHJPVE7+K0hz7Vgp7bYSzgxEUCHNIk?=
- =?us-ascii?Q?t1rrZIv9aRhJhnTnLPHuTcfDZJ2OOdgaAfQGnVCnYzyhvisPMn229I4AvXPQ?=
- =?us-ascii?Q?qE5XwrDEN/eZ5L24xR/rO8KDXf12sXNKRzQMHx9JerWV6e6w8SoK9d4ynS33?=
- =?us-ascii?Q?OygirhEosdJYa4ORLEPGPOEPrW9DVfv0Nka+99Ea/F8OQoegeNyV9S0XXMHI?=
- =?us-ascii?Q?KMIZQstE/IjTRAjH4GuB0C0hzX7gWfyQp1MtAfbPn9Ipu8rwurhKkS1EiPfK?=
- =?us-ascii?Q?8ZdtoiwHXnEoBWaRVEzKzSEIf+rmSRwEY1fjBGhy3iYomLzM2nGPv2BN4YKA?=
- =?us-ascii?Q?3Df5WOv6FzZJ1r8NS3gEyXKrJTsS3qdIScVeRLOaUsd4iEWCYcrMldGZZ9xX?=
- =?us-ascii?Q?bxM07nZ4sfMuLNOiIUKC/669kbHQzSsdQjuUEdJrxbMD4AtdM+5AVy8036ad?=
- =?us-ascii?Q?Q+xPLGJnzyvij9gMmOxHx77KwLOpb0GPPqtOfCb3qygAVL0SnXNxyaGiBh/I?=
- =?us-ascii?Q?IJhf28A51X6rZctxBTq2l++SallNbL57Ha1sdtNfgzLeUWagjvdsCO3NSQx6?=
- =?us-ascii?Q?NzHOMcJZNIbNeWMhMeLhJMwYaxubemrgipOzQ3nh1YEHIFMb4yNA8LtzK9JB?=
- =?us-ascii?Q?xBeIaCVcGWlAArKG28zJ0B3tIz39b9RwIeCSliCOJKkRqf2B2EjY?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?IKrKPHP3dCvsCqi0B3hUg/o9F1rnmpBt1W+lKUV+Feh+ATa0EXBx4+6VCUgc?=
+ =?us-ascii?Q?e18JK+tQq2led+UkNSPM8tZqiBdsiqzFqE88ja2QiUpcZR73S3CQKrwMH4Dt?=
+ =?us-ascii?Q?z3RV6kCVrvUhUD/PMBR5MCWjQcO5CKGJGII9jFDKz8aRxXhWCGT0NkbCNIlt?=
+ =?us-ascii?Q?vxik5C2CBsj94uGFVjWkoMUGQ2Wepmwi6bUskyoxgbGcC5C9Ysuu+O0a4EhD?=
+ =?us-ascii?Q?YOVZnaaycSV0w2mpX7iG3zwE2WD52zlLt7SCzGuwawIrwK2J7oU2+XgsWO2T?=
+ =?us-ascii?Q?nuPzVGZMWHVDwWaD++OUiU85npMRxTkiYtyoQR8cfjbinDSHS/G7t4P8ZAlV?=
+ =?us-ascii?Q?6m9HrWBOk2kpNOvp4trb/8jKcFTLutDH3ze3eERv4yqQeTwKuD54veTIhuE9?=
+ =?us-ascii?Q?uP9yArqOfcoangRVPxpZpVcgU4gRk6qE2SLBINttjkp3UqMw+9viIDPhxpcE?=
+ =?us-ascii?Q?RHMk5Aity9Ft4Or9+UtQjSgB/p3eD+HhYi8UbfEyyOxtEGwEfrKuHPuO3FiF?=
+ =?us-ascii?Q?d+zWMnC4h8p5KzUPuBjPt8YsGEAt71gcoQzP5TuPEcikfMIRoAoy/mwgZbxw?=
+ =?us-ascii?Q?NEXC8DZDL+Nl3f7v+t/2CkhF0vgxMaZ+6kgTgqIYjq2Bmiga5b4tZB0hd+M8?=
+ =?us-ascii?Q?XxTaAkgxWp0h3ON3TC5Mhe+YmuNIXJFfmZVR7pDuEJMSTmOaQvCybyOkmQZD?=
+ =?us-ascii?Q?qskT6ZEssFRFb5GCV/0vvWYo4SrVE0QKTXsHMxoDoW97j4a0+BmImPfBP6xt?=
+ =?us-ascii?Q?PaP+S9EhRvxvbMzOxG0zBEPdHj42Vca9augY5gawdRXCPn8RKhKDUcizWweU?=
+ =?us-ascii?Q?VlSeY7tGrTK/6qnsGoh9LiziXKMsmQ0o8oLliZWus9J38HgT74hhoVscf0As?=
+ =?us-ascii?Q?qntREOBxIUuEKi+Oct2v9I0mdqa0/6iqFv+sAQZloWMmX+u0J2KW1RU8t7in?=
+ =?us-ascii?Q?QX8444rSo8OiZ61Cc7FUY1hu3EpNLQ8NoAkPjakNVSXuuL3O0lxgGnPUdGsQ?=
+ =?us-ascii?Q?dSwaeyXi+wbN2h8aW67s/3RYCTlzrBo6uM6Bnd1pvgMtLg+MYgUdzo0JJPmG?=
+ =?us-ascii?Q?GvueNZk2Fey19dmmDcMUCoyRbgd0CUgh+gK86Qo5jxJoiKfsoFsXCGmXzpg9?=
+ =?us-ascii?Q?eAukv+oUYTD7mojNxUOQrxlYATQ+f/TFa+z148CwNo/YNQFOXiNjZ5isrnd5?=
+ =?us-ascii?Q?ZlPB27N++20xO3/BzmCuNNtDnssmNitnRJDe9740KSgvT+MSUGmBoVpM2WmQ?=
+ =?us-ascii?Q?KKGqahKAYbbDi12amhWApI7w36aGdPtBd3wl+78aIsZGuRcYdSBqNuhAD5cc?=
+ =?us-ascii?Q?IZOCgzdAY2669eotOT3vUxBxF1BYczOdczfWsyUjohJbrEUTxizA7tWy8zuL?=
+ =?us-ascii?Q?Iivplom0elp0caLhV21qzJltzrb9PjsclpOQAJmezqz9lrgfj1zkbe5L6aVA?=
+ =?us-ascii?Q?smqE3H0LJCOGN3TOiBAMtiWEFgrQ3k7fHuq6cV+MP9X/spLbaOYH7xkqMCNL?=
+ =?us-ascii?Q?3nAvS96EGgMtPeVs0oYdmzvQAYBHjzGuUFjswAnq2QuK+UwetryHGBhMK0Iv?=
+ =?us-ascii?Q?Ym9/XL3F9zdnPHXw8lW49JneJ0r5X9dZ4nJW9ugGKWf48zkHac38uqyOV68E?=
+ =?us-ascii?Q?VRjTjwLcSNi+3QWsNOZXdCpyeuQ3KFYQ4prqpIbZkDLsaeactgvJxc+NAvkG?=
+ =?us-ascii?Q?Q3UJymxu86L5b8azLn81CBbszNYMBZSMWlCpp6FX6+WcVYI+s/ZR93HJ3WHy?=
+ =?us-ascii?Q?zlP2icYcPdZJg+zBiwCU2smQKHFzaES/8SLvmEbhHHiAzvIiXa6C?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c5567a29-df03-411d-2f56-08df56135ec6
+X-MS-Exchange-CrossTenant-Network-Message-Id: 34349bc5-e4ed-4570-d5ba-08df5614c05a
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:42:10.5905
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:52:03.7633
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qUamXUsTkDXtshksXWZOcZFWAwETEfowcwEHhlBXx1yM4/Z78C35pfwcjPqevukqncgTPH2QRsOBoVcQrcOvu5Ii2hCJUI6w08zDYNUCMJcnhVd0ONnq2T6jzKuLgGbl
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB6834
+X-MS-Exchange-CrossTenant-UserPrincipalName: 41617fqwMNH3cyhUzvKvV6kQVesbGf0VnNinXEj4a741SL3YvfaPsAptoh3DjrlzOqeNnAFryaOirIAU6p0eAt0bWogj1PnyK8Tw6uMstK/eXXZu2Ss97fuJWn6edDqo
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB12033
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_084219_970212_50631017 
-X-CRM114-Status: GOOD (  22.03  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261209_085211_672886_E7E3984C 
+X-CRM114-Status: GOOD (  26.02  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -150,80 +169,68 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 07:54:50AM +0000, Sam Agazaryan wrote:
-> mctp_i3c_remove_device() takes mi->lock and then disables and frees the
-> device's IBI. Both wait for an IBI handler that is already running:
-> i3c_device_disable_ibi() waits for pending IBIs to be handled, and
-> i3c_device_free_ibi() destroys the IBI workqueue. Since commit
-> 2d2d4f60ed26 ("mctp i3c: fix MCTP I3C driver multi-thread issue"), the
-> IBI handler takes mi->lock in mctp_i3c_read(), so removing a device
-> while one of its IBIs is being handled deadlocks:
+On Tue, Dec 08, 2026 at 12:27:01AM +0000, Sam Agazaryan wrote:
+> I3C controller drivers report the length of a read in two different
+> ways. The amd and svc drivers set i3c_xfer.actual_len to the number of
+> bytes received, while the dw and mipi-i3c-hci drivers overwrite
+> i3c_xfer.len with it and leave actual_len at 0. The adi, cdns and
+> renesas drivers report neither. A target can end a read early, so a
+> device driver cannot tell how many bytes it returned without knowing
+> which controller it sits behind.
 >
->   INFO: task kworker/u16:0:510200 blocked for more than 31 seconds.
->   Workqueue: 10-20a0168000f i3c_master_handle_ibi
->   Call trace:
->    mutex_lock+0x3c/0x50
->    mctp_i3c_ibi_handler+0x124/0x2e0
->    i3c_master_handle_ibi+0xc0/0x150
->    process_one_work+0x178/0x3f0
+> mctp-i3c relies on the dw and mipi-i3c-hci behavior: it reads len after
+> the transfer. On the other controllers it treats every read as
+> MRL-sized and fails the PEC check on shorter packets.
 >
->   INFO: task sh:526818 blocked for more than 31 seconds.
->   Call trace:
->    wait_for_completion+0x80/0x160
->    i3c_dev_disable_ibi_locked+0x7c/0xa0
->    i3c_device_disable_ibi+0x38/0x70
->    mctp_i3c_remove_device+0x2c/0x90
->    mctp_i3c_remove+0x34/0x50
->    i3c_device_remove+0x28/0x58
+> Make actual_len the one way to report the received length:
+> - Clarify in <linux/i3c/device.h> that actual_len is the number of
+>   bytes received on a read, valid only if the transfer succeeded.
+> - Make the adi, cdns, dw, mipi-i3c-hci and renesas drivers set
+>   actual_len on reads and leave len unchanged. The renesas driver
+>   returns 0 even when a transfer fails, so it sets actual_len only
+>   for reads that completed without an error.
+> - In i3c_dev_do_xfers_locked(), zero actual_len before the transfer
+>   and clamp it to len afterwards. It is then 0 for writes and when
+>   the controller driver returns an error, and a misbehaving
+>   controller driver cannot make callers read past their buffers.
+> - Make mctp-i3c use actual_len.
 >
-> mctp_i3c_remove() also holds busdevs_lock, so the tx threads of all
-> mctp-i3c buses block behind it, and MCTP over I3C stops on every bus.
+> The mctp-i3c change has to be in the same patch as the dw and
+> mipi-i3c-hci changes: with only one side applied, mctp-i3c would read
+> the wrong length on those controllers.
 >
-> Disable and free the IBI before taking mi->lock. The lock only needs to
-> keep the tx thread away while the device is taken off the bus list.
+> The i3cdev driver added later in this series relies on this to report
+> how many bytes a target returned, both from read() and in the
+> actual_len field of I3C_IOC_XFER.
 >
-> Fixes: 2d2d4f60ed26 ("mctp i3c: fix MCTP I3C driver multi-thread issue")
+> Fixes: e5e3df06ac98 ("i3c: add actual_len in i3c_priv_xfer")
+> Co-developed-by: Meagan Lloyd <meaganlloyd@linux.microsoft.com>
+> Signed-off-by: Meagan Lloyd <meaganlloyd@linux.microsoft.com>
 > Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
 > ---
+...
+> diff --git a/include/linux/i3c/device.h b/include/linux/i3c/device.h
+> index cb3374e4f9fa..22f51df69cb6 100644
+> --- a/include/linux/i3c/device.h
+> +++ b/include/linux/i3c/device.h
+> @@ -59,7 +59,9 @@ enum i3c_xfer_mode {
+>   * @rnw: encodes the transfer direction. true for a read, false for a write
+>   * @cmd: Read/Write command in HDR mode, read: 0x80 - 0xff, write: 0x00 - 0x7f
+>   * @len: transfer length in bytes of the transfer
+> - * @actual_len: actual length in bytes are transferred by the controller
+> + * @actual_len: number of bytes received on a read, valid only if the
+> + *		transfer succeeded. Set by the controller driver and clamped
+> + *		to @len by the core; 0 for a write
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+0 for write is not what expected, suppose it should be the same as len for
+SDR. after support HDR, some target may reject some data, which may less
+than len.
 
->
-> Notes:
->     Tested on an AST2700 BMC, with a test-only delay at the start of
->     i3c_master_handle_ibi() so that IBI handlers are still queued when
->     mctp-i3c is unbound. Without this patch the first unbind hung, with the
->     report above. With it, 16 unbinds on two buses completed while handlers
->     were queued, and MCTP traffic resumed after each rebind.
->
->  drivers/net/mctp/mctp-i3c.c | 11 +++++++----
->  1 file changed, 7 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
-> index 5f225999d715..15a2d670cec8 100644
-> --- a/drivers/net/mctp/mctp-i3c.c
-> +++ b/drivers/net/mctp/mctp-i3c.c
-> @@ -311,13 +311,16 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
->  static void mctp_i3c_remove_device(struct mctp_i3c_device *mi)
->  __must_hold(&busdevs_lock)
->  {
-> -	/* Ensure the tx thread isn't using the device */
-> -	mutex_lock(&mi->lock);
-> -
-> -	/* Counterpart of mctp_i3c_setup */
-> +	/* Counterpart of mctp_i3c_setup. Stop IBIs before taking mi->lock:
-> +	 * the IBI handler takes mi->lock in mctp_i3c_read(), and disabling
-> +	 * or freeing the IBI waits for a running handler to finish.
-> +	 */
->  	i3c_device_disable_ibi(mi->i3c);
->  	i3c_device_free_ibi(mi->i3c);
->
-> +	/* Ensure the tx thread isn't using the device */
-> +	mutex_lock(&mi->lock);
-> +
->  	/* Counterpart of mctp_i3c_add_device */
->  	i3cdev_set_drvdata(mi->i3c, NULL);
->  	list_del(&mi->list);
+Frank
+
+>   * @data: input/output buffer
+>   * @data.in: input buffer. Must point to a DMA-able buffer
+>   * @data.out: output buffer. Must point to a DMA-able buffer
 > --
 > 2.56.1.987.g2ec0ab4260-goog
 >
