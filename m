@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE69606A31D
-	for <linux-i3c@archiver.kernel.org>; Wed,  9 Dec 2026 11:38:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37FB5606A33E
+	for <linux-i3c@archiver.kernel.org>; Wed,  9 Dec 2026 11:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RallPeET;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=jUskkgdF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0eykvw/G;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=YkVsBENz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,28 +14,28 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gIMrX58zCiZSZY1Oljz4l4vNkKEiWCdehFW3gvZs5Gc=; b=RallPeETpvJXEO/xGmcwFxRlvS
-	JCz8SYUe59d12lZww3hA+tc5zixnffYluHtiH9AcAgWuyYQJxtmo5C0CaTFUItd7neY0i7eDAsnKa
-	EBHq11pHoHAzQDXkDRCUpE9blP7f7J78dAKFlSI+QjqsOTxYrXjzCe8ktQYjk7WM3aSHOcfvRZuUP
-	CsC8j+a1p2JkRZV+iS0QS2ROAyHXV8MCgMgBb6FT3B/CdMIA1HRraP7SCnlEK5DoHYm4zQfgCdYJ1
-	7eK8+tMb/VPkiX4UGHphzvVKOiUqB0+pIzrCLzDF7UgAnfqCO84FHFUbJ8bEiCpOQEpoAAywhPTD2
-	WeJxzoQQ==;
+	bh=/NNMsppTTATiIC+bq2ADgqkjoJ7frGwNLQ5WkrrFTII=; b=0eykvw/G7bcR1NPe/WaO4JOx2K
+	daQ2iNFrqKtYVpvMITtQHkRyZxIixoz/Xd4/+jiH9ZA9x6zkf6vzM+k0yxs7iT5F8kN/HKV7eG6mZ
+	YVOymU/YS1p0q7KccwafqcDw//UbtEFjwLI9dGKaWYxnpiozgV6AxnaqgMnHMkNaMwSz60k0orCQi
+	VK/2FmFMd6u41FNP88gMigZTT+HUaD3EAC6YOdWP9fLE9CxsPQqaH7Sm/c28qmKDX22C40egGPZR/
+	EMaOFuSBgqZBx4Xq3eDIpMctpIeASCgzPCwOsGlwG2ESAXj/F8s39Jhdyari7Ad0NTf/QVvsXDo8G
+	jCrcRw1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFzp-0000000BsoS-3bhW;
-	Wed, 09 Dec 2026 11:38:05 +0000
-Received: from mail-japanwestazlp170100003.outbound.protection.outlook.com ([2a01:111:f403:c407::3] helo=OS0P286CU011.outbound.protection.outlook.com)
+	id 1xbFzv-0000000Bsq2-41xA;
+	Wed, 09 Dec 2026 11:38:11 +0000
+Received: from mail-japaneastazlp170110002.outbound.protection.outlook.com ([2a01:111:f403:c405::2] helo=TYVP286CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFzn-0000000Bsnk-0NaQ
+	id 1xbFzs-0000000Bsp1-3WXh
 	for linux-i3c@lists.infradead.org;
-	Wed, 09 Dec 2026 11:38:04 +0000
+	Wed, 09 Dec 2026 11:38:09 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TL89hcB00I257tmby0nBIIfCwEy/aBDs5bjtQjBBFcHj13uSgQV34eY91GpYOZdQSku9W4XPEiqFyJUrenoaTPvlsJSmT4M2Ydt6KKQro31z8ae+18sFpZyudRh3eHWhSvYBeKiuB61nGpTmA+xDVjnLSXo+0t//5UcmpXlFg6krRnZsaGbhv6SdQhalmEkvH40dqGjsGb24AoidiAwrrSIjOdzxwoEq8HOt1Cvwtz6WF+WvRPTAveMMFc8oH9D+5okp+eJENmIqkiltDq4h/eIg6yXIrfP6v0yJ35ApaQi9HiYt6oxdjnAKoHb182gwtoW6RKlLvCSwEb6zpBYUUw==
+ b=XmB4YI6MTiw7ZbwV5mJAcmvjepms3T7JT8EQs2FuNtw58adlEg1KUCeWsQKZNgGDOutB9alv670DE7UviPQ/YbKR+NNc/1sJs+M8teJWQB80JxwQvXL3XZFM3ORkoFAHNfCrTn5RHm5oOvJgjlD9+CKWGUBipODCWkRh/SSaLHvNtfywB1MsBiY5jTdBG943KHFvLgMt8+9IHMjpaadF944lKXJxQx8/dO+wdWBXfgGajmc6ypU0jlV5T4MIx2OBXrEQhWn27bb3rntbjucZKx5/asYYT7+rrSM6XRXMBn0oiPxDUKIxf6uGGQFTNxb5X+wc14N0JIy9G5vhefCO0w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=C9hHnSel1xXxvqhpqiUjfdIIu9jhjMD0dMpbMzGcoH8=;
- b=sZBcuqOnrqZzvFr9LJgdUYz2s3AhSm3Lnu6qeDVexDTHg3KXu+Lsef7WuNzq0bM1aXHzekMwSRz1vifYHgcvKlMd7TxGfmxBp3rjo0JUIGPF14gcbXXDC0vrtMCa8Mbzi6H4/82OCwOrliBG1z08luGcCIwbMrdyInQXLn6Yd26riFQ0t3755j++fkRdrFAhVq1kEfg/IVvnEMhaqPMt053hGPwIyh8+ag6q1FyvtBt0NzK/FN/FanZ0CwYCYkE0gQBkbAUvNWqG1hycnPY6bIBRuIinKe9CtdjK3+qN5PKoADz/ynVkS0p95s+pFklW14N7VvkLIFtYrusz22yfYA==
+ bh=zS5u1YWrbekGGDE5D6bIHg4umiTIHWEzQ+bErmoiYf4=;
+ b=Q+h/CkLVgIzmHYL4ld/IbTO83ubJ308Sl4flriq82hP2kcBALnr2Mb8Y/sDR8Pwjvrc48H2SeHajWfIqt9qZnaSKuvFjKig8djj2SyFbewV0NtKRcu1FvTYUpG7bsD8x1EAUouvbcnsL8vvabJg2X2C61nf2/r8nCIGApwfcl0pZNbchQ/L7psS7OuzF7niyYXGQ9BTdN/vNvkCW9qeThQlWBH+iJ/ntspl0fUV9Y78YLL8AMOyVgXuDSx0CJmTHvuQNlNxMzNLYdG0vkZyp0c+xFxR4rtXeKKxgUwu/2tlxlyDu5uoiub9ChIbbxbTgi8sbvM7tk6FtH3mbFGk/SQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  8.62.32.50) smtp.rcpttodomain=baylibre.com smtp.mailfrom=renesas.com;
  dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
@@ -43,18 +43,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=C9hHnSel1xXxvqhpqiUjfdIIu9jhjMD0dMpbMzGcoH8=;
- b=jUskkgdF/65EO7nyHC3J3eSMmjxNAPaAaPCjx5ha/HflwhDb+8ysPJ+EfUxO7CWfXSAsPLWiRdf8drrIsPK4rHiNPUXZQtFYsZOTqyg4VkyGTuMlsQZinYPrWczMVSI+CjhpbgQfwAi0TcPWiQ7RbE7hBRLRCOdMd+RfKLfsV+8=
-Received: from OS7PR01CA0192.jpnprd01.prod.outlook.com (2603:1096:604:250::7)
- by TYRPR01MB15632.jpnprd01.prod.outlook.com (2603:1096:405:285::14) with
+ bh=zS5u1YWrbekGGDE5D6bIHg4umiTIHWEzQ+bErmoiYf4=;
+ b=YkVsBENzD6Gnkq47+zN8P8keiKrlYpm1FD4YmMUikZl5clHWRNCKyoEzQI8Tq8EcBR7v2DvAcYAyE2+Mw3kafpELutvDBi/aVoTVLX/+5Bmg2w59BDae5E08rldPgNTgXFX7vt3NraPawzBx1ZX57EE4LOkYFm/XTC5GUPx0hUk=
+Received: from OSTPR01CA0012.jpnprd01.prod.outlook.com (2603:1096:604:220::12)
+ by TY7PR01MB13925.jpnprd01.prod.outlook.com (2603:1096:405:200::13) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 11:37:54 +0000
-Received: from OS3PEPF0000003D.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:250:cafe::a3) by OS7PR01CA0192.outlook.office365.com
- (2603:1096:604:250::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 11:37:54 +0000
+ 2026 11:38:04 +0000
+Received: from OS3PEPF0000003B.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:604:220:cafe::a7) by OSTPR01CA0012.outlook.office365.com
+ (2603:1096:604:220::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed, 9
+ Dec 2026 11:38:04 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=renesas.com;
@@ -62,19 +62,19 @@ Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
  8.62.32.50 as permitted sender) receiver=protection.outlook.com;
  client-ip=8.62.32.50; helo=ejcrelay004p.adwin.renesas.com; pr=E
 Received: from ejcrelay004p.adwin.renesas.com (8.62.32.50) by
- OS3PEPF0000003D.mail.protection.outlook.com (10.167.240.6) with Microsoft
+ OS3PEPF0000003B.mail.protection.outlook.com (10.167.240.4) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Wed, 9 Dec 2026 11:37:54 +0000
+ via Frontend Transport; Wed, 9 Dec 2026 11:38:03 +0000
 Received: from [192.168.1.82] (DEU-5CG6192QFB.adwin.renesas.com [10.226.92.71])
-	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id 97D703000207;
-	Wed,  9 Dec 2026 20:37:45 +0900 (JST)
+	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id B40CE3000224;
+	Wed,  9 Dec 2026 20:37:54 +0900 (JST)
 From: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Date: Wed, 09 Dec 2026 11:37:02 +0000
-Subject: [PATCH v4 4/6] pinctrl: renesas: rzg2l: Split SoC-specific masks
- in struct rzg2l_register_masks
+Date: Wed, 09 Dec 2026 11:37:03 +0000
+Subject: [PATCH v4 5/6] pinctrl: renesas: rzg2l: Add RZ/G3L support for
+ selecting I3C power source
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-4-6e3098ede5b7@renesas.com>
+Message-Id: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-5-6e3098ede5b7@renesas.com>
 References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
 In-Reply-To: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
 To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
@@ -90,40 +90,41 @@ To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
 Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
  linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
- Diogo Ivo <diogo.ivo.sx@renesas.com>
+ Diogo Ivo <diogo.ivo.sx@renesas.com>, 
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816225; l=1663;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816225; l=1739;
  i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
- bh=q7vSsnwRNfKw2J6nT65fEWZU2jte6SjhBcgTDZGESok=;
- b=VMYbYHjd0sFWecfMWt1C44cXNw1tAm0XitHldYgvLEFmyk5KTZMXt68BpdWAnMwVzOSoBKGwk
- G0dv6Mc0AGNDQiKxwcbcvGVOwEFFuAqtbwWTgS7fG1VZVI+wJXxdA/j
+ bh=rfHlcmYRaQtPQTEndnqJAkqB/FLcRdG8/TNApitySGc=;
+ b=of/5sp396rRmREfZ+6zBl4nRPMUKdiSmtCOppYE5ArZ1VZ13OtgYckfF99i8IOSXME20x0btt
+ EzUjWMgUtboAm+Yoc2vryrTP7LAX2Naeju5lrutyrCImJe/mlCDr/II
 X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
  pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PEPF0000003D:EE_|TYRPR01MB15632:EE_
-X-MS-Office365-Filtering-Correlation-Id: 83f9bc7f-d9c0-442c-f5ce-08df55e8dd2f
+X-MS-TrafficTypeDiagnostic: OS3PEPF0000003B:EE_|TY7PR01MB13925:EE_
+X-MS-Office365-Filtering-Correlation-Id: 52d37d1d-e236-4821-5da6-08df55e8e2ff
 X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|36860700016|376014|23010399003|82310400026|7416014|921020|10067099003|261102123227099003|56012099006|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261021135927099003|261009223027099003|11063799006|18002099003|22082099003|3023799007;
-X-Microsoft-Antispam-Message-Info: x3FUOuzoGo9HhJlKYHg9RYu6AuXDPHKVw5qhNAbLSL5LZ7FpS9YSxWmbz9UVI6BtcISSECS54TQfQkT+lmvjnXbx6SMAtiWw/PxT5vLBHD3gzep9uHt4IhmKp3gWeHD+8AFDdRDkdg4XRgS2QonrW9KxOBdVMpi8iUtldXR6B2rcDkz4omEluIEwS2mBa9vNtxqcR8eJZ8gbeHKVLLnqUG9LObNcoLxazxeqxWtBvl0PgZyTUZiiBqMfOmxWWIoFXhf9yc4EYE/QDtXWsLTQ7cQsRyfiaDhUJK+pInY+OMGI9BsZDi2LB83byIgAJSaURPNd+XgdTPuSuGwpGUsguc/yCRsJmx9hI9lE0dd5as19PCBe/GCSliW+ZXbjDV+9NgVPkY9IRBLyp6ZTUvfpTf+ColwM8HXPs6VeiMI/iubGFu4mDZI85883oTnXvwWbQwwcjN90oGvIZRtapJ9n0Yj7z8c8HkAz6gd4qA95/XTSyB/2Pdh1L8nnRKCiD6MAXYnsehPiHpMxXcb7IneOkgB0rWrQkkGYpi0cZyYXhlXovULzdnkwivCe59iuNIlv3Fav+bEPlGO/QrK8zr307j29Lh+wSJo++AcoI++O9DumgmbKqYZQDx+CzJ0l7oO2r8nDdN2oPIDre+BuVS5InY+OMc/WAUgBzOVaOvUu+18LPI6ejc8vkLK6Uk8DplAo1TdzFEmtg0Pv7pZ5TIVihMWdClFc+i05Bx4UOZYUGJhzr4khYIVlg5I1TJmMEmpz
-X-Forefront-Antispam-Report: CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(23010399003)(82310400026)(7416014)(921020)(10067099003)(261102123227099003)(56012099006)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261021135927099003)(261009223027099003)(11063799006)(18002099003)(22082099003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|7416014|18002099003|22082099003|921020|56012099006|261102123227099003|261021121427099003|261021123027099003|10067099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: eh+JEMvYUAFFsPdTQLVFH2xHw4HLOBp100spqj7TgRZKU5paFYhq3hg32se/U3wKFExE2DGCk5FGz4Pur+u/mPiSMIydmRbX4hQwj/jOWMVhMZNd4M/d8WQUYYVcI9d+Xq0h60Tjd38bV4NViaJuEIyT4rxDspKoCxpZlhAL1bbm5YlwvfbKnmkB1GM8PxOoKawn4azAYd0R88HcLYDUg058bzjgfjs9ZoSVHcS/KjbmL2gX2t8Y+SzYxlG5tacCWVbENRHcBmWSMtFGPIQsVpJKU06n4a0iFBAL+Z5NptAticTyaMTapBqySvy5X2k4z0AQCfLYO1T+p0OyrMTsL1N0w3Wp+LqfXuDF1BpmlzI+nEtNS1YTvRtBdS4BWDyEnFDpMDF4gCWzADvjti64dcRjtnb4siNF/Qj9WnMBPuQjGaSDmQYf+3ou9qfQYD/6h4uxTwdcwc3SmkWWvOQqHxR/MQd7el7SVvJDH8MymzTYE1/vM2syX6DRMerUvdLkkJuiE+rRtYbyh/eNfDsUQuX6ovgKOBQLyclZEpPMJTJEPoHZFynQ1h1NmtlQWcsgMQBmkK29i5a7J2XUZoKPfbzW7aC5MiEL3fn4xFCh6LbBwQxZBpl4Z8IMGY03tbo23rvKXS/DM7aO3hgAG3GKyPPYY9X3Ds5/S5WJPFjKHfzzYLlGSSVx3G6+KwNJuSLebOhatmyFy2nycpwhZlVcvI+4QaQdWBUzpXxYMTph+fygwJH/xCyauNx2O6EGbAil
+X-Forefront-Antispam-Report: CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(7416014)(18002099003)(22082099003)(921020)(56012099006)(261102123227099003)(261021121427099003)(261021123027099003)(10067099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 335PrE20bohj22LEhaJFBpTAQhD6jGE7pIouv/2Ow9QaDf4ytIBC2bg/hfqfzJWY56dSKKpvyYJB6g3nHZchorbLVFy09aVqUrm6B7WMjMebT8//v1H61WwBJLtLYlaqZPA36F+zXq4ddI+vN1Mx6JfsC6M7+r3tSKfCb1gTxmGtW+j3OekDk6eKwRz4kQ8cPB1CzervE8opg6kzx6OBj3WOwdT/kqycQggD7azTEOBt8JcMrL8M2O25Id4DkVd0+SQENgLTeYLwk48uI0BUuLvXBaiunh8anLLd3JjgreuNg/CCAoCL38dN7m0VD40gvIvrjWQgp5+zH46DVhp1HNqN69ZK7PDSl8o6khUJuLNhyVTzIRH9DkWe1LRUW74sOfpZC2InlN9nEBbYtiTd6jymfZV4pi6nxi0p80RqgB2uCTkXfh/12uFaO7+FpgD6
+X-MS-Exchange-AntiSpam-MessageData-0: G97DsLhhthQ6ZCEuifBkb5Z4UsBm5GLZEKt6StdJleT1gIthB5y22Foudqi3fBbhoWBx+sIkQOFsjNTwG7epSJVGZb8xZddHRsn6cn6Oh3Qgz6obN7tNCK38dEDYka6OS/Arr65TtgdAwM1buS+PwD0bmOm/2AUPtTbasR0D9a8soUJG/hsZx6UtUl4fUAGtI5oT1D+wkCYANe0yjMV6kMU29E2cSaDF/OC2IUSJzdYxxBD/QHO/sIdDvuWFkfUmnVigXU+nDPdoKovoUrWmDk2l9Qf1KWi2dN4y0BLtS+jlOryrXI7UIGd0qdNG2mJB+l0zYImcN5710iywUY3uWbrGciFT+Qi+7AwDp3lfxuYu0MqkxZr+IStZUu1VRi9+gmHcLvdGqyeDjpgwHZipqOP5YZfni+KlP3PUA6bxFxNNxWUkk6LD/DUB5P3DjMA9
 X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:37:54.0917
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:38:03.8428
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 83f9bc7f-d9c0-442c-f5ce-08df55e8dd2f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 52d37d1d-e236-4821-5da6-08df55e8e2ff
 X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay004p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: OS3PEPF0000003D.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthSource: OS3PEPF0000003B.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB15632
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY7PR01MB13925
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_033803_141368_956B40A8 
-X-CRM114-Status: GOOD (  11.97  )
+X-CRM114-CacheID: sfid-20261209_033808_888830_D226608D 
+X-CRM114-Status: GOOD (  13.63  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -144,55 +145,49 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-struct rzg2l_register_masks declares the masks of the OTHER_POC register
-of RZ/G3L and of the I3C_SET_POC register of RZ/G3S in two branches of an
-anonymous union. As both branches share the same storage, initializing both
-other_poc_pvdd1833_oth_awo_poc and i3c_set_poc on RZ/G3L would have the
-designated initializers override each other, ending up with the I3C_SET_POC
-value in the PVDD1833_OTH_AWO_POC mask.
+The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
+pin controller provides a register to select between these two options.
+On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
+the Renesas RZ/G2L pin controller driver to allow selecting the I3C
+power source on RZ/G3L SoC.
 
-Fix this by declaring all masks in a flat struct. While this technically
-wastes a few bytes in SoCs that don't need all the masks it makes adding
-new masks simpler, so the trade-off is worth it.
-
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
 ---
-Changes in v3:
- - Flatten the layout to a single struct containing all masks
 Changes in v2:
  - No changes
 ---
- drivers/pinctrl/renesas/pinctrl-rzg2l.c | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ drivers/pinctrl/renesas/pinctrl-rzg2l.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/pinctrl/renesas/pinctrl-rzg2l.c b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
-index ca2f36c46c39..d8075671e803 100644
+index d8075671e803..e7369527f995 100644
 --- a/drivers/pinctrl/renesas/pinctrl-rzg2l.c
 +++ b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
-@@ -278,19 +278,10 @@ struct rzg2l_register_offsets {
-  * @i3c_set_poc: I3C_SET_POC mask
-  */
- struct rzg2l_register_masks {
--	union {
--		/* RZ/G3L masks */
--		struct {
--			u8 other_poc_pvdd1833_oth_awo_poc;
--			u8 other_poc_pvdd1833_oth_iso_poc;
--			u8 other_poc_wdtovf_n_poc;
--		};
--
--		/* RZ/G3S masks */
--		struct {
--			u8 i3c_set_poc;
--		};
--	};
-+	u8 other_poc_pvdd1833_oth_awo_poc;
-+	u8 other_poc_pvdd1833_oth_iso_poc;
-+	u8 other_poc_wdtovf_n_poc;
-+	u8 i3c_set_poc;
- };
- 
- /**
+@@ -2425,7 +2425,8 @@ static const char * const rzg3l_gpio_names[] = {
+ static const u64 r9a08g046_gpio_configs[] = {
+ 	0x0,
+ 	0x0,
+-	RZG2L_GPIO_PORT_PACK(2, 0x22, PIN_CFG_NF | PIN_CFG_IEN),	/* P2 */
++	RZG2L_GPIO_PORT_PACK(2, 0x22, PIN_CFG_NF | PIN_CFG_IEN |
++				      PIN_CFG_IO_VMC_I3C),		/* P2 */
+ 	RZG2L_GPIO_PORT_PACK(7, 0x23, RZG3L_MPXED_PIN_FUNCS_POC(A, AWO)), /* P3 */
+ 	0x0,
+ 	RZG2L_GPIO_PORT_PACK(7, 0x25, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)), /* P5 */
+@@ -3926,10 +3927,12 @@ static const struct rzg2l_hwcfg rzg3l_hwcfg = {
+ 		.sd_ch = 0x3004,
+ 		.sd_ch2 = 0x3024,
+ 		.eth_poc = 0x3010,
++		.i3c_set = 0x301c,
+ 		.oen = 0x3018,
+ 		.other_poc = 0x3028,
+ 	},
+ 	.masks = {
++		.i3c_set_poc = BIT(2),
+ 		.other_poc_pvdd1833_oth_awo_poc = BIT(0),
+ 		.other_poc_pvdd1833_oth_iso_poc = BIT(1),
+ 		.other_poc_wdtovf_n_poc = BIT(2),
 
 -- 
 2.56.1
