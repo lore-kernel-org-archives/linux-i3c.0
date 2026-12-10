@@ -2,116 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7DB606A31D
-	for <linux-i3c@archiver.kernel.org>; Thu, 10 Dec 2026 08:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D68606A339
+	for <linux-i3c@archiver.kernel.org>; Thu, 10 Dec 2026 10:38:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=05D/j5tP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cVj8tx9v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EFVm7ZMp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/p6fyHo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=65YfN9pmXE6vRBbeuAC46pFqwQTfU09339T1d21IK9U=; b=05D/j5tP4xnAdF24p/W12tKklt
-	xRBdF8XouOYBcc0XzkaVIP5+rrZbdBPH6LI7diZajC6iTvELdpBfAX8eTW2E+p+KxBgH14D7XZNbj
-	m+OgK6/iAV92dcqi9oXPa2thv4+K51bCedc3EN6eTkHL6TUjz+XcOCoYGTy+TrIE0dsZ0qePvgbMN
-	2jDwgEdg68E8DZdBmcecLTg9bJQ/514zIj/xAGM3JT5PWxldIchHjkmgPubEFEWETtrxLwOC9H/8G
-	ZvIQQdy2sCzwYKho4t7vBKHdxGTO4r0LsA8Vw5Y5V2z20epQNg8hgOG9ouoj+PoHtknK8a99Que2p
-	odBA5mRQ==;
+	bh=VKtjqEX8EHy1JRTG/Qc51bzQnkW6xAXMdK9AYNL7cM8=; b=EFVm7ZMpdxd9LlgE8WAgrCgD1Z
+	RK01cjIJHO4NL90RBnHTitdbgPSEZb0+jU4z+HuXemv0J6soO42VVqs9qs0ri0fWpGWb8ekyhBkaF
+	YsNOPg8W+7UHOPRFYPrXepRH5xwcfGBiwFCdl81T3TvfKPVMZjzqFj3l5kN3XGbR7ZP1ZmO/maedS
+	uYp7mw8uvqeBLdFmBBdq7l4lb6wss0dmPfQ60laIh5t+J+xQrlIw11WAi/W0gexjOZhrTU7if0ONA
+	WntwL4BpAWs7b0tvbM4IDdYd25NqB1dLoirHNneqdGdUGuzDEuOd6aAjfTiuhgGuoHfb5WbRlW0c/
+	qeCKnXEA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZNn-0000000E7hj-3FgK;
-	Thu, 10 Dec 2026 08:20:07 +0000
-Received: from mail-yx1-xb12e.google.com ([2607:f8b0:4864:20::b12e])
+	id 1xbbXn-0000000Eb4a-2orW;
+	Thu, 10 Dec 2026 10:38:35 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZNk-0000000E7hM-4Aix
+	id 1xbbXm-0000000Eb3v-22N3
 	for linux-i3c@lists.infradead.org;
-	Thu, 10 Dec 2026 08:20:06 +0000
-Received: by mail-yx1-xb12e.google.com with SMTP id 956f58d0204a3-67c6a0abc2eso439951d50.0
-        for <linux-i3c@lists.infradead.org>; Thu, 10 Dec 2026 00:20:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796890802; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mRB2AuBXxT3tgQnK3gptz6VxABcZJ1pCqaxylwzzB6eTvJiKNf1lQy0fRlgXUYKwXr
-         6rnFnF+EnsXPS9S7/dVo13wMX6QgAzlHS9BIcqxUJAXhJPhXggqX8OnpffqqzUVf2gDm
-         zxSnnvn3FiDQdMp/onNr5I5yQ6jGPI2wK9oopI90ZBjDVDOIpAyLvn2beG1jC2YYQ/7f
-         7TZRSuflQ0fe/i9rGMhndwDuu2kIdHmgO/a6pZTwJo0wpZX1onx2umna56bUG1mkhcVF
-         CP8fM0DWEL8ahcX+8MfxEjNxRI1EAKQwIacW4DKvSKssgiaoQhhZPNwYf4ztLq7FmtNp
-         vSnA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=zq+wGUoOOnqfVkpq/ezE/D4g6SpRnloR5EU6F40lq80=;
-        fh=m68M4ln2bzNQECTTE8Don/1WuN0z64qRANC65/dJmsw=;
-        b=OvD5H482VkN84UTpNrxijTNBTN6zMW7JcTMf4R2O9+832RZkDL6lYBpjinLj8L4ksD
-         AjAOflbxMFCa0uZQWs/xxbNMKD9HsLboV25axlIVrLialNw14o1BwqELtQ0UlypajyPo
-         56bVa/pkF9ikP6owb3X7fwe1jYTfygF3swcQqdIPnxK3m5aHEoUNdyXjSWz/iOdGnrNr
-         qQjQwFDG0Mqm8hbgdSuwDlpf8Uk7irFY+MXDGApIdm2HNnpwyVrbiYLBuca6aSJdIMRt
-         upO9W9EsBbIE99bKcZNIK0yzccx4sFXnv0XcoojhnLQ9n9POnKiweBgFxWTpLhsbtf4l
-         c0JQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796890802; x=1797495602; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zq+wGUoOOnqfVkpq/ezE/D4g6SpRnloR5EU6F40lq80=;
-        b=cVj8tx9vtcOmHO5Ofsuudem1MufY1fGjCDOfYEun10o8REDbenG1FwJpLFLKTc1v48
-         19XBo83RIro8Q/Q3HIP29RfRuoRbUjsgmA9L4LOXwNDHxFcog+9XWm5zmAbj86VfWML0
-         IXaugmRN9NclRNgQJK1asRowVicR+7AYipkqNF0i35k/oyzPhTMp+JA5xfY3weB1ob9T
-         txOaI35dQNfoc4Ts7BPYnZLZZoTwqNuUDYP+A0txJWxmEQCyEg5nv+0Ys/oLYs7Z93Dx
-         BbjfGR/Os5zS/IDr1oGWFrrPfzpCNqu+pqGRwFuF80PrqgSqWP0FhCB93PuhA2+nxgWz
-         aWxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890802; x=1797495602;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zq+wGUoOOnqfVkpq/ezE/D4g6SpRnloR5EU6F40lq80=;
-        b=lqSgBomiupUhp3Rlwx2pWb/9Rh4KqyMnA1S2OgdO4BxMhr1YnvBMjtCBUbCG4FWNIM
-         dcWHBj9FXcrNyyEEqygnjTHdrUpp95mSFTjDidTdo4FSHNHsFmTYF5fOGgVGtGVa3IlK
-         Z6j5t+xhXIsfU6ncwiD61IUHF8bKUe6anVWIV8Bh+U9A1wrD92TgqFwMwT66QU7PMFeN
-         fP0wZvAiNLry7iQFWWjqW1bXAhWMu2W5a5D8q/JIMp3NJ8ZyfjeritY+CFUmXxgcbT3J
-         bS8yfCvaOVbjuYY/79PMO8b7vBzcn6ZPs/sliJA5c7vlcBSr5qlZvhZQNGyA6uSFER/v
-         ezfw==
-X-Forwarded-Encrypted: i=1; AL+hErHxzdybdyReCrCvh1WeWqKGeOktAkWIam6G3Y4BxXZCFnfVyTL12qdhUXx1BLIqq9Y74/9HcT1rccA=@lists.infradead.org
-X-Gm-Message-State: APuU4Z9/FaNDqRKe2zpRNgqeDjorFLaXDeEHHqDFfbJvvJg7eVVCa3PA
-	hzb9wedmz5M7186/yCMAsFw4rd+8U33EkTYjqHR/n9ICsawCcveUYYaai2RKVCPfETWGaYgVXRA
-	U53Mcg5oRCAtGyMKE009N8iwzCZYSllGTvf8kKPC6pwgVOIY9Q5By7aWIqxo=
-X-Gm-Gg: AZFdTZev75b2UO57ayR2TxxdI76QIBCR8ngVpRFIhxjKdtdRnLLluJot3NvsaNb4Ady
-	HlXFjGr+PtQ6QzZYnxcmigeiTxanCGzulaNSWRnQ0OZP3TyBKI/VRQ2NY5DaVmfqtQ6sQD9Ehla
-	Gb+IQZnTGZnWmGKNDwg4fWfjlh2jdtXgX3h86ulZMWYSbznZBmiP2CG8gx3ddsbQOCM+ab36fiE
-	Y8R7qs9Wou5tuJslTCDTJTXOCxv+LIk8EiFrmmqU0k6zDCeNUq+euxllTt4CKHtjQXLZbPEZL7y
-	ACS/LFsS+PF/SbJlfVgymUEoUnPJxSOt3S+NA65lzoU3pGHtekaBgmoEsiLoyhd1dvOgNw7WAW7
-	W/Wjuz/2t7xxTjz/zM1/xK+OTakzFwh8WDgS94Yb8ucYEK6NNyDpaTB1tZPCz+03usZIeHeTujs
-	+FT4xm4fQKHMY9uX8=
-X-Received: by 2002:a05:690e:169d:b0:67d:ba83:cd29 with SMTP id
- 956f58d0204a3-6802da58581mr2072522d50.23.1796890801414; Thu, 10 Dec 2026
- 00:20:01 -0800 (PST)
+	Thu, 10 Dec 2026 10:38:34 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D970141810;
+	Thu, 10 Dec 2026 10:38:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3851F0092B;
+	Thu, 10 Dec 2026 10:38:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796899113;
+	bh=Wzw3CNIhkb9z6E8mHWIxmxn5T09oLFdjNWqiivM8t9Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=n/p6fyHonBg4UMm8qCgGbYo2jrnOYjRcUc9OmQAAlll2rkWnYC5olRHPGJGM0y9x4
+	 hGf5+/S3nrZzXiMvTxUjGi06CurmuOdFUHorP7tetKjrkZsSeNuE24T2AuMS/XoabU
+	 Lp4h/ADsG1jFkxs4VByr1pFv7znpmDt0x0cH5QuFMOsEPZ9s9qSgepPWHixHkDbuLH
+	 wma/WXgZ7nDq6+DI9iwRWvncdkzVlMYYKjT6Ax+dEIC5Jax0Wc1h7dNEp89t4oYJZe
+	 94fxKEEkbBB20b1Kybh7Nb1rBgXTN+88+vN+v5BpupcFncmrVnrxy116Z1gD1i6/hs
+	 rTXam9h3YMi/A==
+Date: Thu, 10 Dec 2026 10:38:28 +0000
+From: Lee Jones <lee@kernel.org>
+To: Lakshay Piplani <lakshay.piplani@nxp.com>
+Cc: linux-kernel@vger.kernel.org, linux-i3c@lists.infradead.org,
+	alexandre.belloni@bootlin.com, broonie@kernel.org,
+	mfd@lists.linux.dev, Frank.Li@nxp.com, lgirdwood@gmail.com,
+	vikash.bansal@nxp.com, priyanka.jain@nxp.com,
+	aman.kumarpandey@nxp.com
+Subject: Re: [PATCH v23 2/5] mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub
+ and on-die regulator
+Message-ID: <20261210103828.GB49569@kernel.org>
+References: <20261129090506.101213-1-lakshay.piplani@nxp.com>
+ <20261129090506.101213-3-lakshay.piplani@nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261205065552.2594113-1-samagazaryan@google.com>
- <20261205065552.2594113-2-samagazaryan@google.com> <axmQX-x57jlcRsc4@lizhi-Precision-Tower-5810>
-In-Reply-To: <axmQX-x57jlcRsc4@lizhi-Precision-Tower-5810>
-From: Sam Agazaryan <samagazaryan@google.com>
-Date: Thu, 10 Dec 2026 00:19:49 -0800
-X-Gm-Features: Aa3M54pgw65SCI0wf0-7DSNJIGLNpUhHpQQhjKjKm5qcNgveR5o_573iZF04OHM
-Message-ID: <CAHreonGeqhh_C1406j-+tB5Z-mc09UCaa6eY9n-SqFVKOxaiTQ@mail.gmail.com>
-Subject: Re: [PATCH v2 1/4] i3c: dw: Fix IBI slot leak on oversized payload
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org, 
-	Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>, Jeremy Kerr <jk@codeconstruct.com.au>, 
-	Joel Stanley <joel@jms.id.au>, Zbigniew Lukwinski <zbigniew.lukwinski@linux.intel.com>, 
-	Ravindra Yashvant Shinde <ravindra.yashvant.shinde@nxp.com>, Bart Van Assche <bvanassche@acm.org>, 
-	linux-kernel@vger.kernel.org
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_002005_100939_3E45BFF6 
-X-CRM114-Status: UNSURE (   5.98  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -17.6 (-----------------)
+Content-Disposition: inline
+In-Reply-To: <20261129090506.101213-3-lakshay.piplani@nxp.com>
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,20 +73,434 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sashiko suggested checking the payload length before taking the slot.
-Then this path has nothing to clean up and needs no new label, and an
-oversized IBI is reported as such even when the pool is empty. I'll do
-that in v3, unless you'd rather keep the order and add the label.
+On Sun, 29 Nov 2026, Lakshay Piplani wrote:
 
-Thanks,
-Sam
+> From: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
+> 
+> Add core MFD support for the NXP P3H2x4x (P3H2440/P3H2441/P3H2840/P3H2841)
+> family of multiport I3C hub devices. These devices connect to a host via
+> I3C/I2C/SMBus and expose multiple downstream target ports.
+> 
+> All variants share the same register interface. Read the implemented
+> target-port count from DEV_CAPAB, so no per-compatible driver data is
+> required.
+> 
+> Signed-off-by: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
+> Signed-off-by: Vikash Bansal <vikash.bansal@nxp.com>
+> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> 
+> ---
+> Changes in v23:
+>  - Rebase onto v7.4-rc4.
+
+This has probably gone on long enough, so I'm going to apply this.
+
+However, I would like you to follow-up with the following changes please:
+
+> Changes in v22:
+>  - Factor common I2C and I3C MFD probe initialization into
+>    p3h2x4x_probe(), removing duplicated initialization logic.
+>  - Keep transport-specific device validation and regmap initialization in
+>    the respective probe functions.
+>  - Use dev_set_drvdata() in the shared probe path to publish the common
+>    MFD device state.
+>  - Rename the I2C device ID from "nxp-i3c-hub" to "p3h2x4x" for
+>    device-specific naming.
+> 
+> Changes in v21:
+>  - Rebased onto v7.4-rc2; no functional changes
+> 
+> Changes in v20:
+>  - No change
+> 
+> Changes in v19:
+>  - Retain only nxp,p3h2840 in the OF match table because the other
+>    variants use it as their fallback compatible
+> 
+> Changes in v18:
+>  - Rebased onto v7.3-rc1; no intended driver behaviour changes
+> 
+> Changes in v17:
+>  - No change
+> 
+> Changes in v16:
+>  - Use a named initializer for struct i2c_device_id
+>   ({ .name = "nxp-i3c-hub" })
+>  - Keep the shared header in include/linux/mfd/ (struct p3h2x4x is shared by
+>    the mfd parent and its regulator/i3c-hub children). The i3c_hub_priv
+>    back-pointer is retained for IBI routing, with documented publish/clear
+>    ordering
+> 
+> Changes in v15:
+>  - Read the device capability register to determine whether the device has
+>    four or eight target ports
+>  - Store the detected target-port count in the shared MFD data
+>  - Add OF match entries for all P3H2440, P3H2441, P3H2840 and P3H2841
+>    variants
+>  - Add a shared hub-context pointer for use by the IBI handler without
+>    overwriting the MFD parent's driver data
+> 
+> Changes in v14:
+>  - Clean up MFD driver comments, formatting, variable names and author
+>    information
+>  - Define and document the I3C hub DCR value in hexadecimal form
+>  - Use direct regmap bit-width values instead of local macros
+>  - Add a shared protected_reg_lock for protected register accesses across
+>    P3H2X4X child drivers
+> 
+> Changes in v13:
+>  - Use i3c_device helpers (i3cdev_to_dev()) instead of direct struct access
+>    to maintain API abstraction
+>  - Avoid including internal I3C headers and use public device headers instead
+>  - Ensure proper device matching by relying on manufacturer ID checks in probe
+> 
+> Changes in v12:
+>  - No change, added Reviewed-By tag
+> 
+> Changes in v11:
+>  - Use MFD_CELL_NAME() for child device registration
+>  - Rename local variables for consistency
+>  - Rename driver names to follow subsystem conventions:
+>    - Use '-' instead of '_' in driver names
+>    - Drop the "_drv" suffix from driver names
+> 
+> Changes in v10:
+>  - Drop redundant is_p3h2x4x_in_i3c flag
+> 
+> Changes in v9:
+>  - Renamed macros to follow consistent uppercase naming conventions
+>  - Made REGMAP selects in the P3H2X4X MFD Kconfig conditional,
+>    to avoid I3C/I2C dependency issues
+> 
+> Changes in v8:
+>  - No change
+> 
+> Changes in v7:
+>  - Use new config I3C_OR_I2C
+> 
+> Changes in v6:
+>  - No change
+> 
+> Changes in v5:
+>  - Corrected the ordering in the Makefile and Kconfig for MFD_P3H2X4X
+>  - Updated dev_err_probe() for regmap_init failure.
+>  - Updated module description
+> 
+> Changes in v4:
+>  - Split the driver into three separate patches(mfd, regulator and I3C hub)
+>  - Added support for NXP P3H2x4x MFD functionality
+> ---
+> ---
+>  MAINTAINERS                 |   2 +
+>  drivers/mfd/Kconfig         |  13 +++
+>  drivers/mfd/Makefile        |   1 +
+>  drivers/mfd/p3h2840.c       | 156 ++++++++++++++++++++++++++++++++++++
+>  include/linux/i3c/device.h  |   2 +
+>  include/linux/mfd/p3h2840.h |  41 ++++++++++
+>  6 files changed, 215 insertions(+)
+>  create mode 100644 drivers/mfd/p3h2840.c
+>  create mode 100644 include/linux/mfd/p3h2840.h
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 44540a1eb2b8..39a773e392f9 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -20330,6 +20330,8 @@ L:	linux-kernel@vger.kernel.org
+>  L:	linux-i3c@lists.infradead.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/i3c/nxp,p3h2840.yaml
+> +F:	drivers/mfd/p3h2840.c
+> +F:	include/linux/mfd/p3h2840.h
+>  
+>  NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
+>  M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 87ed55c155f0..680d81a0e572 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -631,6 +631,19 @@ config MFD_MX25_TSADC
+>  	  i.MX25 processors. They consist of a conversion queue for general
+>  	  purpose ADC and a queue for Touchscreens.
+>  
+> +config MFD_P3H2X4X
+> +	tristate "NXP P3H2X4X I3C Hub Device"
+> +	depends on I3C_OR_I2C
+> +	select MFD_CORE
+> +	select REGMAP_I3C if I3C
+> +	select REGMAP_I2C if I2C
+> +	help
+> +	  Enable Support for NXP P3H244x/P3H284x I3C HUB device using I3C/I2C
+> +	  communication interface.
+> +
+> +	  This driver provides support for I3C hub and regulator, each subdriver
+> +	  can be enabled independently depending on the required functionality.
+> +
+>  config MFD_PF1550
+>  	tristate "NXP PF1550 PMIC Support"
+>  	depends on I2C=y && OF
+> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+> index f8101d2a9ce9..f3780584e97e 100644
+> --- a/drivers/mfd/Makefile
+> +++ b/drivers/mfd/Makefile
+> @@ -122,6 +122,7 @@ obj-$(CONFIG_MFD_MC13XXX)	+= mc13xxx-core.o
+>  obj-$(CONFIG_MFD_MC13XXX_SPI)	+= mc13xxx-spi.o
+>  obj-$(CONFIG_MFD_MC13XXX_I2C)	+= mc13xxx-i2c.o
+>  
+> +obj-$(CONFIG_MFD_P3H2X4X)	+= p3h2840.o
+>  obj-$(CONFIG_MFD_PF1550)	+= pf1550.o
+>  
+>  obj-$(CONFIG_MFD_NCT6694)	+= nct6694.o
+> diff --git a/drivers/mfd/p3h2840.c b/drivers/mfd/p3h2840.c
+> new file mode 100644
+> index 000000000000..54eb078a3906
+> --- /dev/null
+> +++ b/drivers/mfd/p3h2840.c
+> @@ -0,0 +1,156 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright 2025-2026 NXP
+> + *
+> + * Authors:
+> + *	Aman Kumar Pandey <aman.kumarpandey@nxp.com>
+> + *	Vikash Bansal <vikash.bansal@nxp.com>
+> + *	Lakshay Piplani <lakshay.piplani@nxp.com>
+> + *
+> + * NXP P3H2x4x multi-port I3C hub.
+> + */
+> +#include <linux/i2c.h>
+> +#include <linux/i3c/device.h>
+> +#include <linux/mfd/core.h>
+> +#include <linux/mfd/p3h2840.h>
+> +#include <linux/regmap.h>
+> +
+> +static const struct mfd_cell p3h2x4x_devs[] = {
+> +	MFD_CELL_NAME("p3h2x4x-regulator"),
+> +	MFD_CELL_NAME("p3h2x4x-i3c-hub"),
+> +};
+> +
+> +static const struct regmap_config p3h2x4x_regmap_config = {
+> +	.reg_bits = 8,
+> +	.val_bits = 8,
+> +	.max_register = 0xFF,
+> +};
+> +
+> +/* Read port count from the device capability register (4- or 8-port variant). */
+> +static int p3h2x4x_read_num_target_ports(struct device *dev,
+> +					 struct p3h2x4x *ddata)
+> +{
+> +	unsigned int val;
+> +	int ret;
+> +
+> +	ret = regmap_read(ddata->regmap, P3H2X4X_DEV_CAPAB, &val);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret,
+> +				     "Failed to read device capability\n");
+
+Unwrap this and everywhere you can fit in to 100-chars.
+
+> +	ddata->num_target_ports = (val & P3H2X4X_TARGET_PORT_COUNT) ?
+> +		P3H2X4X_TARGET_PORTS_8 : P3H2X4X_TARGET_PORTS_4;
+
+Line this up with the (
+
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Shared probe path for both transports. The bus-specific probe functions
+> + * validate the device and initialize the regmap, then hand over here.
+> + */
+> +static int p3h2x4x_probe(struct device *dev, struct regmap *regmap,
+> +			 struct i3c_device *i3cdev)
+> +{
+> +	struct p3h2x4x *ddata;
+> +	int ret;
+> +
+> +	ddata = devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
+> +	if (!ddata)
+> +		return -ENOMEM;
+> +
+> +	ret = devm_mutex_init(dev, &ddata->protected_reg_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ddata->regmap = regmap;
+> +	/* The hub child driver retrieves information from i3cdev. */
+
+This is expected of dddata - you can drop this comment.
+
+> +	ddata->i3cdev = i3cdev;
+> +
+> +	ret = p3h2x4x_read_num_target_ports(dev, ddata);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Child drivers fetch the shared state from their parent. */
+
+As above.
+
+> +	dev_set_drvdata(dev, ddata);
+> +
+> +	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
+> +				   p3h2x4x_devs, ARRAY_SIZE(p3h2x4x_devs),
+> +				   NULL, 0, NULL);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to add sub devices\n");
+> +
+> +	return 0;
+> +}
+> +
+> +static int p3h2x4x_device_probe_i3c(struct i3c_device *i3cdev)
+> +{
+> +	struct device *dev = i3cdev_to_dev(i3cdev);
+> +	struct i3c_device_info devinfo;
+> +	struct regmap *regmap;
+> +
+> +	i3c_device_get_info(i3cdev, &devinfo);
+> +	if (I3C_PID_MANUF_ID(devinfo.pid) != I3C_MANUF_ID_NXP)
+> +		return -ENODEV;
+> +
+> +	regmap = devm_regmap_init_i3c(i3cdev, &p3h2x4x_regmap_config);
+> +	if (IS_ERR(regmap))
+> +		return dev_err_probe(dev, PTR_ERR(regmap),
+> +				     "Failed to register HUB regmap\n");
+> +
+> +	return p3h2x4x_probe(dev, regmap, i3cdev);
+> +}
+> +
+> +static int p3h2x4x_device_probe_i2c(struct i2c_client *client)
+> +{
+> +	struct device *dev = &client->dev;
+> +	struct regmap *regmap;
+> +
+> +	regmap = devm_regmap_init_i2c(client, &p3h2x4x_regmap_config);
+> +	if (IS_ERR(regmap))
+> +		return dev_err_probe(dev, PTR_ERR(regmap),
+> +				     "Failed to register HUB regmap\n");
+> +
+> +	return p3h2x4x_probe(dev, regmap, NULL);
+> +}
+> +
+> +static const struct i3c_device_id p3h2x4x_i3c_ids[] = {
+> +	I3C_CLASS(I3C_DCR_HUB, NULL),
+> +	{ /* sentinel */ },
+> +};
+> +MODULE_DEVICE_TABLE(i3c, p3h2x4x_i3c_ids);
+> +
+> +static const struct i2c_device_id p3h2x4x_i2c_id_table[] = {
+> +	{ .name = "p3h2x4x" },
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(i2c, p3h2x4x_i2c_id_table);
+> +
+> +static const struct of_device_id p3h2x4x_i2c_of_match[] = {
+> +	{ .compatible = "nxp,p3h2840", },
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(of, p3h2x4x_i2c_of_match);
+
+Move this match table so it's above p3h2x4x_i2c.
+
+> +static struct i3c_driver p3h2x4x_i3c = {
+> +	.driver = {
+> +		.name = "p3h2x4x-i3c",
+> +	},
+> +	.probe = p3h2x4x_device_probe_i3c,
+> +	.id_table = p3h2x4x_i3c_ids,
+> +};
+> +
+> +static struct i2c_driver p3h2x4x_i2c = {
+> +	.driver = {
+> +		.name = "p3h2x4x-i2c",
+> +		.of_match_table = p3h2x4x_i2c_of_match,
+> +	},
+> +	.probe = p3h2x4x_device_probe_i2c,
+> +	.id_table = p3h2x4x_i2c_id_table,
+> +};
+> +module_i3c_i2c_driver(p3h2x4x_i3c, &p3h2x4x_i2c);
+> +
+> +MODULE_AUTHOR("Aman Kumar Pandey <aman.kumarpandey@nxp.com>");
+> +MODULE_AUTHOR("Vikash Bansal <vikash.bansal@nxp.com>");
+> +MODULE_AUTHOR("Lakshay Piplani <lakshay.piplani@nxp.com>");
+> +MODULE_DESCRIPTION("NXP P3H2X4X I3C HUB multi function driver");
+> +MODULE_LICENSE("GPL");
+> diff --git a/include/linux/i3c/device.h b/include/linux/i3c/device.h
+> index e30ea2cb13cb..24b8819db6ef 100644
+> --- a/include/linux/i3c/device.h
+> +++ b/include/linux/i3c/device.h
+> @@ -86,9 +86,11 @@ struct i3c_xfer {
+>  /**
+>   * enum i3c_dcr - I3C DCR values
+>   * @I3C_DCR_GENERIC_DEVICE: generic I3C device
+> + * @I3C_DCR_HUB: I3C hub device
+>   */
+>  enum i3c_dcr {
+>  	I3C_DCR_GENERIC_DEVICE = 0,
+> +	I3C_DCR_HUB = 0xC2,
+>  };
+>  
+>  #define I3C_PID_MANUF_ID(pid)		(((pid) & GENMASK_ULL(47, 33)) >> 33)
+> diff --git a/include/linux/mfd/p3h2840.h b/include/linux/mfd/p3h2840.h
+> new file mode 100644
+> index 000000000000..eb4792de5440
+> --- /dev/null
+> +++ b/include/linux/mfd/p3h2840.h
+> @@ -0,0 +1,41 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * Copyright 2025-2026 NXP
+> + */
+> +
+> +#ifndef _LINUX_MFD_P3H2840_H
+> +#define _LINUX_MFD_P3H2840_H
+> +
+> +#include <linux/bits.h>
+> +#include <linux/mutex.h>
+> +#include <linux/types.h>
+> +
+> +/* Device Information Registers */
+> +#define P3H2X4X_DEV_CAPAB					0x0a
+> +#define P3H2X4X_TARGET_PORT_COUNT				BIT(3)
+> +
+> +/* Downstream target port counts per variant. */
+> +#define P3H2X4X_TARGET_PORTS_4					4
+> +#define P3H2X4X_TARGET_PORTS_8					8
+> +
+> +/* Device Configuration Registers */
+> +#define P3H2X4X_DEV_REG_PROTECTION_CODE				0x10
+> +#define P3H2X4X_REGISTERS_LOCK_CODE				0x00
+> +#define P3H2X4X_REGISTERS_UNLOCK_CODE				0x69
+> +#define P3H2X4X_CP1_REGISTERS_UNLOCK_CODE			0x6a
+> +
+> +#define I3C_MANUF_ID_NXP					0x011b
+> +
+> +struct p3h2x4x_i3c_hub_dev;
+> +
+> +struct p3h2x4x {
+> +	struct i3c_device *i3cdev;
+> +	struct regmap *regmap;
+> +	/* Number of downstream target ports (4 or 8). */
+> +	u8 num_target_ports;
+> +	/* Serializes protected register unlock/lock sequences across MFD children. */
+> +	struct mutex protected_reg_lock;
+> +	/* Hub context for the IBI handler to reach hub state via the parent i3cdev. */
+> +	struct p3h2x4x_i3c_hub_dev *i3c_hub_priv;
+> +};
+> +#endif /* _LINUX_MFD_P3H2840_H */
+> -- 
+> 2.25.1
+> 
+
+-- 
+Lee Jones
 
 -- 
 linux-i3c mailing list
