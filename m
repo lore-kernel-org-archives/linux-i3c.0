@@ -2,121 +2,145 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B51B606A31A
-	for <linux-i3c@archiver.kernel.org>; Fri, 11 Dec 2026 12:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EC7606A325
+	for <linux-i3c@archiver.kernel.org>; Fri, 11 Dec 2026 19:34:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0f2xgwgr;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ljW24SFZ;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cH0Qcl3I
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tsztxt7N;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=A4mPMa7n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EiphpRTdM7FGZlfhoMWieVWGf2GtZH8DSqWXXMIvgFw=; b=0f2xgwgrHyWFYr8mOoRq/QgMsT
-	bz2t6Avwy7y7X0ThliJ1z1BVW2TOJ3Ekl6mi8wyDmzr1eSKAclHJ9zFSywjOqSrMHJPzqWlBJeM5f
-	X8xOfvBX75Po0YBsCD1Ubnk6nhyp+SdBTM1KeVOrkjCH0tKGqebhGudXu7aJ1MTqjmRSXnbA0g3o6
-	DqMYKmDouFK9zgncofkjhG6qONGBWa/PCW1QFZQVCgC6GvvKZL+iaETd33zGcuipJ2g3OBZ3LjUXp
-	qyGRbqYaWvaY9azzmvuiePUCZABW83GIqzvEJlqvsn/bYkiqLMSX9f8S5jBQZIPE1phu+Wg3b9B9x
-	231e+KjA==;
+	bh=6DgqdJbQdrerL1fcpmM2SRlOrNIh90+rCGum1/sd8T4=; b=tsztxt7NsS1slXZFAkmaCmX6sg
+	JZvIDBQ703ldOx6bqiYHD5uUZYqTuEO8TeAMHZDjlbgIp+B61LTWLOkW3oDPvs1v2UTebDMFivm45
+	m7PibyCR91YOTFqGDcwV45EjF71zlgzWjwu54Tlka1qJhqMKggSn0WrFFqWxNA5gX8aRgyuHUhMgF
+	kUDyX+DsgoAodnx2+phSW2hsH1UdBagwsKgGZwRLhLEIC8UedI3TeDgPknVqAu2cmqFp+soHJyNvz
+	hrxZUzpJli+d0lRvvn8Z4B5hOvXCQtwJzvpcK1XzwZpgIW0AZbX9o1+GLwE8nZbIQvcbcOHy94h0K
+	CPKuVJWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc01g-00000000ipw-3LUv;
-	Fri, 11 Dec 2026 12:47:04 +0000
-Received: from fout-b7-smtp.messagingengine.com ([202.12.124.150])
+	id 1xc6Nr-00000001oxF-0OTM;
+	Fri, 11 Dec 2026 19:34:23 +0000
+Received: from mail-norwayeastazon11013057.outbound.protection.outlook.com ([40.107.159.57] helo=OSPPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc01e-00000000ioY-0PvX
-	for linux-i3c@lists.infradead.org;
-	Fri, 11 Dec 2026 12:47:03 +0000
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.stl.internal (Postfix) with ESMTP id 7D3831D002CF
-	for <linux-i3c@lists.infradead.org>; Fri, 11 Dec 2026 07:46:57 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Fri, 11 Dec 2026 07:46:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796993216; x=1797079616; bh=Iqd4wA5DA2
-	gxy35L+xkJ79Q8SoabhhaYApPe/KVJ+qI=; b=ljW24SFZIjqxRqRIBMA5bKIIeP
-	rciEXevPAl0v5s/RPBMEpmw4E670yVxCLe+bPqsi3DSlVKNzA1YF3G/8l4lUbrXU
-	MvbWqUwW6odHlmNmbodQsUg9vVf9IzQfdSBYJyUKbBAIBnbwfoBJgH7/ji5Ly5nu
-	DDZfk3RqjMKP42mRF5HaTuiSAXrWyX5nQciy9n6a0xy1u9qQyfWz12g6UmJ6RmFb
-	undqiihefGFMpqd1511Tzz1J76mybp03+10EQD106fs18lDJ0LWqPJZIHS0A/YkZ
-	D/BQ0cJXA9j00ll2nyMl2u4ZePpsIfx3bJp8xsbgKv1Rb+HsXJX4QWwx2rWA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796993216; x=1797079616; bh=Iqd4wA5DA2gxy35L+xkJ79Q8SoabhhaYApP
-	e/KVJ+qI=; b=cH0Qcl3IqqXQJuiyBkFga6CxpT4kYFBGYA1/bPTtGE4Clsbi4SW
-	d+8ByHBE6D1QCNuznyAvAMhzuXludrnZGVwzVUl6v9COKrk3wh0609bRFwd7WKRz
-	fbiN4F7J8QXSFTBANSxfqkiskfMgbDR56ECeM5b9zrbhZw4LrRRqg/HJGkoa1bCc
-	hEYu9YYTucAZrIAAPENAcDf+oltvC6t3PMdQpPwl46dywJN7fkJLkC32mNNavLwN
-	bG+7/HQfHMcBAwce2KHxLmsFmA4wh+84nZtiQqwiftOg2FlqpN+Qz9WC2JEpRq2u
-	ZCAQBQkXitJTA6g1Al4EUPZbAgMxSDYyo2A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796993216; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LWkzY0BsaXN0cy5pbmZyYWRlYWQub3JnPg==;
-	s=fm1:rsa-sha256:T/K+x0UpUTgv7Etf21R1X3qPa6uGdP+72aoRbJ5iYKd/CHN
-	ih9KAaSxmQbTtU8EzI721H/GE5Cce+O8g87K40ybpDxImypYSbBgQadvoUPHwRiU
-	dXDDGYOoikGoCZ1TgziQrKp/FDBoqDHI+8NC0WYC/xSfHTgc2lB3atYNsCp2RGLO
-	V0tJ6f0mTlWEA/6b6gNjxiG1PvxKCh39Gnm1MzMf9gUhzZWypTX83oGkar4lrtfj
-	dlbhKiw3PYdxDv8sPojvCPs9emfW3w/AJGcvnhOOK+6tUithfPCSAeUdEqPDHsfM
-	O2Fda6H/MAEbJ30nfV0gJqfiq2nOkuRXtLsGq7g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:EwIZVsJbTJ7blk3mCQusm2rzMKu2xkF2KxK9KqbCbZM=:fpeY/NZr4FydLzJh0i2mxJ5MEPQhcBQDaZEd9k+f5oU=;
-X-ME-Sender: <xms:wPAbayXxSlgVell34TchT4eDd0sFgoU-b20scfonJ36S5evufUfgiA>
-    <xme:wPAba_CxGGyjRHgq3fUUR6vwnuR7p-YXItlEcmZC5DxSumR2nGN7UfPKYt1NCnLfx
-    h9JjCWZcUUZfjUIfLWn-KcQ_toJgqpesf4NjwdQkLox6Yb97oY>
-X-ME-Received: <xmr:wPAba72mXzQpBg7Ca-NW9kEG2GQaOuoKr4oTy-2C165B6ngX4C8kf7fWwR0a3Uc9LvprK0G8Qj7aCB2iuLEiYae8>
-X-ME-Proxy-Cause: dmFkZTGwUJybShemNwQz6yXW4jIjdvbhXV/3m2unifufYh9Kh81hoWqmBDk8owanEZhOYL
-    J5e9cPhcyEJUyA7tKtIGabQJ7/7gh1FfAzVu+LLAaueW46wT/HEMIls72Ajd038JA+8sVx
-    6X352fNe8GqZJ/hSHMCAPm+TH6Y7yeacTErSZT3EbW/hmGzNWhdHp7iOp/X/W9NJUZ1qvo
-    u/3YyeIGzaDQPS9rNf6XvVxTG/6BpvYtq2yswcOGW/kWO2vlno1qLYNdpYkZdpwvy3medz
-    OtA/qmLt9NKktA/HjpNXTAJfOjbOQDIISUwkN5vC3EnCysIBwimVKJwxtlLXbYZjn2Y+G0
-    U7j0WC9PJV+IXBUdJzz595fxlPk4kaZX7z1Uk5akZ7HEMBXqTkWpno7B3zfrjBVdKzMiDG
-    74A6B7aXzSPP+zOFT1osBm4h9z6auaHFepHx9gt4utsjc7IjsCOls0CaHt27+Y0DSv7id7
-    vwRJ22udJKl3vaaU0GVCQCigmMl1aUM/O5m0W3bKrXOok57r7lCvDIwjvNHoHvK7+9Ytt+
-    asTSQmyOL/PYW5aNxK8W53gWfw8tw5wHqKezuw+5n8SkMa8K4/R74dKpJCmtG6X4EBSKAm
-    ANDXgNbiIJdC3HMDD4C5WzsBftqyayHaVvKOMmNavGkU5NukDk9XRNPyjIDg
-X-ME-Proxy: <xmx:wPAba3Qj_O4-7Hb9Fxf2tYULOIy6kMMK_T0IOXLO-tG_HvSXXC-Geg>
-    <xmx:wPAbawbJ3IedRFZ9AwmMLTMdjp5Sxglyh1t_LgXqSfPOV9vouTKHHA>
-    <xmx:wPAba9AC7tDkVzI5luQOHqaSmOF8LX0Oom5rcO2f42K1cNj5OUprRw>
-    <xmx:wPAba_D3XyrNy13ftP5UxHZEV9kAKGrk4Jlsau8pTorvNsZQl7opvQ>
-    <xmx:wPAba4jRRkYQWJyMRpI9X8gUzHiDVUdkD4-hAKAsCHFbAnVUWCX6q_fH>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 07:46:55 -0500 (EST)
-Date: Fri, 11 Dec 2026 13:46:53 +0100
-From: Greg KH <greg@kroah.com>
-To: Oleksandr Shulzhenko <oleksandr.shulzhenko@linux.intel.com>
-Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
-	linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, dawid.glazik@linux.intel.com,
-	maciej.lawniczak@intel.com, iwona.winiarska@intel.com,
-	Oleksandr Shulzhenko <oleksandr.shulzhenko@intel.com>
-Subject: Re: [PATCH 2/2] i3c: master: Expose GETSTATUS CCC via sysfs
-Message-ID: <2026121133-dioxide-endocrine-b9b8@gregkh>
-References: <20261211115602.3334952-1-oleksandr.shulzhenko@linux.intel.com>
- <20261211115602.3334952-3-oleksandr.shulzhenko@linux.intel.com>
+	id 1xc6Nj-00000001ov0-46Ao;
+	Fri, 11 Dec 2026 19:34:17 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yQlfst2v8Z2IwB8RQSFK9bbwz0WU1gaUvNzrZ3c8OjUC3v6V98GJgnjVGLLjC32uquu8+6zXW4071XPlLk7xGjWnUfubVSsE0UN42Mq+m8DNbHnxoAADxRTrCYUlkmvNCgMf7uxjT3W5SMV1ITKnQywHOBkb1MqPKBEUlHuz0f6oJcyK8VZ9YL9yEsFjGoiFGEyY87LuY7Mpl7H1yxsQ70M7WuM8/Hk6mE+/BRIyn6PcQNd5SLDXnd8TWNcafAH/MIUyV+gvD3/VTWNyc8t2HLARwR4aUqvzhrKxRi1yxxG+c04fkJTDNFfituf0MIw1MlZ0uLQIhaVtC6ozRMTrrA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MWkE2mU2x9waKLABNq3rM/Gupz3a/p5in6FNNj0E7lA=;
+ b=RaJmY9xLiKaSfQnNSxI4ZmD7MS1xEEyy8vsROp+sldLefyimzIzQdVXzjEj0Y1ZsQ/VWoxjYQgg25xpm8pRJAgTGYRQ1ZvKW2dVyudNQfmJpX2jPQho7nBHLyoBtTdQ5C6ohwTGD7Mg8tmTfjxlq5MhUD0l7uqRNf/QeBGTwAVmjgHy6gMGJPRQyg5UTeSeDZL7Yexq5CwvZ81C9AWxLNm+w9jJQEedJqHOFn5s0KS4kD4Krfrppv7zgKhfMnIoG/5ieTSjjg+o94GdPXdw0RzW7df+qE3nMKdvgRxGDat5ws9V5RLtTHZRxyxbB9BDfSKxTFBMlZxFD0JFIODKMcQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MWkE2mU2x9waKLABNq3rM/Gupz3a/p5in6FNNj0E7lA=;
+ b=A4mPMa7nUIjJnn9cRgiU3eqYRPs/a4yGVY1xRc2AhPAtcD9I2MY2LsdbEKjFPQrj2grA/RO3AgwS6wqgKf7kdeDn+DtHwxBsrpUZ8n3c41roZrqdZdZNl3FYQ6uFUCzmcrq8y/VtdhKafYMa7jl09sEzhh8f2FVvV8yNLV1Am3zMnplCYnKu8x6VzVwNxz7C078RwT2msapR+2BQDvvMCC/mbcLk1GetRRS6vqV0zCvXLtoQ1/ij0j/oMxwms1zDL3MIvGoXGFB9eW1OTPFkQ0/zZCU15tQVT3dDUe9L0z7/jIIiWxiaEymdLHfz9VjSYEipbBulrxU5AhsQquRswQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by WA4PR04MB530977.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 19:34:11 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 19:34:10 +0000
+Date: Fri, 11 Dec 2026 14:34:02 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	"tbevis@amazon.com" <tbevis@amazon.com>,
+	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: =?utf-8?B?5Zue6KaGOiBbUEFUQ0ggdjMgMDEv?= =?utf-8?B?MTBd?=
+ dt-bindings: i3c: Document generic bus timing properties
+Message-ID: <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
+References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
+ <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+ <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
+ <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
+Content-Disposition: inline
+In-Reply-To: <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
+X-ClientProxiedBy: PH8P221CA0058.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:349::7) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261211115602.3334952-3-oleksandr.shulzhenko@linux.intel.com>
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|WA4PR04MB530977:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 99685792-b26e-4e9c-9711-07b6422de485
+request-id: 07633e9e-9e88-4a0d-4070-08df57bdbaf9
+X-MS-Office365-Filtering-Correlation-Id: 07633e9e-9e88-4a0d-4070-08df57bdbaf9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|19092799006|18002099003|22082099003|10067099003|261028144727099003|261022105027099003|261026140227099003|4143699003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: EICH0sKNJSaNENiMoawHyfYTUQE6E1nFeEs2ATmTuiuqeFzi5S5Ht03NgwjSJxLz2DvFphuD4iTRtjeowEaZYIZabZu3pop03KLfU60mWE3eyCuJ4wsxfGCtSyXf6lFqHpLVp7Sgv+Q4bqQ7p4hKfyj/iDMHpmgr4P2Q/47BiWmaj8vQVtpcPZqrKucgaEemOTA3ZkiJA5drhXttaBXwXrvgyFDiVD0jaLMNviY3OspUIi19a3Xkaj/FQowGEpsOqAnbp5P7Ufu6GMK8L7NiYC34uQAC+nt0KrkENTSny3ixLrsdyQfsPA9HAWTbfsqu08rPqIaEDuBj+IOTfsjgWWt2dJZfOTCDAUBqAR6GA35V4FPBSctcXeXM/ffn3dltQckBgMkldSoyZ5f21rHdXGtDGzdI8JhtBKD7VaV3MEKgQo3Vnn7NrHgJ1wuzylqKttpCDm+XQm95EBhRvKal8wt6DlucHBgW+EelA49HBPFjAVq+sg2gTtxpw91hLEF+tJUoGyud7L/RikLtgMJQNt5ogFmteqUzGJqgL4NxuMUf0+LVrPqITz10T1lUy2gzX/6dqDA1LJ4zYNKwAO+5kL17Zjqa4ieOraQ2mVJ/n3HeGU9OGUm4a2OF3BlyLDNPbKpAVJFmcoKyHcDiqU1EpUplGoKiLkXgMJu3PqIS1hY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(19092799006)(18002099003)(22082099003)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?P6y8QylpNxtlYJM5yXpf8tDtUZzk0F7lLk4erydluzhDc//Xyk2bSW5MB0Ie?=
+ =?us-ascii?Q?xLNB/n4qTlTxzDqaTHptuPPhCLkawrqqpCP9GGBzcNccZ8IxgDZIkBCoz9kI?=
+ =?us-ascii?Q?xhhdxsjX0Scb26tid4QtFHWA4Qv+B5BD3gdQJ5KJxl2eTOlFNSM9G/qitlG5?=
+ =?us-ascii?Q?8c5R+t04UbKl1LLTrPD+tY3cKw6iRNtUACg5TH8c7AT6G03g0A9tR4yodGGt?=
+ =?us-ascii?Q?ruM/fT3lZaPkLAMJHTARwXhhqvQJM/0/7Wiz2z1nVTmekH0lPg9p98B7Tjkd?=
+ =?us-ascii?Q?OcL667ywvt4gfupCgKjvbTWuUUNBy7xNYm2OEIHZGTjzWQ9HKPccA/aBHp15?=
+ =?us-ascii?Q?juaUaTrzpsfKouTgqO/g7HbNgNwALTV/hG0wwcDsWLKTr+g3cSpVKaUjMQVa?=
+ =?us-ascii?Q?lVA+hoNhFDVjQnEEUpFYuCGkj4eIVQRu9LNK4UnIIWMyMLaqmC77pcTrNLrk?=
+ =?us-ascii?Q?dJYxOexnslz+/wytc+kB7opHGouDsApwTvKXYuXL8MPfwhqEr0n9c8WPicH7?=
+ =?us-ascii?Q?lM69Z/BI0oNSlCthK8RJA/1NtC3enyHOQigoK0Th3stYiTXlgyftixR7ruEs?=
+ =?us-ascii?Q?6Bz6vKis8D0CwYvDDliOK4pjj50SF9IABqXY7SAaX3SCBRa63S+kA8GJHGW2?=
+ =?us-ascii?Q?kjsh38hH8xDtpqJNmP4QhPy1X1T1ZUNA5/+GFzWRPtH3/pgYpNP5NhyRFpbc?=
+ =?us-ascii?Q?sSm7n4DvDyFq1UpHW8wsrvo6QWVJujAsmzoxEGs5ljgSgHJVQBKIkQxiVq/A?=
+ =?us-ascii?Q?WPLdFzV55ThWwhh+fLUBqJQEjsmfxZjyRbXUAIXEdGNHJ6Scn/FK0g9gKfr9?=
+ =?us-ascii?Q?GHm+FxIYUjmnfNsDUgA6T4UB4FuhAwqHtFNHYiPswXdon1JnhV2wku2yti8O?=
+ =?us-ascii?Q?2UR1/CSCTJvPjvNnw72BELTxM2QKEkbxC8urZeZJsK0+qL+a2/9MuBQV1vx/?=
+ =?us-ascii?Q?mDkO7d+vxAdg5kq2GJ7lbdnbqDAFeFbAa9ftEhgLTz+dXaEcovVHHhuN1E7E?=
+ =?us-ascii?Q?a4s06Ayw+zjir0Y4Uv+RORWVjJbdKIrwVIOYJ2ymhvNMEB81k4OJj+XLKMdv?=
+ =?us-ascii?Q?6M342fbhi1XAbaAl1TvBJi3+63jMAlw9vmk+tT8Bfy8MtyPaQHt3ltMxyNeQ?=
+ =?us-ascii?Q?q7N+JcMTTvjEMaFbOu/mmu70/TCeLAptSfIV+zG6VemCxv5xwWR7ChxiCYqP?=
+ =?us-ascii?Q?XnkwKiiMCiaiOCMOl8E0lGz2JoJT1V7eW7qKg50QBEn9uGmKwsIZD28Tk/JR?=
+ =?us-ascii?Q?92snM2lmZpY+GziqZFtpypP5yWOKUKPkA9YN6ulPbnEPXPlngMERh89z08xq?=
+ =?us-ascii?Q?bm2StW4aDSVW/V71yPsflhY168FfOhiQpjtMEATJVsWrDyQ2klVTFM2QkBil?=
+ =?us-ascii?Q?qlFX6EPfrIozg+xnLhzruVYHhQjcMDcodr+yDOb2NHDjSEepju9d85QUneWg?=
+ =?us-ascii?Q?DrbCr2nhtFteNUM0+Ltbactc/fG2GpAw/Ip5A/4LWcujFM4d7J7Mjd9c+PS5?=
+ =?us-ascii?Q?8VDSoZu/77E/hMpp+KzgwBOM7QWE40Gt99NeNpdN67Ny1jgS4NR0xWwEp6TB?=
+ =?us-ascii?Q?LEMTd184Dg9eXRUhOIkdwrJbXSQt7SygEVrZjQl0YwuZYPpkmqL/rJQsVWaI?=
+ =?us-ascii?Q?w5zgCDpVfgTNl+sjFOkuDgsFZafThxG1M6jutCV3XRPISVpFKfrtuQhYyWX1?=
+ =?us-ascii?Q?6C5ulCjMF+PoRCIbk3edBbrhfHxXS3z+hplj5l5IXWJqZ3iLsW2NbXhZaVFY?=
+ =?us-ascii?Q?klP6KCMbyqM+7pZNS8qUNKkTxcZbw3uo9mto4hAziTKUrvcXYfGs?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07633e9e-9e88-4a0d-4070-08df57bdbaf9
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 19:34:10.8557
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +CgE/ZL2UslOOYTk7swZIdV0m5uzuuWf23KpKAzI2AepC9tjRs4N8i5iWAgd56efYMKTK8MK2LwWTDeoXetf748Tv/G4t7PawkAXaT5a76caLkn9SlQ3jhfuZDMH4w4n
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: WA4PR04MB530977
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_044702_403015_6A8F0792 
-X-CRM114-Status: GOOD (  23.56  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_113416_017150_F7E70262 
+X-CRM114-Status: UNSURE (   6.51  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,68 +153,28 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 12:56:02PM +0100, Oleksandr Shulzhenko wrote:
-> From: Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>
-> 
-> Userspace may need to know whether a target device is still available
-> on the bus. Add a read-only "status" attribute to I3C target devices,
-> which sends a GETSTATUS CCC to the device and reports the returned
-> Device Status. The read fails if a response to the CCC could not be
-> obtained.
-> 
-> Signed-off-by: Oleksandr Shulzhenko <oleksandr.shulzhenko@intel.com>
-> ---
->  Documentation/ABI/testing/sysfs-bus-i3c | 18 ++++++++++++++++++
->  drivers/i3c/master.c                    | 16 ++++++++++++++++
->  2 files changed, 34 insertions(+)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-i3c b/Documentation/ABI/testing/sysfs-bus-i3c
-> index 19f5cf8b1b11..90ef1fe4a6cf 100644
-> --- a/Documentation/ABI/testing/sysfs-bus-i3c
-> +++ b/Documentation/ABI/testing/sysfs-bus-i3c
-> @@ -155,6 +155,24 @@ Description:
->  		See the I3C specification for more details about these HDR
->  		modes.
->  
-> +What:		/sys/bus/i3c/devices/i3c-<bus-id>/<bus-id>-<device-pid>/status
-> +KernelVersion:  7.4
+On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
+> On 12/11/2026, Shulzhenko, Oleksandr wrote:
+> > Hi, would you mind submitting this binding separately?
+>
+> Sure. I'll post it on its own, with Frank's Reviewed-by and the
+> description style fix he asked for, and Cc you. The AST2700 series will
+> then depend on it.
 
-Obviously this can't go into 7.4.
+Needn't post it single one if not other person depend on that.
 
-> +Contact:	linux-i3c@vger.kernel.org
-> +Description:
-> +		Read-only attribute that exposes the Device Status of device
-> +		<bus-id>-<device-pid>. Each read sends a GETSTATUS (Get Device
-> +		Status) Common Command Code (CCC) to the device and returns the
-> +		16-bit Device Status it replied with, as a hexadecimal value.
-> +		The value is not cached, and the read fails if a response to
-> +		the CCC could not be obtained.
-> +
-> +		The Device Status reports the pending interrupt, protocol
-> +		error, activity mode and vendor reserved fields. See the I3C
-> +		specification for more details.
-> +
-> +		This is useful for checking whether a device is still present
-> +		and responding on the bus.
+Frank
 
-If a device is not present or responding on the bus, why does it show up
-at all in the system here?  Shouldn't it be marked "gone" and removed
-from the device tree?
-
-And does this have side-affects for when it is run?  Will it disturb
-normal device operation if a driver is trying to use it for something
-else?
-
-thanks,
-
-greg k-h
+>
+> Thanks
+> Billy Tsai
 
 -- 
 linux-i3c mailing list
