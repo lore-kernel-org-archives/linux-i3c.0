@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C0B606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4EBC60A2629
 	for <linux-i3c@archiver.kernel.org>; Sat, 12 Dec 2026 09:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JmlSYoVK;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/pDK4ZG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3smDf/5W;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9hy8z79
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6ckSh65mz+52CKG17Lisocd82o0r5nRXAV1S6lLvoAI=; b=JmlSYoVKLyAHPrdx8HgbDXNkvB
-	BujXE6ea/5eEABahXtwXJhgKCQuCqd2/pzD2fXHktgg+dSW9UU9Xl+o0Pf3i0B/GIB39liFGV5Lpd
-	6/wriwrzu2CSNZ1BRyRQT0q5F922E2AknorMlui5gqkZQwQHlym17HoFZiRgP1N5/GkXczAyBI/gA
-	pj9yoRkNqKJy+SxTnA+8cCBc2w0HssnXnbK+s3XxDhBxzHmN7UpfNpfSqtpuXmbtgkIDIP2rRqK+v
-	vOmg2aiRT1kdFPSBclS3fxp+OIUd6nb8aO60y7hjkjG3aS+92vknZcEidYIv297eoM1J85cbsqJZp
-	xlHRvNCA==;
+	bh=IPIam4NQpHzGmNSXU/Yv3mVTtp2e3VRA1GFnkPCQ46M=; b=3smDf/5W4+299B8d6rGty74ByO
+	fF0+y5tzk7z8a/ot3EOEDXIXoE3ok8xyfSFv8nGMAnJ0+O4ZThLtPRhoaPJb5zrkOll/ado7xczn5
+	n+GyM8xhQDJumCKo61Mjk+iMD4WiN5E4E/Ciws0oVkKs5Qmx2SALjLu7WbNIdaSF6Eniac00WsBKr
+	enCrrDjVk1VeFU+r9mB6HZqw2iqY0T6SBpvyBJVVaS9B0qcd6zqsLMwU0PStSPO62DvtxiwGciXEE
+	dnBpfaf4w68WO+R9ljSIQvNW2wl9NqNXNPLlKLVDacKYfdQAZln39EPHUMk4vAMudieYup2Ps/tFV
+	nzC1k3Dg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcJT9-00000002mTE-2NEg;
+	id 1xcJT9-00000002mTM-2mzF;
 	Sat, 12 Dec 2026 09:32:43 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcJT6-00000002mRY-2CJK
+	id 1xcJT6-00000002mRQ-1y51
 	for linux-i3c@lists.infradead.org;
 	Sat, 12 Dec 2026 09:32:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2F58440112;
-	Sat, 12 Dec 2026 09:32:40 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E395061E04;
+	Sat, 12 Dec 2026 09:32:39 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797067960;
-	b=fbEx6U+ogWRkF4PvvDdvGYTRFRSI/p/x/GhNlcOpoWDUoX8jXJ9hQ/42BsxeG2iNOqb+
-	 RUjM9oX/+awmrzLhibvCTq/LfeZWEh4TC9AgaWoql4gGVrT13mJzX+v5ZBXmeWa5Wehzx
-	 Vx5CrNhB6mE2GY1u+nd+xeJtPOuFd6cjdljilcem9iQh4eaaMC3DvGi1K1ToAZdRoPXD8
-	 3n/ydpKjpTtrf3oLtABYy+IVlkzoaVc3KIP915aKBwZDiUjUhFkbmkTDhw6lcorRSNer2
-	 F0XBp8xdJMh7HW+TqDgQigsudi2AZQHFVZfr9i0ve6pT/nwdd7+WyTep7nQ0lwm52iw==
+	t=1797067959;
+	b=DED7MZoZ6f453JLW4Lm2R94SQDKSTkotYCOvr0T9b/ovwz7xOu3XCf2Wvax9uKxXH2za
+	 uRhknYv06LF1o6/sf4zSx4s1+reF9tQ2nYrP/xuSd+OyJZUlkxRoJ4bsyDUsKY6r7h10Z
+	 0N0RPbCtH5uyeDhXX+ocd5r1amAqiefGFbnarTiC66vihC9KmsfFtFv1WZKR4diOa8Cog
+	 53bHZDfIGP+vuFsJN/hhDZUF+2h+XqFs7yoMjOYH/1HWLkuJudeLMcTCJxKN0KPgWCdN5
+	 SHSuxJXQjLwoRIX2TqIvB9Qfz1uvz/UEoJrpJVC5UI9OWyS7gRteDRMR2bs7yc2zrNQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797067960;
+	c=relaxed/relaxed; t=1797067959;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IczqhT/ngYzulqw+NtG7pfX1MzAhuXzIEp/QuDf63gc=;
-	b=iP/TleTbVYh4AJu1NU1H89ZmIAJsBBkQ4EYbDsYxdjKQLCw0JHbAny61064R1ZFt+guL
-	 3K+hNIX98DdpYvflVZ5eixduAs6HZ63g1gnNGVSthY477g6LWjlauGgcYN3x1Xtxtvui3
-	 GVxVf82cozui+vIZXiQLBsHS1eCskltLC746tCru4xbmZ9PasN0tYAYZsl4klm3Svetgq
-	 ZAazeaNHKQcx2ez+Z7y34/qwNPQB4OZL3rLfJ9HWMhDIY81FbZYhRqt+CpWzL303YJ6XW
-	 ysoRN9TPSokryPBeSxefG0v1w9+N2XpFpUKfSVhqZzyf1iXojl52nuF9PeFYoG9LgmQ==
+	bh=5XF3ptuG6XKuKV/wyM6cQ+hwtfeScp1ee8+vRx+Wobc=;
+	b=OC2fvwl22Vi5Lca8mCJuhxxi+/lcSvcyPvNJKlqjKhXrlKB20YEvJiQ5PRqENy1gV2Mn
+	 2EVotqF7xZHN12d8kH3y6hDT+TYjZaihjWkqs04ftHwQuGtTaRNcQZSPP35GAQvVP8KL4
+	 Ogt718EQBVUsH5JegcybyLdcJwOx/4B4DmK1oPDsh2/V0QN/oAmwJy71ZGpCBLwQ+9gay
+	 xQNqHDtDEIHWta6jEFEqVwyEdKID+JZZ/Shm0+5P/nz30Y36bl9lopXWh1r4rs9J/MjTV
+	 LUyaz48b2zJydtCcpaVaMy/S0P74fpayRTdt88Ce+IBa029vNX6+BEWdCoFFzW09LBQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0A84B1F01564;
-	Sat, 12 Dec 2026 09:32:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797067960;
-	bh=IczqhT/ngYzulqw+NtG7pfX1MzAhuXzIEp/QuDf63gc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=n/pDK4ZGK6B8+29a7KUyNwIJuokxkXWRzpKKW1EFkEfW1YzZsk1o4pNoQUT1VDosQ
-	 PULbucgrlcPwMk7ki8J3BKGnTnbaye1Fp6HjHn4eADT3pb4DbmWpJBUSe9CItUF9eF
-	 eez46Y81aHsTY6zH67V4oRm85TdL1LNCAZE7a21QePUnjRTFhJY6DWQ336KuzBLStG
-	 e4I1XV6bTK4Zqpd9cFMYVYMZrbSfD8KxWpHC9CmNSEcWC9X3IQ2D5CQE/gToYvYbyK
-	 cxnARNOSJBKu91ZDHVYxuRDAHzkTFPSZVrSJFHkYzOEADqfHX2Dk8HEwitGRHKBGKs
-	 I152olE2drC2w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 81A7D52DA2;
+	by smtp.kernel.org (Postfix) with ESMTPS id 585411F0156B;
 	Sat, 12 Dec 2026 09:32:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797067959;
+	bh=5XF3ptuG6XKuKV/wyM6cQ+hwtfeScp1ee8+vRx+Wobc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=N9hy8z79qvPmpqyR0G+9BAJvLXkHjGZyVtxLp611yQfcqO4Ar8y18CEWm1NbjX05c
+	 dzSC+pEHsrNLVwFFBKFHky+op+WNJDsmF2Vo6a3UQcQG1fHCqQjcqO1QhRJn/VfHkd
+	 d8JVNOd2+b5D7gMmsWc2AteyIFAqgBtGAUmC+er3JgwFbx2vuilMhc3Byh9JWvLuH9
+	 x9IzG4uNwHNXbzQ2225Qzv9tmdFoxLDlxjkNMMTaYY5A5Fjn5h7+ufIeqwD9jhrenE
+	 5mrpfs4TZ0G2Fo2mbVb8/3q1rePLoL29TWA+yf4L2qORTQZAIBJNdQFOE4fvqx+MD2
+	 IhAcq1r7cicSg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D7FFC52D97;
+	Sat, 12 Dec 2026 09:32:37 +0000 (UTC)
 From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sat, 12 Dec 2026 10:32:38 +0100
-Subject: [PATCH net 4/4] net: mctp: i3c: clean up bus resources when netdev
- register fails
+Date: Sat, 12 Dec 2026 10:32:35 +0100
+Subject: [PATCH net 1/4] net: mctp: i3c: protect per-bus device list with
+ dedicated mutex
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261212-net-mctp-i3c-v1-4-f91e4d7962de@microsoft.com>
+Message-Id: <20261212-net-mctp-i3c-v1-1-f91e4d7962de@microsoft.com>
 References: <20261212-net-mctp-i3c-v1-0-f91e4d7962de@microsoft.com>
 In-Reply-To: <20261212-net-mctp-i3c-v1-0-f91e4d7962de@microsoft.com>
 To: Jeremy Kerr <jk@codeconstruct.com.au>, 
@@ -93,11 +93,11 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-i3c@lists.infradead.org, Felix Marti <felixmarti@microsoft.com>, 
  Simon Horman <horms@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067957; l=2548;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067956; l=5603;
  i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=QAdSgFO/9YY7ZkmVevDLTp8wfrUHaPuaUwmemHm3EzM=;
- b=mF7SRBQf5fi4eNLS8ZMv8isXcx5c/rjo6lx2LrJtMWlKOvS35f2cPE3BI/4DMUzGS9MIwQziM
- gGXHagl3wB9D22O5QW5/l8lERCNeYve9mTpUoODWlL04GQ3gDAhjfYI
+ bh=Yap81T6gPCyM/iH+nGqDVSSSSwK7MG1bH6PNGD2bpUY=;
+ b=CBXjImjgBmFuOcamTI/4WkYTtfSBX7qFzN8o+RW07EKuZOID2xDukEQ3U1c4mXWzFw+amvlxq
+ 4/WSPDkjbPQCo6zqE4yYLz7++ZSl+HUCKw+Hqn9ga22ALVGs8+RqGr+
 X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
  pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
 X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
@@ -125,71 +125,170 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Felix Marti <felixmarti@microsoft.com>
 
-In mctp_i3c_bus_add(), if mctp_register_netdev() fails before
-register_netdevice() reaches ndo_uninit (for example in mctp_add_dev()
-or when register_netdevice() fails an early name collision check with
--EEXIST), jumping directly to err_free_netdev frees ndev while
-mbus->tx_thread is still running and mbus->list remains linked on the
-global busdevs list.
+mctp_i3c_bus_remove_all() and mctp_i3c_notifier_call() hold the global
+busdevs_lock across unregister_netdev(), which invokes
+mctp_i3c_bus_free() and kthread_stop(mbus->tx_thread). Meanwhile,
+mctp_i3c_tx_thread() acquires busdevs_lock in mctp_i3c_lookup() before
+checking kthread_should_stop() on its next iteration. If a transmit is
+queued on the next iteration when a bus is removed, kthread_stop() and
+mctp_i3c_lookup() can deadlock on busdevs_lock, and any bus removal
+stalls transmits on all other mctp-i3c buses while busdevs_lock is held.
 
-Make mctp_i3c_bus_free() idempotent (mbus->tx_thread is already cleared
-after kthread_stop(), clear mbus->tx_skb, and use list_del_init() on
-mbus->list) so err_free_uninit can safely clean up whether or not
-ndo_uninit already ran.
+Protect mbus->devs with a per-bus devs_lock mutex (nested inside
+busdevs_lock during probe/remove) so mctp_i3c_lookup() never acquires
+busdevs_lock, and link mi onto mbus->devs only after mctp_i3c_setup()
+succeeds so mctp_i3c_lookup() under devs_lock never observes a partially
+initialized device during probe.
 
 Discovered by an AI code review agent and drafted with assistance from
-GitHub Copilot (Claude Opus 5.5). Compile-tested (W=1) and tested
-against net/mctp KUnit tests (CONFIG_MCTP_TEST=y) on net/main, and
-reproduced on an unpatched baseline and verified on an integration
-kernel under 2-SMP qemu-system-arm (-M ast2600-evb,
-CONFIG_PROVE_LOCKING=y; no physical I3C hardware attached) using a
-loadable mock i3c_master_controller module that pre-registers a dummy
-netdev named mctpi3c0 before i3c_master_register() and then calls
-i3c_master_unregister() (panicking in mctp_i3c_notifier_call() ->
-free_netdev() on the unpatched baseline).
+GitHub Copilot (Claude Opus 5.5) during OpenBMC AST2600 MCTP-over-I3C
+teardown debugging. Compile-tested (W=1) and tested against net/mctp
+KUnit tests (CONFIG_MCTP_TEST=y) on net/main; cross-bus transmit
+stalling during concurrent bus removal was reproduced on an unpatched
+baseline and verified resolved on an integration kernel under 2-SMP
+qemu-system-arm (-M ast2600-evb, CONFIG_PROVE_LOCKING=y; no physical I3C
+hardware attached) using a loadable mock i3c_master_controller module
+that blocks ->i3c_xfers on bus A during i3c_master_unregister(&bus_a)
+while transmitting on bus B (the single-bus kthread_stop() vs
+mctp_i3c_lookup() window was confirmed by lock-hierarchy inspection).
 
 Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
- drivers/net/mctp/mctp-i3c.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ drivers/net/mctp/mctp-i3c.c | 39 +++++++++++++++++++++++++--------------
+ 1 file changed, 25 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
-index fe4100e4cf09..1beb018fa069 100644
+index 5f225999d715..a82baa4315b6 100644
 --- a/drivers/net/mctp/mctp-i3c.c
 +++ b/drivers/net/mctp/mctp-i3c.c
-@@ -505,7 +505,8 @@ __must_hold(&busdevs_lock)
- 	mutex_unlock(&mbus->devs_lock);
+@@ -41,9 +41,9 @@ static const int MCTP_I3C_IBI_SLOTS = 8;
  
- 	kfree_skb(mbus->tx_skb);
--	list_del(&mbus->list);
-+	mbus->tx_skb = NULL;
-+	list_del_init(&mbus->list);
- }
+ static const char *MCTP_I3C_OF_PROP = "mctp-controller";
  
- static void mctp_i3c_ndo_uninit(struct net_device *ndev)
-@@ -638,17 +639,15 @@ __must_hold(&busdevs_lock)
- 	rc = mctp_register_netdev(ndev, NULL, MCTP_PHYS_BINDING_I3C);
- 	if (rc < 0) {
- 		dev_warn(&ndev->dev, "netdev register failed: %d\n", rc);
--		goto err_free_netdev;
-+		goto err_free_uninit;
- 	}
- 	return mbus;
+-/* List of mctp_i3c_busdev */
++/* List of mctp_i3c_bus */
+ static LIST_HEAD(busdevs);
+-/* Protects busdevs, as well as mctp_i3c_bus.devs lists */
++/* Protects busdevs list and serializes bus add/remove against probe/remove */
+ static DEFINE_MUTEX(busdevs_lock);
  
- err_free_uninit:
--	/* uninit will not get called if a netdev has not been registered,
--	 * so we perform the same mbus cleanup manually.
-+	/* uninit may not have run if registration failed early;
-+	 * mctp_i3c_bus_free() is idempotent.
- 	 */
- 	mctp_i3c_bus_free(mbus);
--
--err_free_netdev:
- 	free_netdev(ndev);
+ struct mctp_i3c_bus {
+@@ -51,7 +51,7 @@ struct mctp_i3c_bus {
+ 
+ 	struct task_struct *tx_thread;
+ 	wait_queue_head_t tx_wq;
+-	/* tx_lock protects tx_skb and devs */
++	/* tx_lock protects tx_skb */
+ 	spinlock_t tx_lock;
+ 	/* Next skb to transmit */
+ 	struct sk_buff *tx_skb;
+@@ -65,7 +65,9 @@ struct mctp_i3c_bus {
+ 	u64 pid;
+ 
+ 	struct i3c_bus *bus;
+-	/* Head of mctp_i3c_device.list. Protected by busdevs_lock */
++	/* Protects devs list */
++	struct mutex devs_lock;
++	/* Head of mctp_i3c_device.list. Protected by devs_lock */
+ 	struct list_head devs;
+ };
+ 
+@@ -266,17 +268,19 @@ __must_hold(&busdevs_lock)
+ 	mi->mbus = mbus;
+ 	mi->i3c = i3c;
+ 	mutex_init(&mi->lock);
+-	list_add(&mi->list, &mbus->devs);
+ 
+ 	i3cdev_set_drvdata(i3c, mi);
+ 	rc = mctp_i3c_setup(mi);
+ 	if (rc < 0)
+ 		goto err_free;
+ 
++	mutex_lock(&mbus->devs_lock);
++	list_add(&mi->list, &mbus->devs);
++	mutex_unlock(&mbus->devs_lock);
++
+ 	return 0;
+ 
+ err_free:
+-	list_del(&mi->list);
+ 	kfree(mi);
  
  err:
+@@ -308,8 +312,9 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
+ 	return rc;
+ }
+ 
+-static void mctp_i3c_remove_device(struct mctp_i3c_device *mi)
+-__must_hold(&busdevs_lock)
++static void mctp_i3c_remove_device(struct mctp_i3c_bus *mbus,
++				   struct mctp_i3c_device *mi)
++__must_hold(&mbus->devs_lock)
+ {
+ 	/* Ensure the tx thread isn't using the device */
+ 	mutex_lock(&mi->lock);
+@@ -330,6 +335,7 @@ __must_hold(&busdevs_lock)
+ static void mctp_i3c_remove(struct i3c_device *i3c)
+ {
+ 	struct mctp_i3c_device *mi = i3cdev_get_drvdata(i3c);
++	struct mctp_i3c_bus *mbus;
+ 
+ 	/* We my have received a Bus Remove notify prior to device remove,
+ 	 * so mi will already be removed.
+@@ -337,8 +343,11 @@ static void mctp_i3c_remove(struct i3c_device *i3c)
+ 	if (!mi)
+ 		return;
+ 
++	mbus = mi->mbus;
+ 	mutex_lock(&busdevs_lock);
+-	mctp_i3c_remove_device(mi);
++	mutex_lock(&mbus->devs_lock);
++	mctp_i3c_remove_device(mbus, mi);
++	mutex_unlock(&mbus->devs_lock);
+ 	mutex_unlock(&busdevs_lock);
+ }
+ 
+@@ -348,14 +357,14 @@ mctp_i3c_lookup(struct mctp_i3c_bus *mbus, u64 pid)
+ {
+ 	struct mctp_i3c_device *mi = NULL, *ret = NULL;
+ 
+-	mutex_lock(&busdevs_lock);
++	mutex_lock(&mbus->devs_lock);
+ 	list_for_each_entry(mi, &mbus->devs, list)
+ 		if (mi->pid == pid) {
+ 			ret = mi;
+ 			mutex_lock(&mi->lock);
+ 			break;
+ 		}
+-	mutex_unlock(&busdevs_lock);
++	mutex_unlock(&mbus->devs_lock);
+ 	return ret;
+ }
+ 
+@@ -487,9 +496,10 @@ __must_hold(&busdevs_lock)
+ 	}
+ 
+ 	/* Remove any child devices */
+-	list_for_each_entry_safe(mi, tmp, &mbus->devs, list) {
+-		mctp_i3c_remove_device(mi);
+-	}
++	mutex_lock(&mbus->devs_lock);
++	list_for_each_entry_safe(mi, tmp, &mbus->devs, list)
++		mctp_i3c_remove_device(mbus, mi);
++	mutex_unlock(&mbus->devs_lock);
+ 
+ 	kfree_skb(mbus->tx_skb);
+ 	list_del(&mbus->list);
+@@ -598,6 +608,7 @@ __must_hold(&busdevs_lock)
+ 	mbus = netdev_priv(ndev);
+ 	mbus->ndev = ndev;
+ 	mbus->bus = bus;
++	mutex_init(&mbus->devs_lock);
+ 	INIT_LIST_HEAD(&mbus->devs);
+ 	list_add(&mbus->list, &busdevs);
+ 
 
 -- 
 Git-157)
