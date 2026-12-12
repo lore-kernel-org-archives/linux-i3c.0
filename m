@@ -2,131 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56F1606A31D
-	for <linux-i3c@archiver.kernel.org>; Fri, 11 Dec 2026 19:42:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 233EC606A31A
+	for <linux-i3c@archiver.kernel.org>; Sat, 12 Dec 2026 07:26:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pjOIq4TM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oOgcbiCp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=beHVWBR3;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Osv2+5hS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GhNr+25ChflZnP/ftyS3Y/YvpEQO4e4ehF18Efy9o5E=; b=pjOIq4TMKjemSO2c726Fpzlphf
-	aKeUV+/buy+ijVuR1ewxsn9bFPvCmNsGfw6FA9JjgOBn1M1BgpXOKpzylXb0cuADgGwKc8Ud7iD/C
-	BMOjgPQJYMMEV0NeP7062JeA5oscqta01U4aauK86yNEw2qhu2BuY+83bO8bxbUjLt9QYqJ/uvVQs
-	RJAkun3zYcuVE6MIPE78NqeKGEkAnoK9K5P7+sCmc7+7z9ZG6T3rscYd216Wvk0KynvuS9/Rc0Cnw
-	FJM1/XjHi0UCcX0XEjl8qALgUOKTZ4MxMjMcXB/4Cg/y08F480qxYzv0qSlgavCAgyJAPePfF7JI9
-	SGIrpVYQ==;
+	bh=F4lZuwKht7G4XhHAVGmWrFYBHNmSA6Gn2HjldWTHuE8=; b=beHVWBR3c6MYsOjOp7YwGU4jxS
+	570QwVAyMsjs0vfdQ2Sf/iCxEcYW4aPPRIV+5qscb+SYmnHAew8sc/w4zoTrOBQXGFILhn5w8BnC/
+	z/entjIusOSVBFvwZSZWCHjQdpH4y1rROWhfIyYsxQkZFQeZzVPaupPZL22b3cNUynRuPOc3pTB4p
+	n7kCYkAX5TYmvkh67+D91/TUAfahNPB9EncJlqw6Bl+Q2LknqYtcO5QSisEuyZMFSwbjoBklBzA2F
+	uIP//RioMWM3ZbWdDPFkDfMVthPbsYMtMM8i6BmdED6kUfaXp+RLOVo9/OBR4fqw2KVS3KfNOam99
+	5lkj9rBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6W5-00000001qHY-2auj;
-	Fri, 11 Dec 2026 19:42:53 +0000
-Received: from mail-westeuropeazon11013011.outbound.protection.outlook.com ([52.101.72.11] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	id 1xcHV0-00000002dP3-3Sk4;
+	Sat, 12 Dec 2026 07:26:30 +0000
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6W3-00000001qGm-16zc
+	id 1xcHUy-00000002dOS-2R9y
 	for linux-i3c@lists.infradead.org;
-	Fri, 11 Dec 2026 19:42:52 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=o2Qsp2liAd7fajUdoH3+Ige1sZzUFQ8jdshati5XlOtvn4ddJRzuZAYDJYuYEBD4/Id/DMUMhwRWGyqGCRcoylFf2G6rMZr02Uqbs3quAAf/wQsugDdtietdgcbOPoVIz5Am7p3IXaCjdseu3vCxVLqJRywo4CAybp/8GaluxDfR7d9pHA/tcQUO9MQ2TI8KHk9/kqr/o2nC4UWcJ5fA0449yISy2fZsoOhGT1hWiUSWMdTqsU+7qGA2vFS1UshnN0rwN2vbLwp4VnCJ4T+/i6prjc6PI4i7HuOSgN2RWccEEiiMWDNrsHkVzVlB9+SIxFsu1FNRYDZMpqPh/RAaOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kb0TJg46WNk7xpN+vmskNcnr+c+k2it8d8OdFk+48ls=;
- b=oTf1nEZDlr/jbsspL3sW+H80gaW3a+TqO5QHK7sNretWthfgVdfgJ9HaItnu2S31567qLT2MRK2WiGE+PUjsuBABoGpsgKpWmAlDplbwY7lzmTnPTmtrBDa9SjNhuXH1vEmG58BDfl5DkvcCFsFUyEkJpvO1mcSs0z2sUCfVUXqvT35UcDRY84wUBkzb+bOXimBtCKGwE7xbl50kN0jHNSytgQVXV5iOaBniyjpgO6PDi6VfzWd2lUnw0n8cvNO/S4SLmZnA/2D7TTLyBFEeDnobN4VmcLGAiTrR9REeLnApvQoDA3xFRqUJl28VM8K0HuRIqjgUbIDSj8cNFSNgFw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kb0TJg46WNk7xpN+vmskNcnr+c+k2it8d8OdFk+48ls=;
- b=oOgcbiCpBRTN8Ds/TsvwAib1FGSz5/SCyDUa789aH3lpHGW0viO5I5YuToNdSK3qwk1zE8W5LqGypYTl3ooAIFzk0ceZ8nJpDDy36l8xmYV0u1aJWr50qZPlXIbqbIKg6QxIrMsY3FNqJApxeAHfj9SNiUe6qoTtMpcxsQnDv71Xy0IXt42bN2W5mwCrjiIrDSt6ui037dwoBYJjoIFSgLHp81bNaOBwTKqctKdEzKmL6e5gY3FC7Ab2VWn7y9GX8lKRJoqP40mLh14rXvZJmxqziKNesRmQW6p3h+G0vZ1+tRBmLSoWo/Uhb92R3SnuNfMiKZdOLMZJbQtkqta8VQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by CPJPR04MB036028.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 19:42:46 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 19:42:46 +0000
-Date: Fri, 11 Dec 2026 14:42:40 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Maoyi Xie <maoyixie.tju@gmail.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	linux-i3c@lists.infradead.org
-Subject: Re: [PATCH 2/2] i3c: mipi-i3c-hci: check the response data length in
- PIO mode
-Message-ID: <axxSMKLApQHGPYdC@lizhi-Precision-Tower-5810>
-References: <20261210-mipi-i3c-hci-pio-resp-v1-0-cd7b8e818b04@gmail.com>
- <20261210-mipi-i3c-hci-pio-resp-v1-2-cd7b8e818b04@gmail.com>
-Content-Disposition: inline
-In-Reply-To: <20261210-mipi-i3c-hci-pio-resp-v1-2-cd7b8e818b04@gmail.com>
-X-ClientProxiedBy: CPCP307CA0006.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::8)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	Sat, 12 Dec 2026 07:26:29 +0000
+Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-49412eb1474so924296f8f.3
+        for <linux-i3c@lists.infradead.org>; Fri, 11 Dec 2026 23:26:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797060386; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mOIRfm/aWUQ77+823GcpMJ5GMGpPlReqyS81D7IoP1T+PCnfq1Bo7GbPykpG1IMlX5
+         xNypwQ/SENWOP3wGDfYlyBN/MJvmcgdScjMza/cdCXqY6WZ/IiM3F8rgd8N3U29z5fFG
+         0YLS4grtRDLzpgpIa/z6EYhs68OWTXWTufOkKJOWJgZTHBXNkVzO3C4+3oVG2d102AHz
+         t+2LV4MgPqN2eNnShRks+chMcxE86H3kCPdmHq4iV+2Z2/11m1R45yToLNs/K5KS6FAG
+         KIGSCuWCRD4QHcu0QS09LQcQrs6qNsMrhqfrgVhntbqefTH9Bx73v5V+7q+YvoQCDs4R
+         eNWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=AwRn0QiT4ZTBfc1lB7lmjh51+wELpmw1v7T0YrFjSKk=;
+        fh=to6zk6VzVZ7nNUlL4JHX9SVSXnGvTE+A2ZI6MlsZmvc=;
+        b=C0nW/ELQGaGpb0pJoLi2jKJEYZtn6CxtruMqJx4HWLiY/AECDDt8F2hxb/+MrQ25Et
+         hAJlXYcfml2F7iMqbACt5aNrzxqzgG2b8b5aA2x9Jh/3OkV3gPYX/X1ibxfDLx07ItWB
+         9OrD4JOCJX+pWx7q0ENyJip8IA+nlHMLQ5lYRtJ7Q1RfM+BucsvV4OmiWa/G0u7toYqu
+         hHzK6fOMussg/fFEB5mtY3mfPDdr0BvMor7nWZnUW61IZ+V3VKcjSI0MzLObm7bk6/5O
+         Y5BWy3cs8mdOYywIGd/02uxefjOF2nimDjOR4rpFluOd6Kp22JZtDlFNgsy942cnaEL1
+         43Aw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797060386; x=1797665186; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AwRn0QiT4ZTBfc1lB7lmjh51+wELpmw1v7T0YrFjSKk=;
+        b=Osv2+5hSNiMWFk8NopjKYt0cKXilpKTWHmNaLZ0j3Do2p+rya13j935SCHsVtgjy4i
+         vknwevyLqxmPTgps8p4WO5yRviOF9/EK20T6ZeHCpwD9GjTQjLK74z3XgedL4AQZXKkg
+         2hpsJYvC8shnNtkLaeTsKHzwF0bMxZPIv8lufC6cD3Iho0kx40VroCg9/tn4vfJe8B0N
+         kdiET4F0G90WkkwQCtifk4exSc3GZjFYPeZmarLkqJW5xhXe9Hrzd76z6tliLZZpbtSK
+         B/L0g+U/HBPI3M5ju2keCkHKcYJwja7WSasqrlmrvJwO3B8/yJFhZZ0PFvJhDzmLEfEp
+         u2DA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797060386; x=1797665186;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AwRn0QiT4ZTBfc1lB7lmjh51+wELpmw1v7T0YrFjSKk=;
+        b=H9bWKGW0yywkaCHpuxM1RXF67pqm2d77f990pe+IyJcRpIGxhKKT7bIAwoVRUv+DIe
+         gngL8I4N+Kuudg9qQdyWF/5vkPkQs+dOBO0+P3I0zKGtA+Lna6Ee8FCx2HWC6lm4eKcW
+         61gEhj8lvuHWGy2GmrkYA63/3+YLm7VfJT+DDK5p9Fnq74JMSIN8K1J9YqXZ0LKD+Nf9
+         9jrY3OZsyQSdE6HyraLmoXNhPpLP/ZIJ/cn7J/iP+QQ+OtVhHBNq4wd4jF6lJuaH6KZi
+         Dxk9xEG1hQ/ZuRxP0O+SPN9aY5vdLQqmoabaP6Ar//75mRD5nhOBEMlW83e8uUXtHhnC
+         suvw==
+X-Forwarded-Encrypted: i=1; AL+hErF8+T41+PmDJrNQXl1O7utqHJ8ViCT/xL8JFvC3xDsMjB7Mea8Ol5YnVFX2YTMWoRzh1lsKjQMrhvo=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFQwtCzFWAqsXI+NW7k0t0swkYgCGlEIpRptzL23M/E8LlUnddY
+	qftxDk9t1yAwb8YDTLQ/yNE2eHbyLXVuUlTfc/g6D3ZgqPI0w5c8eRBCgL1FQ+IxQzairYKBBfI
+	l52mjwNyX2uu1r6hdxNiXWxWkzTvfKJk=
+X-Gm-Gg: AZFdTZcUroSTGos3xifayACWYEj7Vc8JnWLfU2ZLasuwQAkak1+RDa/3hWZ+sh3RHM9
+	ArHZXmmYJ6lVFGC4i2CAdePdo+kU48V+BHPhWnzJ3gKopp9bwSjJs01kabYUofam9PnuNT0OGWC
+	+pLEbktuRUEYz1Twd64FrAj8fp1ZFH5nxD//Icyuw9FOXgH50ZgulJ3WPSy8iEG7/zYLYqOH4Og
+	l24/hoa2SZgsEHbqW0ssgK4RlYygPnTL9UhMdMfI3XVzw+uQueB83yZ2IwxXHkLiF555+Cza/27
+	yzpB+vsxSK3cUC7tJ4ceY2nQ3fxWkc61KD6V9tS5os7yEs16WcIxtmJ2B/AECKBg+olkZjXe0oB
+	zQXpcTvnw86Vg4clayoTi62cvDUP/O7PfaUedNBfSdkDSS/A34iOHaLd2zwlE
+X-Received: by 2002:a05:6000:200a:b0:4a6:bc53:246b with SMTP id
+ ffacd0b85a97d-4e4e51b213bmr1756182f8f.30.1797060385900; Fri, 11 Dec 2026
+ 23:26:25 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|CPJPR04MB036028:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 915f1e28-505a-4a97-9abf-40d81d058fb2
-request-id: b49fef28-db16-4c34-cd50-08df57beee3f
-X-MS-Office365-Filtering-Correlation-Id: b49fef28-db16-4c34-cd50-08df57beee3f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|376014|19092799006|366016|261009220027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261021121427099003|261026121527099003|261102123227099003|261022105027099003|261022075727099003|261009223027099003|261009221727099003|11063799006|5023799004|4143699003|261009223327099003|261009221227099003;
-X-Microsoft-Antispam-Message-Info: Ky/Q1/Zh7t+xv0ZBpGN+o/QQPUPv1RsWu1fVViJZruzgLvULVjf9cI8eP6m0M4tCbpGZLK0j8dUuApGEEklq8umhNT6x+mqQ22/B3xKobkiByNyW3ejR+Xh2r9pkbH34fjGVqS+8wEsGZrBhO6tSrZ7LSwPe28ezRhJmUbUSSfD7qMHg4M+TjzG1i2AIij0eshb0/m+BHb0gZ9zYNT0ups3bYO2LiFlspZaFjpnRK0mP1MnBKnmj/1DUsH9lcG3zOYWcuNXfa0q6yfjsYL3QLTLeOSNAwsKTJwo/jLpdJtVkQq5GZ80UzSUAFddv7UShfs1Jtu7Vsmr9PP/hhgdx7naLvhm8SoYqmmLkxg0DjJDhidt8IzNT3N9BX+kpNCbI4GxDf+TpKgvyV90co4g1LJnD1JiBV5B8bV04gNp1Viisth002h/5jFZT7xica0N7YKn5o+6lgw9PMpsj7jcx7b0bZj82dTOcG+b/P0eH9bktw7V9g4sd1t3CXkBnYR4ORfAFI6xzKOR6em74ryn728hbNaAZKYVZy5ZTz5sUlaIFs0E5Lpw2nGtsFQXdRk/Cyb/87P63sTxud5AF1AAYCMfvdo7oaCHf5WySo/ot2Od4nmc1DhEcjvM5PVlvMr5U4c2ZtDoiv1dUvbFiNhervVWg4hZL3ub0ySjuVI/tC2o=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(19092799006)(366016)(261009220027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021121427099003)(261026121527099003)(261102123227099003)(261022105027099003)(261022075727099003)(261009223027099003)(261009221727099003)(11063799006)(5023799004)(4143699003)(261009223327099003)(261009221227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?tFGbkmS7jhDW/+Hc3/zv9OjClYKV2yGFe6ZtcNpA1jpjoB2SQBjc+Ao0VK/k?=
- =?us-ascii?Q?nS2u9aV/8UDME2IQe0tiFUl/ZfLhw+rhOrbekXL0z8n+TxKVF7EAdGZZ4f6L?=
- =?us-ascii?Q?thiKFftiuwGLRh9YvXHqjyMuRhAt92oGjR+ALs3hnM53N2oGcMc5aZwkI1i0?=
- =?us-ascii?Q?wPj24Xb33nMiuPHya2wdHAznp63vfkpFQQ2Z4yO7uyXHvgppZccgqNGQBH/L?=
- =?us-ascii?Q?hQVbt1uLhgoiEx0hlaKuyPmZK8rUqHpMd9ntXrP9JPu0hRkJJ0IfjPnvgLpp?=
- =?us-ascii?Q?Elpv/H0KPLjc/PMe0R9TXW9WXX+7+0KLZih8nDOWaCVzK1vg3bEgImPq4utW?=
- =?us-ascii?Q?qwwoAF4pgG6KW9OInWH6so1SmJR5LjIZ7kW01bEWh79AGFWDZEBoSAD1qE9+?=
- =?us-ascii?Q?bRnhTgJeEoVit7Q68EZlZXiM+aeDzJQvmVgfa9azBfacKehh+V3z0qXan/i9?=
- =?us-ascii?Q?4LKwNH3/IpptT1ELFK32ACoSK0KEB9SPB73GK5pYoWRgvOxBJY+YuvD/Wnxi?=
- =?us-ascii?Q?aBm5j+WapHz0yOJpoAlrNEwtWRLlL4SgXsFO6N+IYBJ+NBzPZqoKVj9/nTx0?=
- =?us-ascii?Q?ihIf07FLg/XAByYdd+oqhgnPFM0xd96c68IgjwmlQbq76qGDAVaC3ioZSF1F?=
- =?us-ascii?Q?z75zgl22VU9FvcTSfci6YACDEUpcpbEJAgJBaoyrUrujupzlR+XfxH4MVihA?=
- =?us-ascii?Q?kkjsbvC7mhIXPB6D1kgI71JYTdCnelN7xEaFgHUImdk1Mi5P2tUjT/fldUQ6?=
- =?us-ascii?Q?2HFV2V6Gxhl0o7jCJfgJtnj8nEooVp2q8BI8J/L4jasyu3c4xOUncFoaDuVI?=
- =?us-ascii?Q?2EsejwffKtjz2c20rlyTyhZ+AUOsMjL++b8K7lnfP7KH00zSUGnpH5msRlha?=
- =?us-ascii?Q?OYHzYVYT8lkJc4jxU2Y+o65s71B6Yen2TRDHOpOmnfulbgnp5LxkInX9OlSC?=
- =?us-ascii?Q?ncfMFe4dLCMB0/7jSuDMYOw+tTjfOo45bK3NrGr1QW9brQMrlJmEGh7zFj5V?=
- =?us-ascii?Q?2GQz99V463Q/tdGBcaLEXc1zDAdozBIxHB8peJZ+iY+gOpuW9hGJBPS/uMgX?=
- =?us-ascii?Q?YdAbOxJXVjRdHurueUhejQW5pKGrql1VS9q4JuEXz+0isZirLXfkgys4y4tw?=
- =?us-ascii?Q?FL1Vb1CJCbZBez305FcjVUkknoqMaitCfxRrqJ0yTuRXNvQ5wCvv8bCOPcGA?=
- =?us-ascii?Q?yr6phoCDVXL4NvNWModCbPrMqEjewlTALLCKS8HQPufHm70Yt03QSiTno1Fg?=
- =?us-ascii?Q?/bhTt0dq4Vb3LslOjwZoESijqjumE7AH/ly/hoqOGubIJYVRE3AxjRUdpKh+?=
- =?us-ascii?Q?IfVW8yagqDt9vy6l3T2AK4bbw2y/IVS2+0yVot+1oxU1fWe89du3s9WHz6v9?=
- =?us-ascii?Q?b3I7snenM9ZsjUVV6ocTEr/iWwj3r/eSpbnvZNIHvY+8i5FRxEk2EvfPFoRj?=
- =?us-ascii?Q?c6DgXq7VJ+6qcb6t+X6IwbDLz+Lx8w77sQ3yea087oTxBOkdegL2ioGQFjaU?=
- =?us-ascii?Q?bgZzAujUb4sMc4U9PCFexpmt8VPJzntLdce6ThcK9zhkPRuKW5cU0ieYmCOf?=
- =?us-ascii?Q?Puuz5poNo5rcSetbleTuMO6KvM6s4SRTVcnC1sk+ftq9ZFMJxgAFipBnCaaI?=
- =?us-ascii?Q?rQc3qEiTl5WpMfosnrW5+qUtx0QQIROQ4p7ZHfo7bmz9Wy0ibEP+QvRUXO2l?=
- =?us-ascii?Q?pKi9Yw/eUBIkHC5mRmI0vfHM8o0XAWNtyFrX3ZTIa/pZvLyoVf+rT4UR9dPu?=
- =?us-ascii?Q?iqLDAciDZ1aeR6LvTvXVtHrnP3kGKw3AumDt5oSir2KANNzNbK8l?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b49fef28-db16-4c34-cd50-08df57beee3f
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 19:42:46.4229
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1Evg9koM3oCGolUgPzX3oc1XbTkgFh6pcVm9r/sJORorp6Du2hqgbdPv8/bMudaZWxER9cKuOWSZCQ5hd9ePucPm80oXuVYOCvYWnANcOjNfYoRM3Iw9rJVI1Yf1FRn7
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CPJPR04MB036028
+References: <20261210-mipi-i3c-hci-pio-resp-v1-0-cd7b8e818b04@gmail.com>
+ <20261210-mipi-i3c-hci-pio-resp-v1-2-cd7b8e818b04@gmail.com> <axxSMKLApQHGPYdC@lizhi-Precision-Tower-5810>
+In-Reply-To: <axxSMKLApQHGPYdC@lizhi-Precision-Tower-5810>
+From: Maoyi Xie <maoyixie.tju@gmail.com>
+Date: Sat, 12 Dec 2026 15:26:13 +0800
+X-Gm-Features: Aa3M54rTpzehcba-C-KGLYipcEVV5gqolrEASm8wEwQxRHZtJa3aI-1NyKxrLTU
+Message-ID: <CAHPEe=FYxQmhT3JuF9T=CMeTOS3GfFpFzso8vQ0dp+JKgYT1Ow@mail.gmail.com>
+Subject: Re: [PATCH 2/2] i3c: mipi-i3c-hci: check the response data length in
+ PIO mode
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, linux-i3c@lists.infradead.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_114251_327292_9C270ECD 
-X-CRM114-Status: GOOD (  19.28  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261211_232628_652629_FC8A54C2 
+X-CRM114-Status: UNSURE (   8.81  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -139,73 +120,29 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 07:52:07PM +0800, Maoyi Xie wrote:
-> hci_pio_process_resp() takes the data length of a read from the
-> response descriptor. hci_pio_do_trailing_rx() then copies the bytes not
-> read yet from the RX FIFO to xfer->data. Nothing compares the length
-> with xfer->data_len. A longer length makes it write past the end of the
-> buffer.
+On Fri, Dec 11, 2026 at 02:42:40PM -0500, Frank Li wrote:
+> Is it conflict the logic bebelow
 >
-> Handle a read response longer than xfer->data_len like a bad TID.
-> hci_pio_err() then fails the pending transfers. It also resets the
-> response queue and the data FIFOs.
->
-> Found with a CodeQL-based static analysis tool and compile-tested only
-> with W=1.
->
-> Fixes: 9ad9a52cce28 ("i3c/master: introduce the mipi-i3c-hci driver")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-> ---
-> I used an LLM to help write the harness and this patch.
-> ---
->  drivers/i3c/master/mipi-i3c-hci/pio.c | 7 +++++++
->  1 file changed, 7 insertions(+)
->
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
-> index ddfee2c075e0..0b5a7388ad3d 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/pio.c
-> +++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
-> @@ -567,6 +567,13 @@ static bool hci_pio_process_resp(struct i3c_hci *hci, struct hci_pio_data *pio)
->  			hci_pio_err(hci, pio, STAT_PROG_ERRORS);
->  			return false;
->  		}
-> +		if (xfer->rnw && RESP_DATA_LENGTH(resp) > xfer->data_len) {
-> +			dev_err(&hci->master.dev,
-> +				"response data length too big (%lu > %u)\n",
-> +				RESP_DATA_LENGTH(resp), xfer->data_len);
-> +			hci_pio_err(hci, pio, STAT_PROG_ERRORS);
-> +			return false;
-> +		}
+> } else if (received > expected) {
+>         /* we consumed data meant for next xfer */
+>         to_keep = DIV_ROUND_UP(expected, 4);
+>         hci_pio_push_to_next_rx(hci, xfer, to_keep);
+> }
 
-Is it conflict the logic bebelow
+I don't think it does. That branch is taken when the response length
+is below xfer->data_len - xfer->data_left. The new check only rejects
+a response length above xfer->data_len, so a short read still gets
+there.
 
-			} else if (received > expected) {
-                                /* we consumed data meant for next xfer */
-                                to_keep = DIV_ROUND_UP(expected, 4);
-                                hci_pio_push_to_next_rx(hci, xfer, to_keep);
-                        }
-
-Frank
-
-
-
->  		xfer->response = resp;
->
->  		if (pio->curr_rx == xfer) {
->
-> --
-> 2.34.1
->
+Thanks,
+Maoyi
 
 -- 
 linux-i3c mailing list
