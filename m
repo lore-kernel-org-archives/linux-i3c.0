@@ -2,69 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2726606A32C
-	for <linux-i3c@archiver.kernel.org>; Mon, 14 Dec 2026 06:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F54606A327
+	for <linux-i3c@archiver.kernel.org>; Mon, 14 Dec 2026 07:48:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1l05c1wq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=eIi7488W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gP0Qa2Wl;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iV3ZZ3xt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WOMHYuBkF7X3PrN8mSSY3lPS58c98zaNQpVVnTDk1sk=; b=1l05c1wqhbqH0NUf1vpFU/Sv6R
-	5otmDhDZQ+bjnIygjg+yrgTKZx2dox8v1nyRwheA0xT2rOvXkewwc3FyFiBvofcWnBVTeMmsgJSW/
-	oNBJ3xdJVMo9D+7Ngxw5ijFup1kTS5V77VKFOePOE7HpTo2SSPUKUd/Y2DoEQnDsQZOTEaTy9IN8A
-	PGL5h6AohP98Obd+lm7r2iOT/4pseFY7Kc3gJYkpJ5mLP3IahR06uZ3gDLps39B6Ea2UhB5R2XvKm
-	zw/U27vjvV7bSvEc+l8y9wXOn/3XBde1BSmHwsKs4O6sFEAVUQ92yQmOnt6LlIBYKmPIyjSQIAEkw
-	D50YShKg==;
+	bh=UjunUnTUy64y183F05tVJ/uKnNtq6GDnxcIemols2jY=; b=gP0Qa2Wlsyj6qIPPhhVN9Us36N
+	RalziIEtwXADt46i16NLEJR/klpTxWgkSk5Pf4FaU2duMWj5jmc+RGAFUx5/qINmgKn9VNyIu7KBN
+	3LIkFe4XWIWbwKv6QU/j/4fjZTd3C+gKd/ZdyYmjSev9aw7Ka1rd6G0LMAijUr9Ge4QNkXX9muogE
+	DgaZ9/zDzCp1eksWd2ztK9+JLmHhkCEIKmrxGGeBmqqX5KUX2cQ2vbrl1ieDLJB+9zPyYaRa76TEX
+	qKf/gbWWUtvK5oh3AmhKis3An+GON9GbgwTw0lP7YUzPafsYiv8Xsu+gbDkABYduLzQnzUkUh0+tM
+	JmvDcCsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xczH4-00000006IU6-1cId;
-	Mon, 14 Dec 2026 06:11:02 +0000
-Received: from pi.codeconstruct.com.au ([203.29.241.158] helo=codeconstruct.com.au)
+	id 1xd0ng-00000006Yl1-3hXF;
+	Mon, 14 Dec 2026 07:48:49 +0000
+Received: from mgamail.intel.com ([192.198.163.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xczH2-00000006ITm-1SjB
-	for linux-i3c@lists.infradead.org;
-	Mon, 14 Dec 2026 06:11:01 +0000
+	id 1xd0nd-00000006Yin-2NlB;
+	Mon, 14 Dec 2026 07:48:46 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797228657;
-	bh=ienE5ZWUhr1y5DkwLCm6GrlkiafzG74v/QnbZA5sr3M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eIi7488WaFw6/g8Er/dsxCqrDVAgzGjim+uezcri6XFkCjlPtLqqVnJ1debYnPr2w
-	 npghXzxmEdIA6kynsLLuWdMkl3SC4v8MjBVNZvwPKrChw9oqjN5qwY/jqh89Sx+HGb
-	 3Fn2XMm0cJrVzc0gAZo4oDVZSx0pGgdA1hAaheo9LMxt+Nrm7SsyvrQIVdlXMebnx6
-	 H9IJNrFmKz0kIES2SwdKe5Z+ywpX94eQCYKdY7RTuC8pntXYgr3v68rLuUydAgrcez
-	 sEQ/iKNvJktMM3MwLcv4qacYuu0TP/yJvTOWDaGh0Sq74pLO4gnLPYUpMxWa77NVc/
-	 ptRhTwdi1CsGA==
-Received: from [192.168.12.105] (unknown [159.196.139.42])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 00BF161A53;
-	Mon, 14 Dec 2026 14:10:56 +0800 (AWST)
-Message-ID: <b71721a6f2df05c4e99b7812dff091c58426d9a1.camel@codeconstruct.com.au>
-Subject: Re: [PATCH net-next v2 3/3] net: mctp: i3c: don't free mi while the
- TX thread is still unlocking it
-From: Matt Johnston <matt@codeconstruct.com.au>
-To: felixmarti@microsoft.com, Jeremy Kerr <jk@codeconstruct.com.au>, Andrew
- Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet	 <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni	 <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, Sam Agazaryan
- <samagazaryan@google.com>,  Frank Li <Frank.Li@nxp.com>, Alexandre Belloni
- <alexandre.belloni@bootlin.com>, 	linux-i3c@lists.infradead.org,
- netdev@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 14:10:56 +0800
-In-Reply-To: <20261213-net-mctp-i3c-v2-3-f9e8ad8b04b0@microsoft.com>
-References: <20261213-net-mctp-i3c-v2-0-f9e8ad8b04b0@microsoft.com>
-	 <20261213-net-mctp-i3c-v2-3-f9e8ad8b04b0@microsoft.com>
-User-Agent: Evolution 3.56.2-9 
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797234526; x=1828770526;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=mwhGZAMx309bpVYslsu7ydKmGFyD2IvFSabV860zJTQ=;
+  b=iV3ZZ3xtNlZ0vAA0c9CcgiIMGPkt1BQnPUj8oZkCrzyC4Jl0pt+7pSIU
+   waS4XO/YVGqGOzL2cgEyaSTp6HCLnf3j5xnDs972y18cTZcs/d0Zmy0cU
+   6gPnp94dmXpy5w6mPlF4CQQ7vJe16XGaf9AisTGlakFkeq/SjEQFR+Xpa
+   fi9kGT8aUXxXeDWvGozzcAQ37xhzFeQylNeZ5geOl5J3CiunLXAFVfUPu
+   1qQU8w7t+MWJXIqKOAfbZzapVLb43r03ditAC+Fd/HfnvU+1mDfoqvf59
+   jVx0s445ZAkFbIXgQSX5MfNxV2Sb/OaU9v8XJ1RYNzURuV/mi9cmyP+Xa
+   Q==;
+X-CSE-ConnectionGUID: dHAi4cJYRUShwml0/kX2rA==
+X-CSE-MsgGUID: 03UPXRcnT9Ozhe7mtmQQFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6240404"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6240404"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:45 -0800
+X-CSE-ConnectionGUID: TU1MH6lqRCmdQI00uk8jkQ==
+X-CSE-MsgGUID: SpYN4mjTT3220rQZb7UsPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16717291"
+Received: from linux.intel.com ([10.54.29.200])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:44 -0800
+Received: from [10.245.97.97] (unknown [10.245.97.97])
+	by linux.intel.com (Postfix) with ESMTP id D7F0520B8CD1;
+	Sun, 13 Dec 2026 23:48:39 -0800 (PST)
+Message-ID: <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
+Date: Mon, 14 Dec 2026 08:48:38 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: =?UTF-8?B?UmU6IOWbnuimhjogW1BBVENIIHYzIDAxLzEwXSBkdC1iaW5kaW5nczog?=
+ =?UTF-8?Q?i3c=3A_Document_generic_bus_timing_properties?=
+To: Frank Li <Frank.li@oss.nxp.com>, Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Miquel Raynal <miquel.raynal@bootlin.com>,
+ Ryan Chen <ryan_chen@aspeedtech.com>, "tbevis@amazon.com"
+ <tbevis@amazon.com>,
+ "linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
+ <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+ <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
+ <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
+ <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
+Content-Language: en-US
+From: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>
+In-Reply-To: <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_221100_599990_3041E578 
-X-CRM114-Status: GOOD (  31.74  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261213_234845_654269_0CE0CC3C 
+X-CRM114-Status: UNSURE (   9.83  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -5.5 (-----)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,147 +103,46 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 2026-12-13 at 13:21 +0100, Felix Marti via B4 Relay wrote:
-> From: Felix Marti <felixmarti@microsoft.com>
+On 12/11/2026 8:34 PM, Frank Li wrote:
+> On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
+>> On 12/11/2026, Shulzhenko, Oleksandr wrote:
+>>> Hi, would you mind submitting this binding separately?
+>>
+>> Sure. I'll post it on its own, with Frank's Reviewed-by and the
+>> description style fix he asked for, and Cc you. The AST2700 series will
+>> then depend on it.
 > 
-> mctp_i3c_remove_device() waits for the TX thread by taking and
-> releasing mi->lock, and then frees mi. That is not enough. In the
-> contended, non-handoff case, the unlocking TX thread clears the owner
-> and then still uses the mutex: it takes lock->wait_lock to wake the
-> waiter. Disabling preemption on the unlocking CPU does not stop a
-> remover on another CPU from acquiring the mutex and freeing mi in that
-> window. Documentation/locking/mutex-design.rst says that callers of
-> mutex_unlock() must keep the mutex alive until mutex_unlock() has
-> returned.
+> Needn't post it single one if not other person depend on that.
 > 
-> Bus removal is not affected, since mctp_i3c_bus_free() stops the TX
-> thread before it removes the devices. Driver unbind is affected:
-> mctp_i3c_remove() runs while the TX thread is still active, both for
-> an unbind of one device and for module unload, which unregisters the
-> driver before it removes the buses.
+> Frank
 > 
-> Give mctp_i3c_device a reference count. The bus device list owns one
-> reference. mctp_i3c_lookup() takes another under busdevs_lock, and
-> mctp_i3c_xmit() drops it after mutex_unlock() has returned.
-> mctp_i3c_remove_device() keeps the lock handshake that waits for an
-> in-flight transfer, but drops the list reference instead of freeing mi
-> directly.
-> 
-> Sashiko pointed this out on v1 of this series. The fix was drafted with
-> GitHub Copilot and reviewed by me. I tested it in QEMU (ast2600-evb, not
-> physical hardware) with an out-of-tree module that starts an endpoint
-> unbind after a TX transfer has reached a mock I3C controller. Across
-> five boots, 100 unbinds and 25 bus removals completed with KASAN and
-> lockdep enabled and no errors reported. The test did not determine
-> which thread dropped the last reference, and the original
-> use-after-free was not reproduced.
-> 
-> Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
-> Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 
-Thanks, I guess that's the simplest fix.
+Hi Frank,
 
-Reviewed-by: Matt Johnston <matt@codeconstruct.com.au>
+I would like to submit the patchset for implementing the same properties 
+in the DW master driver. Since this particular binding was reviewed, and 
+HCI submission may take more time I asked Billy to submit the binding 
+separately.
 
-Cheers,
-Matt
+Would you prefer that the binding remain part of the original HCI 
+patchset, or is submitting it separately appropriate in this case?
 
-> ---
->  drivers/net/mctp/mctp-i3c.c | 21 ++++++++++++++++++---
->  1 file changed, 18 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
-> index f2ba4217c877..ee05117d51f2 100644
-> --- a/drivers/net/mctp/mctp-i3c.c
-> +++ b/drivers/net/mctp/mctp-i3c.c
-> @@ -10,6 +10,7 @@
->  
->  #include <linux/module.h>
->  #include <linux/netdevice.h>
-> +#include <linux/refcount.h>
->  #include <linux/i3c/device.h>
->  #include <linux/i3c/master.h>
->  #include <linux/if_arp.h>
-> @@ -76,6 +77,8 @@ struct mctp_i3c_device {
->  
->  	/* Held while tx_thread is using this device */
->  	struct mutex lock;
-> +	/* One ref for the list, one held by TX until mutex_unlock() returns */
-> +	refcount_t refs;
->  
->  	/* Whether BCR indicates MDB is present in IBI */
->  	bool have_mdb;
-> @@ -266,6 +269,7 @@ __must_hold(&busdevs_lock)
->  	mi->mbus = mbus;
->  	mi->i3c = i3c;
->  	mutex_init(&mi->lock);
-> +	refcount_set(&mi->refs, 1);
->  	list_add(&mi->list, &mbus->devs);
->  
->  	i3cdev_set_drvdata(i3c, mi);
-> @@ -308,6 +312,12 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
->  	return rc;
->  }
->  
-> +static void mctp_i3c_device_put(struct mctp_i3c_device *mi)
-> +{
-> +	if (refcount_dec_and_test(&mi->refs))
-> +		kfree(mi);
-> +}
-> +
->  static void mctp_i3c_remove_device(struct mctp_i3c_device *mi)
->  __must_hold(&busdevs_lock)
->  {
-> @@ -327,7 +337,8 @@ __must_hold(&busdevs_lock)
->  
->  	/* Safe to unlock after removing from the list */
->  	mutex_unlock(&mi->lock);
-> -	kfree(mi);
-> +	/* tx_thread may still be returning from mutex_unlock(&mi->lock) */
-> +	mctp_i3c_device_put(mi);
->  }
->  
->  static void mctp_i3c_remove(struct i3c_device *i3c)
-> @@ -344,7 +355,8 @@ static void mctp_i3c_remove(struct i3c_device *i3c)
->  	mutex_unlock(&busdevs_lock);
->  }
->  
-> -/* Returns the device for an address, with mi->lock held.
-> +/* Returns the device for an address, with mi->lock held and a reference
-> + * that the caller drops with mctp_i3c_device_put() after unlocking.
->   * Returns NULL if no device matches, or if kthread_stop() interrupts the
->   * wait for busdevs_lock. The bus removal path holds busdevs_lock while it
->   * stops this thread.
-> @@ -359,6 +371,7 @@ mctp_i3c_lookup(struct mctp_i3c_bus *mbus, u64 pid)
->  	list_for_each_entry(mi, &mbus->devs, list)
->  		if (mi->pid == pid) {
->  			ret = mi;
-> +			refcount_inc(&mi->refs);
->  			mutex_lock(&mi->lock);
->  			break;
->  		}
-> @@ -427,8 +440,10 @@ static void mctp_i3c_xmit(struct mctp_i3c_bus *mbus, struct sk_buff *skb)
->  	}
->  
->  out:
-> -	if (mi)
-> +	if (mi) {
->  		mutex_unlock(&mi->lock);
-> +		mctp_i3c_device_put(mi);
-> +	}
->  }
->  
->  static int mctp_i3c_tx_thread(void *data)
+Thanks.
+
+>>
+>> Thanks
+>> Billy Tsai
+
 
 -- 
 linux-i3c mailing list
