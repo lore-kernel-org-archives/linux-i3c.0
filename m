@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB7B606A330
-	for <linux-i3c@archiver.kernel.org>; Mon, 14 Dec 2026 05:54:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 630AB606A327
+	for <linux-i3c@archiver.kernel.org>; Mon, 14 Dec 2026 05:55:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O6tcRSta;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=k9+B13mH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RebySDTE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=K/AR7Gsd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dSV7pqRRZsYSNrSmsFh6UNKJld0oXpIUx7n9ClIBfiM=; b=O6tcRStas8iQ7ihUaULenSTY0f
-	lXn/yL8gMOQqaOFAinOgoGaXVE3UsaaOhAikO7sOjnVAGnJEdo04FfzSjBHqmzgEqTuUZtfbhvJLX
-	0a02Uv9mEUdI3oDccdSn3LRW3SLt6WAX0MQwFganIWzqzu6VDg5W6AUzTc7vBRWc3tjSXt+b9zyav
-	m1xDXVYqpHykPQ4ywgXsV+7tf+qUneJw0Qer6UjryJu7+E4F0SNrzNHLydP4EKIGCTG6pfW5ojgS5
-	1YjLP9WteO7NAlgmGaAZoLAoST+UmCe9na3KWg48tUc83v1h00/3yJUcy4hUAmkqV5qu1vEqIO3q5
-	ODyJ2iqg==;
+	bh=nt6eRz7McUw2UGY9BQt8AKq8CwwL1Q+vv90re0ofttI=; b=RebySDTEep4XnXkuwiYLz8hCOE
+	wTufb00Q/CDy5RHb9Ofuos/8KYrqM4+HdJ3zPgBgCAXbjzSmAX+Ltes4GMsJJ2JygscMpTfzHhwPm
+	mhYB7Z9BQxoTnsZnkTuWOgqorb1YguaTYP2z97KJDqnDbffKEpFM9DF8zmyTV4Wj3b3ImFH1i3dB+
+	lucQ0CAM7j/etx7CDsIs8l+mI7UIjlf+SZGWHF1qxNHzfUFOoUNKKnsAZebM0KHWo60gfxaV2qTr0
+	iW4mYOoYm4312wJAt4F9NBuzg+nVydftJYVgsqOiSAIoTvDmsRaCdXa/or5suqDV9+7NRhdrjK4FN
+	7Iu0nSvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcz1H-00000006HxZ-3rCq;
-	Mon, 14 Dec 2026 05:54:44 +0000
+	id 1xcz2H-00000006I1n-0aWG;
+	Mon, 14 Dec 2026 05:55:45 +0000
 Received: from pi.codeconstruct.com.au ([203.29.241.158] helo=codeconstruct.com.au)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcz1F-00000006Hx9-1Yg1
+	id 1xcz2E-00000006I1N-0GqT
 	for linux-i3c@lists.infradead.org;
-	Mon, 14 Dec 2026 05:54:42 +0000
+	Mon, 14 Dec 2026 05:55:43 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797227672;
-	bh=cl1ACdSGz7hTFzbqOoxqqbA4lN2KknwcXJ+nrD9/inQ=;
+	d=codeconstruct.com.au; s=2022a; t=1797227740;
+	bh=PBKC/61Guvl9MMvixRCHCXYyabdVoVHWUdDkvFrr0gI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k9+B13mHBuaN4fey7EEKzJ16D14WRPGlcJgsBBNQmXnhYmKS+mraYCt9wJD5siQKK
-	 /lG58XrHid2cPPwog1x9UqhRmu4Jo0PYQZpYE8Z6XHuvCQ7hd3xiEmPk5cz51sJ+ZD
-	 BWizy9rVEnmOhSlKjh0w3wlgdRi+2QNnAyfTTHGCb33cHvJslQeO3Q77IsIj5ZbYLx
-	 xIkdYcirtzkNI0G1A+V5lf8jWFn4Gp5ous6agTd8rk0rLzmLqc3auKbgreaiWDJLZm
-	 e8T3oWfVA3dD0+pHZ3kzAyJpQSvJJ4yN/cYzpctun3C0zkWla6ACKh0B1KwMMjdCZX
-	 rEjVPhPdg3psQ==
+	b=K/AR7Gsdh36lrhr+YFNrNT66Fm1cUw71vZglYqo15ja50NKCDgQtrRtIsjeCdD2Yg
+	 MPLxZzeZ48DRP0j2ONNOqUKQK1LQY/0U6ny/zPfARZCQwjjOq5NnxId0TXcqXMMo18
+	 FWblIWQfs1g+szwJSdPUTW2LpvNJE80eDNX4/U0rq4wnXOLseuE0IjBA58Ir6nL3M2
+	 q+qZx1xLyCXVo6KJEWYDydJOR3hxJhm2RpLjypP+YTzS97gDI9rlA7aVUDQv//ry4B
+	 Y+CRN0czUAeK6+qtoxfdoveQstamY3TJ+tGqKIR64euD5ye2+4AZnsYtk/jzz60Gic
+	 Mzrsg1RUsmIrA==
 Received: from [192.168.12.105] (unknown [159.196.139.42])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 9708E61A53;
-	Mon, 14 Dec 2026 13:54:30 +0800 (AWST)
-Message-ID: <7252c983dea8c893481aeba8e6ab3bcd49e3852c.camel@codeconstruct.com.au>
-Subject: Re: [PATCH net-next v2 1/3] net: mctp: i3c: read drvdata under
- busdevs_lock in mctp_i3c_remove()
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id E378361A53;
+	Mon, 14 Dec 2026 13:55:39 +0800 (AWST)
+Message-ID: <70436a93978b83d12c450e6c2c01bf4a8eda7bf3.camel@codeconstruct.com.au>
+Subject: Re: [PATCH net-next v2 2/3] net: mctp: i3c: don't deadlock bus
+ removal against a pending TX
 From: Matt Johnston <matt@codeconstruct.com.au>
 To: felixmarti@microsoft.com, Jeremy Kerr <jk@codeconstruct.com.au>, Andrew
  Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
@@ -54,16 +54,16 @@ Cc: Simon Horman <horms@kernel.org>, Sam Agazaryan
  <samagazaryan@google.com>,  Frank Li <Frank.Li@nxp.com>, Alexandre Belloni
  <alexandre.belloni@bootlin.com>, 	linux-i3c@lists.infradead.org,
  netdev@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 13:54:30 +0800
-In-Reply-To: <20261213-net-mctp-i3c-v2-1-f9e8ad8b04b0@microsoft.com>
+Date: Mon, 14 Dec 2026 13:55:39 +0800
+In-Reply-To: <20261213-net-mctp-i3c-v2-2-f9e8ad8b04b0@microsoft.com>
 References: <20261213-net-mctp-i3c-v2-0-f9e8ad8b04b0@microsoft.com>
-	 <20261213-net-mctp-i3c-v2-1-f9e8ad8b04b0@microsoft.com>
+	 <20261213-net-mctp-i3c-v2-2-f9e8ad8b04b0@microsoft.com>
 User-Agent: Evolution 3.56.2-9 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_215441_632681_A33E82C0 
-X-CRM114-Status: GOOD (  21.25  )
+X-CRM114-CacheID: sfid-20261213_215542_309324_1433CF45 
+X-CRM114-Status: GOOD (  24.48  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,26 +87,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On Sun, 2026-12-13 at 13:21 +0100, Felix Marti via B4 Relay wrote:
 > From: Felix Marti <felixmarti@microsoft.com>
 > 
-> mctp_i3c_remove() reads the drvdata before taking busdevs_lock. An
-> I3C_NOTIFY_BUS_REMOVE for the same bus also removes the device, under
-> busdevs_lock: mctp_i3c_remove_device() clears the drvdata and frees mi.
-> If that runs between the read and mutex_lock(), mctp_i3c_remove() uses
-> the freed mi.
+> Bus removal holds busdevs_lock while it unregisters the netdev:
 > 
-> The I3C core sends the bus remove notify before it unregisters the
-> devices, from the same thread, so the two only overlap when the driver
-> is unbound from the device at the same time. One example is unloading
-> mctp-i3c: i3c_driver_unregister() runs mctp_i3c_remove() while the bus
-> notifier is still registered, so the controller can be removed
-> concurrently.
+>   mctp_i3c_notify_bus_remove()            /* takes busdevs_lock */
+>     mctp_i3c_bus_remove()
+>       mctp_unregister_netdev()
+>         mctp_i3c_ndo_uninit()
+>           mctp_i3c_bus_free()
+>             kthread_stop(mbus->tx_thread)
 > 
-> Read the drvdata after taking busdevs_lock. The notify path clears it
-> under the same lock, so it is either still valid or already NULL.
+> If the TX thread has just taken an skb, it calls mctp_i3c_lookup(),
+> which waits for busdevs_lock. kthread_stop() then waits for the TX
+> thread forever, and bus removal hangs. Module unload, which goes
+> through mctp_i3c_bus_remove_all(), has the same problem.
 > 
-> Found during an AI-assisted code audit (GitHub Copilot), which also
-> drafted the fix. I checked the ordering by inspection and compile-tested
-> the change with W=1. I have not reproduced the concurrent unbind and
-> have not tested on hardware.
+> Since commit a7c01fa93aeb ("signal: break out of wait loops on
+> kthread_stop()"), kthread_stop() makes signal_pending() true for the
+> thread being stopped. Take busdevs_lock in mctp_i3c_lookup() with
+> mutex_lock_interruptible() and return NULL when interrupted. The caller
+> already drops the packet when the lookup fails, and the TX loop then
+> sees kthread_should_stop() and exits.
+> 
+> busdevs_lock is shared by all buses, so a TX thread can still wait
+> while another bus is being added or removed. Cross-bus serialization
+> and the locking around IBI draining are unchanged by this patch.
+> 
+> The hang was found during an AI-assisted code audit (GitHub Copilot),
+> which also drafted this fix and the test module used below. I
+> reproduced it in QEMU (ast2600-evb, PROVE_LOCKING) with an out-of-tree
+> module that registers a mock I3C controller. The module holds RTNL so
+> that bus removal waits with busdevs_lock held, queues a packet, and
+> then releases RTNL. Without this patch, the hung task dump shows the TX
+> thread waiting for busdevs_lock and the remover waiting in
+> kthread_stop() while holding that mutex and RTNL. With it, all 25
+> removals completed; the module did not count how many lookups were
+> interrupted.
 > 
 > Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
 > Signed-off-by: Felix Marti <felixmarti@microsoft.com>
@@ -115,36 +130,34 @@ Thanks.
 Reviewed-by: Matt Johnston <matt@codeconstruct.com.au>
 
 > ---
->  drivers/net/mctp/mctp-i3c.c | 13 ++++++-------
->  1 file changed, 6 insertions(+), 7 deletions(-)
+>  drivers/net/mctp/mctp-i3c.c | 9 +++++++--
+>  1 file changed, 7 insertions(+), 2 deletions(-)
 > 
 > diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
-> index 978238434c0d..f21ef8d82c30 100644
+> index f21ef8d82c30..f2ba4217c877 100644
 > --- a/drivers/net/mctp/mctp-i3c.c
 > +++ b/drivers/net/mctp/mctp-i3c.c
-> @@ -332,16 +332,15 @@ __must_hold(&busdevs_lock)
->  
->  static void mctp_i3c_remove(struct i3c_device *i3c)
->  {
-> -	struct mctp_i3c_device *mi = i3cdev_get_drvdata(i3c);
-> +	struct mctp_i3c_device *mi;
->  
-> -	/* We my have received a Bus Remove notify prior to device remove,
-> -	 * so mi will already be removed.
-> +	/* A Bus Remove notify may have already removed and freed mi. Read
-> +	 * drvdata under busdevs_lock so that cannot happen after the check.
->  	 */
-> -	if (!mi)
-> -		return;
-> -
->  	mutex_lock(&busdevs_lock);
-> -	mctp_i3c_remove_device(mi);
-> +	mi = i3cdev_get_drvdata(i3c);
-> +	if (mi)
-> +		mctp_i3c_remove_device(mi);
+> @@ -344,13 +344,18 @@ static void mctp_i3c_remove(struct i3c_device *i3c)
 >  	mutex_unlock(&busdevs_lock);
 >  }
 >  
+> -/* Returns the device for an address, with mi->lock held */
+> +/* Returns the device for an address, with mi->lock held.
+> + * Returns NULL if no device matches, or if kthread_stop() interrupts the
+> + * wait for busdevs_lock. The bus removal path holds busdevs_lock while it
+> + * stops this thread.
+> + */
+>  static struct mctp_i3c_device *
+>  mctp_i3c_lookup(struct mctp_i3c_bus *mbus, u64 pid)
+>  {
+>  	struct mctp_i3c_device *mi = NULL, *ret = NULL;
+>  
+> -	mutex_lock(&busdevs_lock);
+> +	if (mutex_lock_interruptible(&busdevs_lock))
+> +		return NULL;
+>  	list_for_each_entry(mi, &mbus->devs, list)
+>  		if (mi->pid == pid) {
+>  			ret = mi;
 
 -- 
 linux-i3c mailing list
