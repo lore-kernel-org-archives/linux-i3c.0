@@ -2,98 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F54606A327
-	for <linux-i3c@archiver.kernel.org>; Mon, 14 Dec 2026 07:48:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD50760A261A
+	for <linux-i3c@archiver.kernel.org>; Mon, 14 Dec 2026 08:29:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gP0Qa2Wl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iV3ZZ3xt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P17LQWKA;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NvIQj72R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UjunUnTUy64y183F05tVJ/uKnNtq6GDnxcIemols2jY=; b=gP0Qa2Wlsyj6qIPPhhVN9Us36N
-	RalziIEtwXADt46i16NLEJR/klpTxWgkSk5Pf4FaU2duMWj5jmc+RGAFUx5/qINmgKn9VNyIu7KBN
-	3LIkFe4XWIWbwKv6QU/j/4fjZTd3C+gKd/ZdyYmjSev9aw7Ka1rd6G0LMAijUr9Ge4QNkXX9muogE
-	DgaZ9/zDzCp1eksWd2ztK9+JLmHhkCEIKmrxGGeBmqqX5KUX2cQ2vbrl1ieDLJB+9zPyYaRa76TEX
-	qKf/gbWWUtvK5oh3AmhKis3An+GON9GbgwTw0lP7YUzPafsYiv8Xsu+gbDkABYduLzQnzUkUh0+tM
-	JmvDcCsQ==;
+	bh=2DShKCQx4RyofEec8/k2igEFGlL6IFo90yNJfh3Oi9w=; b=P17LQWKA1XdG6zfCsJRZwlWp0E
+	MKihytarI0BTNHsMJtYB4S//jpeDF+pnArjRyEOqFzK+tI66GVJ5VUqh7RQLKTL7HqFsctIAaLM5t
+	L2M5LQQOHvN7XK4v86XLtjv5R3mw2WwEUiX7oaA6VbcAad5oCU8IuzJX+9nAVm3DohjciZImcEIo8
+	Dw8WuGvlGrIIGDpwbg/D/tdiIE1E02xmhssPjL4z01ghm5Ihs1rmpU2VMR+ulBx8JT8vhWTNNaISm
+	EvdkxpoBWyj6Zzi/tJzezmeZiEqoniPoYY6h5hlEjl1R3Q2OXzZsBZ+LuEp4VT20hie7tRd263Ydv
+	jkrSUlyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0ng-00000006Yl1-3hXF;
-	Mon, 14 Dec 2026 07:48:49 +0000
-Received: from mgamail.intel.com ([192.198.163.18])
+	id 1xd1RJ-00000006gxh-2cY0;
+	Mon, 14 Dec 2026 08:29:45 +0000
+Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0nd-00000006Yin-2NlB;
-	Mon, 14 Dec 2026 07:48:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797234526; x=1828770526;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=mwhGZAMx309bpVYslsu7ydKmGFyD2IvFSabV860zJTQ=;
-  b=iV3ZZ3xtNlZ0vAA0c9CcgiIMGPkt1BQnPUj8oZkCrzyC4Jl0pt+7pSIU
-   waS4XO/YVGqGOzL2cgEyaSTp6HCLnf3j5xnDs972y18cTZcs/d0Zmy0cU
-   6gPnp94dmXpy5w6mPlF4CQQ7vJe16XGaf9AisTGlakFkeq/SjEQFR+Xpa
-   fi9kGT8aUXxXeDWvGozzcAQ37xhzFeQylNeZ5geOl5J3CiunLXAFVfUPu
-   1qQU8w7t+MWJXIqKOAfbZzapVLb43r03ditAC+Fd/HfnvU+1mDfoqvf59
-   jVx0s445ZAkFbIXgQSX5MfNxV2Sb/OaU9v8XJ1RYNzURuV/mi9cmyP+Xa
-   Q==;
-X-CSE-ConnectionGUID: dHAi4cJYRUShwml0/kX2rA==
-X-CSE-MsgGUID: 03UPXRcnT9Ozhe7mtmQQFQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6240404"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6240404"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:45 -0800
-X-CSE-ConnectionGUID: TU1MH6lqRCmdQI00uk8jkQ==
-X-CSE-MsgGUID: SpYN4mjTT3220rQZb7UsPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16717291"
-Received: from linux.intel.com ([10.54.29.200])
-  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:44 -0800
-Received: from [10.245.97.97] (unknown [10.245.97.97])
-	by linux.intel.com (Postfix) with ESMTP id D7F0520B8CD1;
-	Sun, 13 Dec 2026 23:48:39 -0800 (PST)
-Message-ID: <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
-Date: Mon, 14 Dec 2026 08:48:38 +0100
+	id 1xd1RD-00000006gqD-2EgX
+	for linux-i3c@lists.infradead.org;
+	Mon, 14 Dec 2026 08:29:43 +0000
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d389d97;
+	Mon, 14 Dec 2026 16:29:36 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	linux-i3c@lists.infradead.org
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] i3c: master: svc: initialize locks before requesting the IRQ
+Date: Mon, 14 Dec 2026 16:29:36 +0800
+Message-ID: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: =?UTF-8?B?UmU6IOWbnuimhjogW1BBVENIIHYzIDAxLzEwXSBkdC1iaW5kaW5nczog?=
- =?UTF-8?Q?i3c=3A_Document_generic_bus_timing_properties?=
-To: Frank Li <Frank.li@oss.nxp.com>, Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Miquel Raynal <miquel.raynal@bootlin.com>,
- Ryan Chen <ryan_chen@aspeedtech.com>, "tbevis@amazon.com"
- <tbevis@amazon.com>,
- "linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
- <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
- <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
- <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
- <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
-Content-Language: en-US
-From: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>
-In-Reply-To: <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
+X-HM-Tid: 0aa273abeb6703a1kunm4f4ec4db1902cf
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSk0eVkIdTUpISk5KSBlPT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=NvIQj72R8dEAEQVFhNSF2kACdzKzxXRseb/ojMP9HzVHEe/Mwt/MaX8t8m7lShaC0WlRBFXqrtIfcDbTP2OOCUncT7B5w6rwmuWvl4LQ7f/k8K4SlaWzsINmWOAYoZS+RYaW8NarqH6KWXziJSmoQSbPFqXG3UXq7xR/H2V+iIY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Y8BtHnxrv5D/Ah4LIcb+heaurlx2zIwTnaWrWJYq+2U=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_234845_654269_0CE0CC3C 
-X-CRM114-Status: UNSURE (   9.83  )
+X-CRM114-CacheID: sfid-20261214_002939_772718_D8F71D51 
+X-CRM114-Status: UNSURE (   9.62  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -5.5 (-----)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,45 +70,68 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/2026 8:34 PM, Frank Li wrote:
-> On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
->> On 12/11/2026, Shulzhenko, Oleksandr wrote:
->>> Hi, would you mind submitting this binding separately?
->>
->> Sure. I'll post it on its own, with Frank's Reviewed-by and the
->> description style fix he asked for, and Cc you. The AST2700 series will
->> then depend on it.
-> 
-> Needn't post it single one if not other person depend on that.
-> 
-> Frank
-> 
+svc_i3c_master_probe() requests the controller interrupt before it
+initializes master->xferqueue.lock and the IBI slot bookkeeping.  A
+leftover SLVSTART interrupt from the bootloader, or an IBI from a slave,
+delivered in that window reaches svc_i3c_master_ibi_isr(), which locks
+the zeroed xferqueue spinlock (the IBI bookkeeping is initialized later
+as well).
 
-Hi Frank,
+Initialize the queue, locks and IBI slots before devm_request_irq().
 
-I would like to submit the patchset for implementing the same properties 
-in the DW master driver. Since this particular binding was reviewed, and 
-HCI submission may take more time I asked Billy to submit the binding 
-separately.
+Fixes: dd3c52846d59 ("i3c: master: svc: Add Silvaco I3C master driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
+configurations: no new warnings.  The patch applies cleanly to
+v7.4-rc6 (292ac9b693fa).  Not runtime-tested: reaching the interrupt
+window needs a Silvaco I3C controller described in a device tree, which
+this x86 test environment does not have.
 
-Would you prefer that the binding remain part of the original HCI 
-patchset, or is submitting it separately appropriate in this case?
+ drivers/i3c/master/svc-i3c-master.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Thanks.
-
->>
->> Thanks
->> Billy Tsai
+diff --git a/drivers/i3c/master/svc-i3c-master.c b/drivers/i3c/master/svc-i3c-master.c
+index e700392f0801..659332bf7d39 100644
+--- a/drivers/i3c/master/svc-i3c-master.c
++++ b/drivers/i3c/master/svc-i3c-master.c
+@@ -2043,11 +2043,6 @@ static int svc_i3c_master_probe(struct platform_device *pdev)
+ 
+ 	mutex_init(&master->lock);
+ 
+-	ret = devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
+-			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
+-	if (ret)
+-		goto err_disable_clks;
+-
+ 	master->free_slots = GENMASK(SVC_I3C_MAX_DEVS - 1, 0);
+ 
+ 	spin_lock_init(&master->xferqueue.lock);
+@@ -2063,6 +2058,11 @@ static int svc_i3c_master_probe(struct platform_device *pdev)
+ 		goto err_disable_clks;
+ 	}
+ 
++	ret = devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
++			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
++	if (ret)
++		goto err_disable_clks;
++
+ 	platform_set_drvdata(pdev, master);
+ 
+ 	pm_runtime_set_autosuspend_delay(&pdev->dev, SVC_I3C_PM_TIMEOUT_MS);
+-- 
+2.43.0
 
 
 -- 
