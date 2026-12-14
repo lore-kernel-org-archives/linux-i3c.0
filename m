@@ -2,99 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8F6606A326
-	for <linux-i3c@archiver.kernel.org>; Mon, 14 Dec 2026 21:49:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8372E606A69D
+	for <linux-i3c@archiver.kernel.org>; Mon, 14 Dec 2026 21:56:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HxQhE2Sq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NSCB12bi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2Wh9KBag;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZSF0o3t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
-	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=b/XuqSTYitVzcVY1z8N/LIxx/RlgTEc76bJ8Rd9KMUg=; b=HxQhE2SqsVtVqGqst0xpQgmTJ7
-	v6PYYQS3muepgwj9Ia2z6LFZCaIDdhefhPJ9tp1IrvFEzhLvWxpNb9wo1TKu2NUPoGLl11Ua6sZIv
-	DeIJKW63XxaD3PNlXYBFh1MjKrq2kkFp7j5xCEazEkHUbWVNmBx/fvclEeS9g4P2v6KHVa19vjbk9
-	d4jZep39GwS0o55ukhYIa9qVvjUUDglEIJ98/engFaw/zimuLpJN3V/O11TupVnmSflU4lns2Z8qU
-	Aqboeutv5oSF5L3TZ5v0aeN/8IXhIaE671puwOu+7tl6zsw/XWIr0Lezo6c7YLJX1b3LvJeLpy2Ti
-	gD7nL6Cg==;
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=PglkNyAXidLRANp9sDVM/ZNdGB6EB4DgyrDFynkMVi4=; b=2Wh9KBagimsDwHEtYaaB70K4YV
+	dKIKqI6RCUAOwB1IeKj6LSXV9NovmaHhctCkZxG72/Ni6lswQVbh18PdbTq35VGNu/hZr1C3y2hhq
+	xXv7X/xhWDJGsyAhVEDay8dEMWZ6woh1W9cHJUcdAXj+LYFYmDULM+/VZZ2zI3SxmnzkAlpo4NVc8
+	vXnpbQnyBYwwqAhEqXzaqZ1O14gl8oyBeS0ohq7eDNXGTLkgg93LpGf+APsgl3nRF2nRczkTJu63o
+	tBtaji2I+QDaa1Wrw8R55kqaatzBU6ASrMuJdjAWO7IijK8DgbcjWUeNlfHQglqiK/Sfq0tdPQPBM
+	TkJ7O8RQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDvJ-000000090Am-14H7;
-	Mon, 14 Dec 2026 21:49:33 +0000
-Received: from mail-dl1-x1246.google.com ([2607:f8b0:4864:20::1246])
+	id 1xdE1z-000000090tA-0n99;
+	Mon, 14 Dec 2026 21:56:27 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDvG-000000090AB-17yk
+	id 1xdE1y-000000090sr-2IsC
 	for linux-i3c@lists.infradead.org;
-	Mon, 14 Dec 2026 21:49:31 +0000
-Received: by mail-dl1-x1246.google.com with SMTP id a92af1059eb24-1b5fdc87a7eso90669c88.1
-        for <linux-i3c@lists.infradead.org>; Mon, 14 Dec 2026 13:49:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797284969; x=1797889769; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5skhEbeO88C4UtzIfzSXd3FaAjBi3OpMIZlJH59e2Yc=;
-        b=NSCB12biRZCnmGvHTsxnnxXhNIKRsDcT/JTrfIMnPYe7/zSc35/u02sHC5nNCAWsON
-         40yokiPvizn9d6ln383D8yjrHO9mFJHwGhfcMOJxhW0n+GTWVhNPPygLGqU90d/bDodU
-         S8bMrEMfFGfMGTjcNElsM2kDfVjGiP1VsB+yc2Y0GKb9f+eA63zwroJF40i8s2pS60a7
-         lWhPchIjU6Pg12iMhk+qTaWbh/+poQiPEJqeK0mfdZrgrKfl+Z7QshgMQ1O3gjwXNQT5
-         hPbayFmKI1ZbEiKoWH/U0UAAFryAM/vd+3rqY4Qu2NHv8LWXtuhGTAUbC1rTWpTBsJO/
-         xbog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797284969; x=1797889769;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5skhEbeO88C4UtzIfzSXd3FaAjBi3OpMIZlJH59e2Yc=;
-        b=XNaWXkg3wu8iJ9L3NHq3FlCAM2Arkow6M0jUizMueLqYlMAq+rcp63Wijik4zwuT8P
-         wEHktBYCdDrcAl4cdzlPJFME7xBNyEdrXESrujhYGGL9ZvO/a5xf0hUMMoVatd3eo/N4
-         k217xY+XVZOipgiR6V5XQXzpCxSGSPmuBwW2osxzmT9LscdWCPiHqdT3SlIXsa00Pq/J
-         akEEEvLMLxmlz9svIJVYYPCQC+IuzPEb3TumMQDBUu1C2+8DbYgOVMzxrbqFv4qt/GbS
-         qwNy9Ktif3FQmmuv5uB8BRorhFuvud9Qecck0jIIr8C6zXitedZ3PfuhrTHR7SDrtkDR
-         PxCQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNlTSBgYCSs1lYYs9UbPL6AkoKEdVo+RUKzXFZHpM/oqXAjG6FZQIbWSF4SwWtt78mNuaUBHfgBE8=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/xmmnbF97/TNl8Q9JKT39v6iHxSQ7WbfAep0PdoaetUxGHnCOI
-	mygFcxsKWQqU+gAFezWHcP0ny9iUsdIa7aXscWHDvxIc1eANWTYAObKGL9JuBI7nSjQgH92smel
-	dGZbImA9yBAu8dSx3C05VENuOh93i2g==
-X-Received: from dleb18-n1.prod.google.com ([2002:a05:701b:4252:10b0:1b2:4da6:71c1])
- (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701b:4188:10b0:1b5:9c35:13e with SMTP id a92af1059eb24-1b6252db6b8mr5349720c88.33.1797284968528;
- Mon, 14 Dec 2026 13:49:28 -0800 (PST)
-Date: Mon, 14 Dec 2026 21:49:26 +0000
-In-Reply-To: <72c5cb3c00c0970eb6c82f22dbaab540659bc1e8.camel@gmail.com>
+	Mon, 14 Dec 2026 21:56:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 46285454C9;
+	Mon, 14 Dec 2026 21:56:26 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797285386;
+	b=ugPWZIi7QtCdevlAWBoafZLnp2KuXRBzZ8KlTdiqluAgPNOL7+isS5Vqsdesz/jPfJpe
+	 qAPXRwdzH/xbBoOoQLyvh2xebZ1jNqXvXKhEpMAltDFKpAaWAw5IOOmsxxRw1kKdIi8lP
+	 BnADyqKn7Vrdi5DSXN76IfK3DOwPGltkJHU5aKCt5eyYjrh/FoXP2TH88hK01DAmh+MMm
+	 6Kc0u0sNQXDnaqSXY1nqPZLQrTLX+k6vW8yqc9jZDxph9nV1tPEpiBQgVpvGzxNDufsn+
+	 pmBpUsgU5WakrE7NK40+DK+GxM8Q7bSrOEbHyf3JYtHIkQlTUoW06gM66K71TfM4nyQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797285386;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4P/xT6+WW93lYO31u+IhsTfAaUAixoXWeV1u/CJwZBE=;
+	b=I0MAgsSo+vP/2QxCCGJMkSYnr8AmAzXISUgyea75eH95dJvqaJh3efPPlaTw5Atoxj4x
+	 rgo+QP+l4cPKWMMwI5RqmGKKCEGAY6sA4e7JPaa3V9tbmthafQt0+8bmYDmWpU5dgzlNS
+	 1IecB3Ufpj0zLP1mawtCPYuL52bL6vsG1sW+2RPoLSQQGeN13RSSs5DNZNKAHbNV+AyCJ
+	 xQC726xCpbY2sJXx3hQJ9yLCGirvNAA+nrGI7zGuO1Br9xZeLTlzZVV2baABPapU+Dmxd
+	 Mml3JDiMhxmRRx7K79k0Eo0X3P8/jdQPUKbUzzKbbAKPGKSRc3a23ilFzpYE40Modhw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 708201F01567;
+	Mon, 14 Dec 2026 21:56:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797285386;
+	bh=4P/xT6+WW93lYO31u+IhsTfAaUAixoXWeV1u/CJwZBE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dZSF0o3tQLy/2CmGNSTHkiqaj7rgPpQHqh5aadCk6zAvWrQ6aHgrW5uvSO/tzoMEQ
+	 s9eUq8SNJVUOqb+kLk6uMywN7cXJKPnrznSvaRR4eZG+uNxS5yFHUs47S5Vn6S+qGl
+	 n+rQcV8HSjPelm2fYIbjnAF/BhVQinW8DBaNOvqPF2xc2i3b+d3vkcD1OQBLblIuj8
+	 8Q6Beo/5V1auqNad2AkbMI102CVMam6ocxceCx1tuxU76virEtP1i31o4LIZYpH/Sp
+	 hjOI4nbws+9rcu9TLrfBZTn6Qbm5fXIBVmTfNMMGdlLPy3V6PeOBZHQ6nKh8+Z7Dx0
+	 vWqFUOoQjuXEA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F25BD53D71;
+	Mon, 14 Dec 2026 21:56:24 +0000 (UTC)
+From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
+Date: Mon, 14 Dec 2026 22:56:23 +0100
+Subject: [PATCH net-next v3 3/3] net: mctp: i3c: don't free mi while the TX
+ thread is still unlocking it
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261208002704.2542659-1-samagazaryan@google.com> <72c5cb3c00c0970eb6c82f22dbaab540659bc1e8.camel@gmail.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214214926.2222005-1-samagazaryan@google.com>
-Subject: Re: [PATCH v6 0/4] i3c: add i3cdev module to expose i3c dev in /dev
-From: Sam Agazaryan <samagazaryan@google.com>
-To: Vitor Soares <ivitro@gmail.com>
-Cc: Sam Agazaryan <samagazaryan@google.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org, 
-	Frank Li <Frank.Li@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Andy Shevchenko <andriy.shevchenko@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Meagan Lloyd <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares <vitor.soares@toradex.com>, 
-	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	Jorge Marques <jorge.marques@analog.com>, 
-	"=?UTF-8?q?Przemys=C5=82aw=20Gaj?=" <pgaj@cadence.com>, Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
-	Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston <matt@codeconstruct.com.au>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_134930_307849_5A088438 
-X-CRM114-Status: GOOD (  13.12  )
-X-Spam-Score: -9.5 (---------)
+MIME-Version: 1.0
+Message-Id: <20261214-net-mctp-i3c-v3-3-1a2e037c7a35@microsoft.com>
+References: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
+In-Reply-To: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
+To: Jeremy Kerr <jk@codeconstruct.com.au>, 
+ Matt Johnston <matt@codeconstruct.com.au>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, 
+ Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ linux-i3c@lists.infradead.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Felix Marti <felixmarti@microsoft.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797285383; l=4645;
+ i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
+ bh=Gebn6HnwdsR7EryQbF8alQK47H3VUjSqH7C5UM4ufQc=;
+ b=ATc4KbnVBNXFhilJCAcKpVmSQZF+lB0KFYjy8MA49YYiTy9jNAZEnHu6Iy0UC4J6J1MfUGfL5
+ qKpxOthI8JjDHP8t5DdZncRFcg3gkoOlkjY2QtP2+fCDwRD4TwkHO5H
+X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
+ pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
+X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
+ auth_id=1850
+X-Original-From: Felix Marti <felixmarti@microsoft.com>
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,41 +112,150 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
+Reply-To: felixmarti@microsoft.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 2026-12-13 at 23:04 +0000, Vitor Soares wrote:
-> Hi Sam,
->
-> Thanks for picking this up and carrying it this far.
+From: Felix Marti <felixmarti@microsoft.com>
 
-Thanks for writing it in the first place.
+mctp_i3c_remove_device() waits for the TX thread by taking and
+releasing mi->lock, and then frees mi. That is not enough. In the
+contended, non-handoff case, the unlocking TX thread clears the owner
+and then still uses the mutex: it takes lock->wait_lock to wake the
+waiter. Disabling preemption on the unlocking CPU does not stop a
+remover on another CPU from acquiring the mutex and freeing mi in that
+window. Documentation/locking/mutex-design.rst says that callers of
+mutex_unlock() must keep the mutex alive until mutex_unlock() has
+returned.
 
-> Sure, for patch 4:
->
-> Signed-off-by: Vitor Soares <vitor.soares at toradex.com>
+Bus removal is not affected, since mctp_i3c_bus_free() stops the TX
+thread before it removes the devices. Driver unbind is affected:
+mctp_i3c_remove() runs while the TX thread is still active, both for
+an unbind of one device and for module unload, which unregisters the
+driver before it removes the buses.
 
-Thanks. v7 will add it to the i3ctransfer patch, together with a
-Co-developed-by, since the tool is based on your i3c-tools version.
+Give mctp_i3c_device a reference count. The bus device list owns one
+reference. mctp_i3c_lookup() takes another under busdevs_lock, and
+mctp_i3c_xmit() drops it after mutex_unlock() has returned.
+mctp_i3c_remove_device() keeps the lock handshake that waits for an
+in-flight transfer, but drops the list reference instead of freeing mi
+directly.
 
-> On patch 2: v6 is a rework of what I posted in 2020 (new binding model,
-> new UAPI, most of the code), and I have not reviewed this version. I
-> think it should go out under your authorship (From:). Keeping my
-> Co-developed-by and Signed-off-by is fine with me.
+Sashiko pointed this out on v1 of this series. The fix was drafted with
+GitHub Copilot and reviewed by me. I tested it in QEMU (ast2600-evb, not
+physical hardware) with an out-of-tree module that starts an endpoint
+unbind after a TX transfer has reached a mock I3C controller. Across
+five boots, 100 unbinds and 25 bus removals completed with KASAN and
+lockdep enabled and no errors reported. The test did not determine
+which thread dropped the last reference, and the original
+use-after-free was not reproduced.
 
-Will do. In v7 the i3cdev patch goes out under my authorship, keeping
-your Co-developed-by and Signed-off-by as well as Oleksandr's.
+Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
+Reviewed-by: Matt Johnston <matt@codeconstruct.com.au>
+Signed-off-by: Felix Marti <felixmarti@microsoft.com>
+---
+ drivers/net/mctp/mctp-i3c.c | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-Thanks,
-Sam
+diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
+index f2ba4217c877..37e5d2213e85 100644
+--- a/drivers/net/mctp/mctp-i3c.c
++++ b/drivers/net/mctp/mctp-i3c.c
+@@ -10,6 +10,7 @@
+ 
+ #include <linux/module.h>
+ #include <linux/netdevice.h>
++#include <linux/refcount.h>
+ #include <linux/i3c/device.h>
+ #include <linux/i3c/master.h>
+ #include <linux/if_arp.h>
+@@ -76,6 +77,8 @@ struct mctp_i3c_device {
+ 
+ 	/* Held while tx_thread is using this device */
+ 	struct mutex lock;
++	/* One ref for the list, one held by TX until mutex_unlock() returns */
++	refcount_t refs;
+ 
+ 	/* Whether BCR indicates MDB is present in IBI */
+ 	bool have_mdb;
+@@ -266,6 +269,7 @@ __must_hold(&busdevs_lock)
+ 	mi->mbus = mbus;
+ 	mi->i3c = i3c;
+ 	mutex_init(&mi->lock);
++	refcount_set(&mi->refs, 1);
+ 	list_add(&mi->list, &mbus->devs);
+ 
+ 	i3cdev_set_drvdata(i3c, mi);
+@@ -308,6 +312,17 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
+ 	return rc;
+ }
+ 
++static void mctp_i3c_device_get(struct mctp_i3c_device *mi)
++{
++	refcount_inc(&mi->refs);
++}
++
++static void mctp_i3c_device_put(struct mctp_i3c_device *mi)
++{
++	if (refcount_dec_and_test(&mi->refs))
++		kfree(mi);
++}
++
+ static void mctp_i3c_remove_device(struct mctp_i3c_device *mi)
+ __must_hold(&busdevs_lock)
+ {
+@@ -327,7 +342,8 @@ __must_hold(&busdevs_lock)
+ 
+ 	/* Safe to unlock after removing from the list */
+ 	mutex_unlock(&mi->lock);
+-	kfree(mi);
++	/* tx_thread may still be returning from mutex_unlock(&mi->lock) */
++	mctp_i3c_device_put(mi);
+ }
+ 
+ static void mctp_i3c_remove(struct i3c_device *i3c)
+@@ -344,7 +360,8 @@ static void mctp_i3c_remove(struct i3c_device *i3c)
+ 	mutex_unlock(&busdevs_lock);
+ }
+ 
+-/* Returns the device for an address, with mi->lock held.
++/* Returns the device for an address, with mi->lock held and a reference
++ * that the caller drops with mctp_i3c_device_put() after unlocking.
+  * Returns NULL if no device matches, or if kthread_stop() interrupts the
+  * wait for busdevs_lock. The bus removal path holds busdevs_lock while it
+  * stops this thread.
+@@ -359,6 +376,7 @@ mctp_i3c_lookup(struct mctp_i3c_bus *mbus, u64 pid)
+ 	list_for_each_entry(mi, &mbus->devs, list)
+ 		if (mi->pid == pid) {
+ 			ret = mi;
++			mctp_i3c_device_get(mi);
+ 			mutex_lock(&mi->lock);
+ 			break;
+ 		}
+@@ -427,8 +445,10 @@ static void mctp_i3c_xmit(struct mctp_i3c_bus *mbus, struct sk_buff *skb)
+ 	}
+ 
+ out:
+-	if (mi)
++	if (mi) {
+ 		mutex_unlock(&mi->lock);
++		mctp_i3c_device_put(mi);
++	}
+ }
+ 
+ static int mctp_i3c_tx_thread(void *data)
+
+-- 
+Git-157)
+
+
 
 -- 
 linux-i3c mailing list
