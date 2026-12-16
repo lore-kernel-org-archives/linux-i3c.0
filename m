@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8374C606A32C
-	for <linux-i3c@archiver.kernel.org>; Wed, 16 Dec 2026 19:58:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7012F606AC49
+	for <linux-i3c@archiver.kernel.org>; Wed, 16 Dec 2026 20:06:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sAOPjLpp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tq20PO16
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dCc2XHWU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UHXA7Shv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,46 +14,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=g49nV6NTr3Xnxgu7D7J8Cp+T6v+Cwo2XB/7/nAillkQ=; b=sAOPjLppTssVE36vcai+lYeuyC
-	lTbS3EKj7F3QZyNjFNpTLkKkxJPft8uYvZKgffQ5bJ0QCDM/zislGWaY4Pvgwr17lsfwnvxs0av5p
-	FwwZZcBjaAx9pQcS/IsI4nayorVD/wn6ekPCxFNclscyVRgTjrBqcCilmZUc421WOkFJb1najyMGj
-	W04mR0jwJTpxGAoEpfcxj71mE42NYDrc8GmO21tcMpclIGb/v2PiWaDAU0fnKga0xFG0tTQt7G3Ug
-	ZJIiGlTba8u7mLfo+N6eChwG0nsWG1Mt5P/ahuso+bp8Xa9jAQd+BnuRaojP71Sr6w5CcWbSAkkuj
-	KDURijjA==;
+	bh=2LRdU4rxUn4tpdh37IKQtYiLZJNtcy06zgpc4ywGt8Q=; b=dCc2XHWUXv27Kn7xVTl0ssI1R+
+	wy2k0Reu4Hjvcn+2+oBQl/b46W+kE7VbR8PE1+rPcwzhqEhzUzwtcaEW/8MBMIKVZF5Ec8PHSrPvJ
+	x4jApgOWFJO/HC5KUxWDqi6uNCsrBOUZbquYPAyyxvF3dvfiR0WoUdb4xfUdQJgbs6VROoDmTltv3
+	26jVfskevg0jrSOLiX67HTneg8cBTVX8N/6N+KQkzuJLloJlJq8/fi9FLGd0Pnpyohe7lEc4WAVGJ
+	wAmOwW/ugirkVEEev9tdbrto4aPDqtidyL3n9oayEJsvNTC4CoyAFKSk0nIR75OyhMvwAAIigBusN
+	vI+2CuFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdv97-0000000F059-17Oy;
-	Wed, 16 Dec 2026 19:58:41 +0000
-Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
+	id 1xdvGW-0000000F2dt-0s3D;
+	Wed, 16 Dec 2026 20:06:20 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdv95-0000000F04g-1H46
+	id 1xdvGU-0000000F2cQ-1O2m
 	for linux-i3c@lists.infradead.org;
-	Wed, 16 Dec 2026 19:58:40 +0000
+	Wed, 16 Dec 2026 20:06:19 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rpq5KSivIsRvWVADEyoVMURFaFZwFXPnVRaZPswakmsgoy/Wd7LLpFeW8QUOu9oK/4VfUUBBIMvi6hh9OUktlxlz8cEnLciM6mjXU7SV5eZ501vqNdYXksyXCdJHW6c0qEhdXWkyOgn5w7VUu/TvNgWbRj+H9MmJ7aFGU//W2E/h6/dANFmV9PrK/uiPoC13Srdjbr7IzWVOsm2ORwTEvi+RoFQ62j76JFDqC5+SdFMIspL4/tROfNtuPtvLnHjGGtXu6TbPByN9fyOg8/TlFLATs06YypyojcoJhvqhZoBcozAG2Tr8qev7LY3X8PY3ct7tf54vNQwoDfrED2pFrw==
+ b=HHkhztAzSN5P2AJFOhos+G1k9RabTbXP8Ecw/Tys5Un3p6Q75vmt/bzFMuGhRnpxfoQ5mD9LHEUlJUf6c/r4rNLTcBd8pnR4oQHyqAwg+iOHPitXH8vHTH5Sv4PXdU+B3gzoHqUA0t/DGVpmt9kN6wKJVRDB0h5MPLbQLUxgtofBVdLt/4rDElOWPIOZ9aSt2kSHJOhlETerKHJYLOVcYIiQqxSq5qkqsm2h/Jm65qLN5cWH6EzGKvH4ddpSNIx4oZBCfq0Hp4wIfK/hrU9JN4/7q438OhRmfOIFnpnz7CJ6bUTgwprinj6bL6MLaKsGfcK2DeCvnjZan8/KbDYh1A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BaKvRfK7qs4fyay4zNyFKp9lHGB32Qem21FhLnnR1XQ=;
- b=WCFGWewHBe0vhsBgxr7kLLnPEU+gGFoarL9Ltd0G0EqsSspkcoOb55nbiy81z35ndAp3ARhA54fcIWVGkizljj+YXeEf27aLIqLTs5atjSloX7i5k2khKvSCQNCDuw+1VxH1AtWTWNr3GGFQMoCqWejyUfaLr1ybbGxhPV9LJrLlfORY79wSZm+AsdUhF0vE3L2PrPE/Qzr4YVRfQxAsI33YjWnMhRB17DnPPqQjGByKLvds7RCuQSuqJhNKAZPif4TOEKIRSTzLahkxIwOjJiAWuZLkQEGlAT2nQ812K2o3xD2f5b3WeiOfaI5kfkNXI1FWjp/gwrbZHOgkMomDAA==
+ bh=WPkGaJ7pW579Dgv0HMfBAHVPmt48Hj8oiMeOzo2B75s=;
+ b=SMOh/Se9FhPJYsXN1i+Gz+KpHFv2MeGGIGHDveKMnExJY/WxYco5QvAAdnHt7JA/AruW1i+rmlACY0xRutrV1UTq2Ura+NVXfMEMGZCq5U4f4EZe7UW5U+CaDPudXFhwl+GMw5boUMSkt+i/Eez2LUfDULi0xXLROAP/BIZYjYzTcE8P6vndR3mK07IKjqrDndFcURJsL7g2FTRCf+VcIgLZs8V/M7nPlGUYA9/+1ftljywOteGqNhHdmwMnGVMnYZj62jBI60s63KYJ4RwrlsMxVW3YztllRvaxN6kad7UdPrj2Q8iGZSFSdPsq2vtlID1j5UG0IwkgQgMShhDaYA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BaKvRfK7qs4fyay4zNyFKp9lHGB32Qem21FhLnnR1XQ=;
- b=tq20PO16Wl27m8gtmfm5PyO44a1BjwGhKolQR/dayovygKi6VACuBumDNnT2ObNk25qTClE03QdEQvnT1CLxUp7zcc0JtkIh54jyzipI6seNlEdt0HL8Cwxpz47VLLFe6Z0YgO2jYY3XM8zxsPUU5YmdqYHFC+cBpsZ4EYQKAaHMB0cOtInpju34M2TJ7oimJ4wSqxlgsvaTgJUWLuWxQhJxlqo25FLfTToWpPWCX936wiwGJ0YVmKm9uqXj3A6OnbpTVAgMVXdmRm2Nv1VGNs47qjoyOmq2LM0127z0P3Y5s0nCbhl6WfTQ1Rsn7+mJudSMrRlQWkyILItWkOtlRA==
+ bh=WPkGaJ7pW579Dgv0HMfBAHVPmt48Hj8oiMeOzo2B75s=;
+ b=UHXA7Shv9aJZgzOyWbH5pXtQ/nmKqchP8rn/9H+G6R2K99Xz7skVLCAKnK3NbTot6g8YyNOw5EsCMVLlR2tE6QZ5uYqB4wDvH1U9jWGb9fHlP0P/YB3ioLD35cF03ww87/nN7lqH7857tQIHj5Rp+5ncGD8skyUrnKn2XZj++zo80i83yst1b0vIJa1Pv5e8sqaSrgAxt5M2p6yBCbJw37yUbpbO/cyECbjiFs6drfyNXdunA85WiWwJPqzXmJWowiyG5PajQrVCjZq/y2vXvd79NWE+hELaNb3u1fMkCFOZOBYhfInP70nEVfRAIxmf7bMgeokjIe6EBcauy2x35w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV1PR04MB10822.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 19:58:33 +0000
+ by DB9PR04MB9556.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 20:06:14 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 19:58:33 +0000
-Date: Wed, 16 Dec 2026 14:58:27 -0500
+ 20:06:13 +0000
+Date: Wed, 16 Dec 2026 15:06:06 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Manikandan Muralidharan <manikandan.m@microchip.com>
 Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
@@ -61,73 +61,73 @@ Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
 	Patrick_Yen@asmedia.com.tw, linux-kernel@vger.kernel.org,
 	linux-i3c@lists.infradead.org, Guruvendra.Punugupati@amd.com,
 	krishnamoorthi.m@amd.com, Shyam-sundar.S-k@amd.com
-Subject: Re: [PATCH v2 2/4] i3c: mipi-i3c-hci: convert match data to a
- structure
-Message-ID: <ayLtY4K3RsAbE89K@lizhi-Precision-Tower-5810>
+Subject: Re: [PATCH v2 3/4] i3c: mipi-i3c-hci: add Microchip quirk to derive
+ SCL timings from gclk
+Message-ID: <ayLvLl9noGL3m9oU@lizhi-Precision-Tower-5810>
 References: <20261216092455.954446-1-manikandan.m@microchip.com>
- <20261216092455.954446-3-manikandan.m@microchip.com>
+ <20261216092455.954446-4-manikandan.m@microchip.com>
 Content-Disposition: inline
-In-Reply-To: <20261216092455.954446-3-manikandan.m@microchip.com>
-X-ClientProxiedBy: CPH0EPF000005E7.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::631) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261216092455.954446-4-manikandan.m@microchip.com>
+X-ClientProxiedBy: PH8P223CA0026.NAMP223.PROD.OUTLOOK.COM
+ (2603:10b6:510:2db::16) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV1PR04MB10822:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB9PR04MB9556:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: cdd27e9b-1cbd-4d68-b420-f492e1680a1b
-request-id: f749b648-f116-4dfa-a1ce-08df5baef6ae
-X-MS-Office365-Filtering-Correlation-Id: f749b648-f116-4dfa-a1ce-08df5baef6ae
+client-request-id: 2319b249-b802-461a-b90e-83673d8f914b
+request-id: 494bedf9-e114-4874-ee92-08df5bb00943
+X-MS-Office365-Filtering-Correlation-Id: 494bedf9-e114-4874-ee92-08df5bb00943
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|1800799024|376014|7416014|366016|18002099003|18092099006|22082099003|261021121427099003|261022075727099003|10067099003|261009223027099003|261102123227099003|261026121527099003|6133799003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info: iUdYyC7Lcz9lMeEB52R/Ue7Yd21GXFr5YQYukKjSxxFaD38+w8tJYqRpNDOjYnkJxNaKgm2EqkooPkSB/TUR4+UYZRIaLsJ4pJRdKbhTJHOhF0u3K7xr0ydA+Z3v+oYtTkpShbO87tDY1ky61IiesSSksqj9eScq9dtAE2PpnS3IyblkhBmLMufCnrkA63oZuIY/s0jXttjlhrMIZPUNjxOnXiIocRTylRszBWwUCza+9Xa1JkwGgGvFy7aMHuRmh2GjDpzBRfVDkRRy4aEdOOiRS83p00liZfunFjE1Z2JNq/wrSfVCxRiPXtToL0J1KqYWsYCCiuY09dZTv9jHMIm1yXKEN9W2+A3oFFWszfc4vd1aPRE+d9vHwzuNVh932wkgOvvFL5W0OtrGRfHxa2jH+ojsOCFl9LuwM1ibV97phhxVExSWIkK3lI5rlgblSAkMUL0y7FP7D4DKrt5Gb6/xQaIQuaKHyPvs5lnEqJpq4q1nB1MZ7k6lSCUfhFimDYX+6mgaaFO3t3A2ldH6FhOGzTRmZASg/NA0MoNgcOEcMMc8S7JdkNXvMu3ugpd+sXAIE0Whf4auRulJWPDnExRHzlN81LwieJaonso4OeTiRHIjXG4XHVh1rnBqfBK284aaWwk/eX0P9I/0LW6BjeGbuzRUs3sIm2TySd1dkNA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(376014)(7416014)(366016)(18002099003)(18092099006)(22082099003)(261021121427099003)(261022075727099003)(10067099003)(261009223027099003)(261102123227099003)(261026121527099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|19092799006|376014|18002099003|22082099003|10067099003|261022075727099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261102123227099003|261009221227099003|261009223027099003|261009221727099003|261009223327099003|261009220027099003|56012099006|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: DqYIMfU/l4sqe822UoaaF4fX1ynd4D4FBYOU4dw5tCQf7/lEzt7TbcLQcNINYyY4gOQb3F7jnOUOMkKkoUPFmHNTigcOedfh6zvPHa6wN58fEVbSj2wu8IC/kOi/k/XBIwD6GERuvjCoUCiIbov4cIg3vZGvKjNJ93X9lGQ2myy039n6kHB3A4aH0dj7SqYsBQxB/eJOvSJMgAOAqgVmkVwXdqwAmYG8hTYVRnOpjkL6VCX5NiG/QPF4rT+nnXvhRosOW7R7iK1drNm5mhdYklEYUBTWtfLfuG2RIkb0yLr6ny9QxAMROXdcLeRJUNh8KfSPJWWA9ERlVIyQ9EGHlcsdhOhwH0npmsLynlxcgs4R/Q8tYdtKFcdf5BCuyGQxkIRZzHLIEcpnN6e55vFvgDybUok2Un9IXEssGARNKJ8WrNEg7PbdLgbfbE6LKGgd7kh7v7eQfi/ltvSMYr10xNBL8yH+hbtF5eTF/65eba+nMm7VeIap7wcuqDbq69GhfQUqwS/rvCbL2CgPlLq7lLuklIyJtKvoBkFx0J5393M/U3wmeH9NryDiFfCy3QWeOSri9lWN1ONCDuiX7QDePElqho9AAMXAEKJChX3ZpOUssJkcF6lBCOGTurqNgrfsyWTeuDKuJxJS4nqjU54IlJ4toVq9VomV9BFsldZLq2A=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(19092799006)(376014)(18002099003)(22082099003)(10067099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009221227099003)(261009223027099003)(261009221727099003)(261009223327099003)(261009220027099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?FySwb4hMZIg4/MjVWTd1pqc3ziPIkp7et3cwlrzp26VrpbJChARyBEG+Yhqf?=
- =?us-ascii?Q?ggBzEweq7/8D9DLekHHvmtpMOG5QJuoaQWU7Ws2uM1/xOVCcw0O/BipCo3Q7?=
- =?us-ascii?Q?mlTu8J73aae0Vx2Tx3Q1iMuZs5c656C79fWwJ/BG8iIB+AYpR0EDcm+wWL1b?=
- =?us-ascii?Q?8LDQdXEMefK96W4Q41czrRIW0OyfBiLd6roKqOnDEXNLoGYoHehlut9ietN7?=
- =?us-ascii?Q?gXnHbNrZ84IHWkAis7GoXEyEGQbn8nutehf33ZO1sDrmnmrFFO2goAoXqzf7?=
- =?us-ascii?Q?eU4BoXIGytkSRs6YhuoZCg3hTWYdvJbEo/sCQQF2trxlp2a73Y3zuOOMiqGi?=
- =?us-ascii?Q?d/52R8s+TZRJt1Vz15DcBriZ3FuAW+m+SkJi0B64VHMYv5bUeFwXiL6OzUf7?=
- =?us-ascii?Q?Y8chi2kMeGNbXAPkjL+7NmOeRVNZz2hxtoy86f05cZcTiBpINfTKzzj6ON05?=
- =?us-ascii?Q?/toJAgseZa0V+RWpza2ybzcDkumNl8eefXYG3k75oKKESnBmQfPhuY0BHo40?=
- =?us-ascii?Q?Zbzxr7ShbSo/tvCYmyVH1S9EU7jBcBYNXk3HZKwuLTsb6lM9VSxd4YDFUgA0?=
- =?us-ascii?Q?X1mUQFUujECS7xWFYQr1WnwzZtQlh9NqJsKIymrV1+iZXcjHmpDqbIH72kH/?=
- =?us-ascii?Q?FIiuB2D8ctJk+dlD+nZkLSe6zsvV9W6MpEsZpgX4RlVp7M7OiiyygoGfTGD4?=
- =?us-ascii?Q?YSJ3VlnfUcRGO4PUy9VH+nsNhQiTxv3qkkjHciYB7kw5iKsuJL00EPVyVe9U?=
- =?us-ascii?Q?mx7nV5Kyfn24nRnBG7Mdcdwx2haLysxaj/2bwgF5nSa87T4e+yQr6GRf41Gy?=
- =?us-ascii?Q?Rfl+nUe1GGud3IWrhE3ZsVNPz7gOSVFGuNJEZxbsVUggxPsxuqX7ToDvzDKj?=
- =?us-ascii?Q?RvGrRfWymUFk1bxvITYTpxLwlY+AdhFP8r5G/ExBo2YJp52VArTGsdML10nE?=
- =?us-ascii?Q?6ByN1AZZ+oKzrVjP4Kr7PevEc2OXXDxZZIEgZRDBJtWV4oGg/rXSsElYTWBS?=
- =?us-ascii?Q?bJ51BWqeC0fuNZDnRa6jXl0v49laxnEzCBEPQYBuwV6ptXdA1b0c+TqN8ptd?=
- =?us-ascii?Q?aVf/8AcGeGr4QOD0ygOE7lpsIUuz4B/EU/trg8yt/ScCxyq4Uw7e9WRaGxq0?=
- =?us-ascii?Q?7UU52ZMDqzJZ9jPNFuGAxtdgkbeH7a0xuVWKZOyD8dQt2InWFOGTHkwAGtIp?=
- =?us-ascii?Q?bIwx4uKryFPiQDub7OxdiCfeiFx10OcGEQQGaYbL2WadFb3WhfWxjwx6JwMx?=
- =?us-ascii?Q?+9swUZgRhKuF7dxdAEywMd24fRChv9oCP302uQQA1T1mgpEVKvQZdFoV8OqT?=
- =?us-ascii?Q?JoN2ufuXWJ2csS0EE+6HEJXmfU00mErZO5fEhfpR2FT3QbxC8w+uqC5YnZwi?=
- =?us-ascii?Q?x/kWGH24FJ+3NGAtQ0H3wbzQHmSpYS0SGNh9w87LeYrsZZ0riHjBtPas8VAs?=
- =?us-ascii?Q?mkkDDoOu70k3KsFtdOI9L0bKY0A3mpaj2QGNv488ajQc2Q7pZ7eRZe0ZV29l?=
- =?us-ascii?Q?VS5yGcBm5hLd1Ed1fbo5V2Dn/Rd1hF3SfUvQNcvwrWjxUSyLqTC/A4x1H7Fg?=
- =?us-ascii?Q?Z0ZxFgnNO5xBdWZXbGubXr2XkUKGmEAK+hJh6uufNa3Ud+C9AekdTy2WSr3g?=
- =?us-ascii?Q?mmwfE6mJmigQtRBo/JwpfmxwdHBQkDwVLAaMdd+vOx61jzCWQUH2qQp0Nt1i?=
- =?us-ascii?Q?F56aXN0KtzlsxXo6BNdN9AK6BgHvJSG83O7nnaoEMHqMxyk5asYqAnMDCsYy?=
- =?us-ascii?Q?ljRPnllFLq9ds24r7FKFaAH3gulDoNBnAAOXW/rUMlz3U02Ko+1v?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?vEnCLyrmLRRltm0JShwqaLnWxDI6JstSJ6oN3/hK7JWzEanK5pQK4k6PtSE0?=
+ =?us-ascii?Q?mS0sZPphblGSDzQbR6Z+oaIFjo9ZJL57kGG8wH4A3pltdr9zSEi50W3Lnxdi?=
+ =?us-ascii?Q?E6un4lJ0oZqiX5TFB/O8XlY8UvbnRDzzRPjVr0FZyP5/A+7x6ZTvcc9OU88h?=
+ =?us-ascii?Q?9fecytbOcWD5/VqbH09+R9cDUARWvXd7wILSsQPm1N0u/YiwoRg+yB6RaKjX?=
+ =?us-ascii?Q?uHOl5Zk8pxV4NDSqtMQLRz6VFzs2sE1GTIwzCdgzbsdkFEUx74+RFHUIyhFa?=
+ =?us-ascii?Q?CIhUOvp5Wt0EGOCyM7aYRWK41Mjqxm3bmNGXaMutbti3G1ynEWIa2lGT+RuV?=
+ =?us-ascii?Q?S8a6OvnC4IIGYgmPovD9gLVGfvWoAqpCD/RWxHZmnqfZyyLIWDnBjaee0Iu9?=
+ =?us-ascii?Q?h4i+Sd49Emvr+6cVyXx3Eob2JYSLxQEfza8OWMv2qaZBDjLrh9Y2+Go5aewZ?=
+ =?us-ascii?Q?GyRY1MFa4JMY6Ll0fDI79Jajvv9erXb4oaDB2uWcXpnz1mIVT+a0gLUHrooQ?=
+ =?us-ascii?Q?ksnTysd1s+FcvWttBcMZ1v8cHEipqW2sX0fThnraqoujLzVlHj6s/S97IUDW?=
+ =?us-ascii?Q?yuMY98unDhTHeYMIlUcZ97kgVm0GCbpYdkco5Euvzetb42xUQUk3f/Dz+bYJ?=
+ =?us-ascii?Q?P9HUUfP+5aT65SFd+az5gppYDybY3IQW0qsjBGOeGnuu0UbTHUEPVhaUBBBN?=
+ =?us-ascii?Q?Ww2x2BpKxDV7S7KbeAFASMpt6zpu5MZUuW0OIaTHUrBahgFrBAozOWtdOB5/?=
+ =?us-ascii?Q?ZKiYAZPygujRV5nSQWFUfc0T1FESnZXP+6RjHH/CQyLDzio0a+ERPC5nJpmX?=
+ =?us-ascii?Q?4tpnE3GohqWKdZPtog7fcK0i0jFZFs6kdII/Enyvdfx925FFbsht3J/F9dCY?=
+ =?us-ascii?Q?xDejvrCskNY4V6sxb8ncCWuH81weEiAtOPwFsEuWEDf4rqDYtBxKNBJrYLaH?=
+ =?us-ascii?Q?CenA05384Abg6LRNd8d7gulNTYIaPx/9tR0k+FXKtJto/TPBLoaodrjOcbts?=
+ =?us-ascii?Q?YaA8JYQCewL+nADUIDOncGethTUs/AKZiBVgh2H/MnHw1hLa4ZIC/JTJPJA2?=
+ =?us-ascii?Q?gByk0QzSTSU3kDV4D1HJJvhgZqM0Jub7vAjDsO7E4qZn3ec3N1q2h09n0fUF?=
+ =?us-ascii?Q?oJzmRkWVSJxZs2KfB0T1sZSuXhm4MMNbYV/JMfholqZstbM5xSwpsDijr2dD?=
+ =?us-ascii?Q?+LOB3f0UN2tKZPhTs0jg7CnGKh/nGZZ6OMYia5nkL+FntY0erE1TNfvMxpWg?=
+ =?us-ascii?Q?XeVTeCbGulFxZs3QUbV+Uc6qDGN39KYez2wj7EQYl6AKAZVCkENi1qPaoBmI?=
+ =?us-ascii?Q?JfcMJxXjsZR72feC0gDICaaqn2EujbtmHorE8r9X2M5tkNBWF+GKaX8FxvMm?=
+ =?us-ascii?Q?Hpgp4Ocq8ZFDUa1at5knZ72sjtFDsMMggrkKaly6OeYJGZQ9dGGA/21hbjua?=
+ =?us-ascii?Q?H7uTKXgu9rnveLO/5FleoY4f5jFHSlOpEH6xedoOPCYZfIaw0vUdExuWzg4i?=
+ =?us-ascii?Q?NieCUtuS4NDi0E+7R/MMMXMsEMuoRi0tqWz9AjKXAQ3ddy3BUE/h77gYe3KT?=
+ =?us-ascii?Q?NfJMuRQQTXvC7ydL19YY2LD/Bqfa4swimCzBaUsiW7J1qIzWlVpmtFiB8QyQ?=
+ =?us-ascii?Q?qVdpJYH2LpGzEzHmDCk/la7ZxRc4G21KugApvwuae5xNv1D13YdmE14g8iGX?=
+ =?us-ascii?Q?J80X+UoZwSPGB8W0VA3QKqyw+5IhXU/7SwpP9wuH0bkT+fbw2LbVilyagscy?=
+ =?us-ascii?Q?NiOqLAW9mRbk2Ul0x8hXEUg61TOn51JQWS+NYdd1R9MuqyL5ZRo3?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f749b648-f116-4dfa-a1ce-08df5baef6ae
+X-MS-Exchange-CrossTenant-Network-Message-Id: 494bedf9-e114-4874-ee92-08df5bb00943
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:58:33.3146
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:06:13.8908
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dQTvZ5lJbFoSp9oj/nAww4V9p4Tb1rbQNmAirdcKSy3nAtZDums5YnVstbLjsXf51kQzz1hv0RaBmbCOXZ8NkFLd0KocHvKr3yz6GxHfLLdx1NiX43Wp3ZQ1A5fxyQnw
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB10822
+X-MS-Exchange-CrossTenant-UserPrincipalName: ySpAK3DAggZzMoWvWYK0bZHjHpF95t3TmC1nxsfimarQFFU8z9s4BPFIM5uqZvKV9GBi4363QXSI4LQfkiZzeMmkvck0Jjbkpi5VZOKooIjM2eMZCk+yErtq3e1oGQTT
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB9556
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_115839_468926_8069FB26 
-X-CRM114-Status: GOOD (  15.91  )
+X-CRM114-CacheID: sfid-20261216_120618_373997_09631597 
+X-CRM114-Status: GOOD (  20.76  )
 X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -148,67 +148,84 @@ X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 02:54:53PM +0530, Manikandan Muralidharan wrote:
-> Introduce struct i3c_hci_drvdata to carry the per platform quirks and
-> the QUEUE_THLD_CTRL response buffer threshold in the match data, instead
-> of a bare quirk mask. Use it for the OF, ACPI and platform device ID
-> tables, and fall back to a default with the threshold set to 1 for
-> entries without match data.
+On Wed, Dec 16, 2026 at 02:54:54PM +0530, Manikandan Muralidharan wrote:
+> The SAMA7D65 I3C controller currently reuses the AMD OD/PP timing quirk,
+> which programs fixed register values tuned for the AMD core clock.
 >
-> hci->quirks is still kept as a separate field since HCI_QUIRK_RAW_CCC is
-> set at runtime from the extended capabilities.
+> Introduce hci_quirks_mchp.c with mchp_cfg_od_pp_timing(), which derives
+> the push-pull, open-drain, SDR1..SDR4 extended low count and bus free
+> timings from the gclk rate and the bus I3C/I2C SCL rates, and gate it
+> with a new HCI_QUIRK_MCHP_OD_PP_TIMING quirk.
 >
-> No functional change.
+> The bus free time is the open-drain low period on a pure bus, and the
+> I2C bus free time (tBUF) of the configured I2C mode on a mixed bus. The
+> timing of transfers to legacy I2C devices is not configured yet, so the
+> SCL timings target a pure I3C bus.
+>
+> The timings are programmed from bus_init(), once the SCL rates are
+> known and before the PIO init, and from i3c_hci_reset_and_init() so
+> that they are restored whenever the controller is reset.
 >
 > Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
 > ---
-...
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
-> index 6a5b1f9875e1..177918631fbf 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/hci.h
-> +++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
-> @@ -77,6 +77,7 @@ struct i3c_hci {
->  	u8 version_minor;
->  	u8 revision;
->  	u8 dyn_addr;
-> +	u8 resp_buf_thld;
+>  drivers/i3c/master/mipi-i3c-hci/Makefile      |   2 +-
+>  drivers/i3c/master/mipi-i3c-hci/core.c        |  21 ++-
+>  drivers/i3c/master/mipi-i3c-hci/hci.h         |   4 +
+>  .../i3c/master/mipi-i3c-hci/hci_quirks_mchp.c | 153 ++++++++++++++++++
+>  4 files changed, 176 insertions(+), 4 deletions(-)
+>  create mode 100644 drivers/i3c/master/mipi-i3c-hci/hci_quirks_mchp.c
+>
+> diff --git a/drivers/i3c/master/mipi-i3c-hci/Makefile b/drivers/i3c/master/mipi-i3c-hci/Makefile
+> index e3d3ef757035..8139d3a049c0 100644
+> --- a/drivers/i3c/master/mipi-i3c-hci/Makefile
+> +++ b/drivers/i3c/master/mipi-i3c-hci/Makefile
+> @@ -4,5 +4,5 @@ obj-$(CONFIG_MIPI_I3C_HCI)		+= mipi-i3c-hci.o
+>  mipi-i3c-hci-y				:= core.o ext_caps.o pio.o dma.o \
+>  					   cmd_v1.o cmd_v2.o \
+>  					   dat_v1.o dct_v1.o \
+> -					   hci_quirks.o
+> +					   hci_quirks.o hci_quirks_mchp.o
+>  obj-$(CONFIG_MIPI_I3C_HCI_PCI)		+= mipi-i3c-hci-pci.o
+> diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
+> index a6da3e283f6d..9c8e45d220e2 100644
+> --- a/drivers/i3c/master/mipi-i3c-hci/core.c
+> +++ b/drivers/i3c/master/mipi-i3c-hci/core.c
+> @@ -175,6 +175,13 @@ static int i3c_hci_bus_init(struct i3c_master_controller *m)
+>  	if (!hci->ibi_devs)
+>  		return -ENOMEM;
+>
+> +	/* Configure OD and PP timings from the gclk rate for Microchip platforms */
+> +	if (hci->quirks & HCI_QUIRK_MCHP_OD_PP_TIMING) {
+> +		ret = mchp_cfg_od_pp_timing(hci);
 
-save i3c_hci_drvdata pointer, in case need more drvdata information.
+Direct add callback cfg_od_pp_timing() in drvdata.
+
+	ret = hci->drvdata->cfg_od_pp_timing ? hci->drvdata->cfg_od_pp_timing(hci): 0);
+	if (ret)
+		return ret;
+
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	ret = hci->io->init(hci);
+>  	if (ret)
+>  		return ret;
+...
+> @@ -1257,10 +1267,15 @@ static int i3c_hci_probe(struct platform_device *pdev)
+>  	hci->quirks = drvdata->quirks;
+>  	hci->resp_buf_thld = drvdata->resp_buf_thld;
+>
+> -	ret = devm_clk_bulk_get_all_enabled(&pdev->dev, &clks);
+> +	ret = devm_clk_bulk_get_all_enabled(&pdev->dev, &hci->clks);
+>  	if (ret < 0)
+>  		return dev_err_probe(&pdev->dev, ret,
+>  				     "Failed to get clocks\n");
+> +	hci->num_clks = ret;
+
+Use prepare patch to do this move clks -> hci->clks
 
 Frank
-
->  	u32 vendor_mipi_id;
->  	u32 vendor_version_id;
->  	u32 vendor_product_id;
-> @@ -168,6 +169,12 @@ struct i3c_hci_dev_data {
->  	void *ibi_data;
->  };
->
-> +/* Per compatible match data */
-> +struct i3c_hci_drvdata {
-> +	u32 quirks;		/* initial value of i3c_hci.quirks */
-> +	u8 resp_buf_thld;	/* QUEUE_THLD_CTRL.RESP_BUF_THLD set by the PIO init */
-> +};
-> +
->  /* list of quirks */
->  #define HCI_QUIRK_RAW_CCC	BIT(1)	/* CCC framing must be explicit */
->  #define HCI_QUIRK_PIO_MODE	BIT(2)  /* Set PIO mode for AMD platforms */
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
-> index 439578a6eb54..c0452883acc1 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/pio.c
-> +++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
-> @@ -194,7 +194,7 @@ static void __hci_pio_init(struct i3c_hci *hci, u32 *size_val_ptr)
->  	pio->max_ibi_thresh = clamp_val(ibi_val/2, 1, 63);
->  	val = FIELD_PREP(QUEUE_IBI_STATUS_THLD, 1) |
->  	      FIELD_PREP(QUEUE_IBI_DATA_THLD, pio->max_ibi_thresh) |
-> -	      FIELD_PREP(QUEUE_RESP_BUF_THLD, 1) |
-> +	      FIELD_PREP(QUEUE_RESP_BUF_THLD, hci->resp_buf_thld) |
->  	      FIELD_PREP(QUEUE_CMD_EMPTY_BUF_THLD, 1);
->  	pio_reg_write(QUEUE_THLD_CTRL, val);
->  	pio->reg_queue_thresh = val;
-> --
-> 2.43.0
->
 
 -- 
 linux-i3c mailing list
