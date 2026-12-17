@@ -2,239 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3132606A338
-	for <linux-i3c@archiver.kernel.org>; Thu, 17 Dec 2026 10:05:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064C1606A32E
+	for <linux-i3c@archiver.kernel.org>; Thu, 17 Dec 2026 11:48:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=irsD27Nj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Q9Zm5A49;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=OtFS8Bba;
-	dkim=neutral header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=O3tmiUsZ;
-	dkim=neutral header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=qlm1iQL4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EoJDOCTM;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lspwGCl4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:CC
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=T2eQwZVuAFmgScq6Cxu1g26MZ/9bCBksZwqcdkevzvw=; b=irsD27NjLtfeI+ixAfz/V/5vp8
-	gF6JRFtDWoBLUd2DOdbbNKvkufHi0m75niFGLT3JzX65wqUGIA/bv2TOzM/CTtdwmxvulN0MxdivS
-	rG9ZfmfKDMexasLeumjg0ThwaNV3CVqaTNfy8Kbsv6uBAsZP+MYUxZM00++sa9MANYyCUplFtpQeY
-	nI3fW4ohD+X6U/xiK03/hd8fmUrQHANgr3tOALfIPNTwVngrFBAoPHSzrVpagRoAlaVgp8vYP9INY
-	mDrO2hB/lrHfSE+1A2cDqauix9kVC6urkzINDL66+ek4u3SEFyb1NR/D6B53C+r35CQb3dai10riO
-	zt8KHjAA==;
+	bh=7rTgKCbvYmqfQx9AdaNz6JYS4BISO3lrk+fkknGc9Q4=; b=EoJDOCTMn6cmyV1WfL6/6/k+Vq
+	yIpwVR4/4fkEe51SgEQej27I8pAnZ+66xRuFIz8rBPDOan6uLzWTq6XZJLkbiD2fPCefqDqLJGSPc
+	5RXPsKGtxo+2U+J8hUH7Vk3jGEXjCyGnEByXsmzwtiFLbMm3lhjdSh2BSI2TvcpReAxcEH10psY84
+	bdSEw9iDi7DCtqQFQf+k/UJw3GNK9vvayk8CloIFw0zSbRYCikRn0T8aLETpLcK9tYiGpHnfbZ9Q1
+	UCNEnbENMIzxGQSe404AJd2eKjakHOUulKrHgoYe54N3njwZwmGCBk7xHXhMmmOOmWLhe+8ChliCs
+	tQj5EN3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8Mj-0000000GNAD-1dhl;
-	Thu, 17 Dec 2026 10:05:38 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xe9yT-0000000GeDM-3CQ4;
+	Thu, 17 Dec 2026 11:48:41 +0000
+Received: from mail-westus2azlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c005::5] helo=CO1PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8MS-0000000GN4v-3fQF
-	for linux-i3c@bombadil.infradead.org;
-	Thu, 17 Dec 2026 10:05:21 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=MIME-Version:Content-Transfer-Encoding
-	:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=g3iYHc/cGw68Rf8EXw4n0VrOiJgfRXkvmY9aIAH0ek8=; b=Q9Zm5A49GoYZ/XgSHs8V5i6HMu
-	gKf/g9tkyCW6xkxlj7PBj01oc5/0qwUrsrLYGRUOGPk2+WmD4LbqommzSmM9+aIMluMlzoCOhvUfH
-	PIlEWDcmXQEbnHeRZDQaXo15A4lVc57kURV2ov6ttOR2ypJS9Vzj0B3JOx2LUsopmrM8BG6AD0SXt
-	lLg96tKLPcMieMGwoYuf09awnNIzQuufFMC9kMmE3m9wLQ6YUGR/g2FDrmFiJ0SZw/zKgLZk58SNV
-	8DOl/tNpPLyEeHFe5w/EjDFIWF9EBw4KmT+50WzX3vB+vmsoam58fikPWQGCyMpMcnXTceGTBQ1QX
-	/+Jdcitg==;
-Received: from mx0a-00230701.pphosted.com ([148.163.156.19])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8MH-00000007ULy-0p7A
+	id 1xe9yQ-0000000GeCX-3cji
 	for linux-i3c@lists.infradead.org;
-	Thu, 17 Dec 2026 10:05:17 +0000
-Received: from pps.filterd (m0297266.ppops.net [127.0.0.1])
-	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7dNgl198726;
-	Thu, 17 Dec 2026 02:04:56 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pfptdkimsnps;
-	 bh=g3iYHc/cGw68Rf8EXw4n0VrOiJgfRXkvmY9aIAH0ek8=; b=OtFS8Bba2D+k
-	k/5nfhgRytpvWKGJ8YNxR11PN7V38Cur/5pcI5JJR/eMH25/ld/QRVDwOwLUg864
-	B+aOLxks+GoPIvjcasUvkVoiR9kDp9mJu28Cq5O6vxepqoVzcEDAEVcAFS8kVXMT
-	IiEV4SCH2Z1XJ23Wcs61CrI0HTkmecE8ivL1RGy1RlOdc8dA1Psz8+1cU/OPAxFr
-	VtTQXvluBtjSK1eLp0N2ScRGqQWo8sNxNtcGWgVrB/Kz9QHYFT7BZabdIFHKpug7
-	/NjC/uMxiORqG+GMfFTssNbwlaxQOr18IaLFfLit9MbVXQlwuUOjiYHDf6/dyUfU
-	qCU/Ct9/Ew==
-Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
-	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jkynjmur1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 02:04:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
-	t=1797501895; bh=g3iYHc/cGw68Rf8EXw4n0VrOiJgfRXkvmY9aIAH0ek8=;
-	h=From:To:CC:Subject:Date:References:In-Reply-To:From;
-	b=O3tmiUsZHyKxxotJctFJ5tZGZPAXXHI7x/VKibDXO3WLzg3CpkaYMoaTFnRWno1tu
-	 gVuEn7tGiNHRReffhva1ZwaOU8tRin8MFwMhJr44tnj1gzPPsxhc8XJCqZ6DETFnLd
-	 kRx/A4NF2Raf0ScVfrMjaHnISgpskV+Frhn7Lgd7QqmyPR1Zbsu7CyGbxeiH+qdm77
-	 ZDd8z1autWvN7uaEtwIgUNEwhwQzkdcWQpur25XzBGnnJL0Tk1wfOFPTcQUqv9wTyp
-	 wbsT1nKfTs1eSsIaTH4l4J+fRnlrBqwGPEjq/+/iXWtbjc3BE+Pm2UuD67JV4OwHpa
-	 WRLpyguKME8VA==
-Received: from mailhost.synopsys.com (us03-mailhost2.synopsys.com [10.4.17.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
-	 client-signature RSA-PSS (2048 bits))
-	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
-	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 9126A4045D;
-	Thu, 17 Dec 2026 10:04:54 +0000 (UTC)
-Received: from o365relay-in.synopsys.com (us03-o365relay1.synopsys.com [10.4.161.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
-	 client-signature RSA-PSS (2048 bits))
-	(Client CN "o365relay-in.synopsys.com", Issuer "Sectigo Public Server Authentication CA OV R36" (not verified))
-	by mailhost.synopsys.com (Postfix) with ESMTPS id 1C38AA0077;
-	Thu, 17 Dec 2026 10:04:54 +0000 (UTC)
-Authentication-Results: o365relay-in.synopsys.com; dmarc=pass (p=reject dis=none) header.from=synopsys.com
-Authentication-Results: o365relay-in.synopsys.com; spf=pass smtp.mailfrom=synopsys.com
-Authentication-Results: o365relay-in.synopsys.com;
-	dkim=pass (1024-bit key; unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=qlm1iQL4;
-	dkim-atps=neutral
-Received: from DS2PR08CU001.outbound.protection.outlook.com (mail-ds2pr08cu00101.outbound.protection.outlook.com [40.93.13.73])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-384) server-signature RSA-PSS (2048 bits) server-digest SHA256
-	 client-signature RSA-PSS (2048 bits) client-digest SHA256)
-	(Client CN "mail.protection.outlook.com", Issuer "DigiCert SHA2 Secure Server CA" (not verified))
-	by o365relay-in.synopsys.com (Postfix) with ESMTPS id 0DABC40117;
-	Thu, 17 Dec 2026 10:04:53 +0000 (UTC)
+	Thu, 17 Dec 2026 11:48:40 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KO7tfc2KlhrdWC43OFsROZ3FZUFB9uXX6nXacWJPE6JpIJ4euolrfM6mZ9k77rBBbbEaCrlw9XZqZmxARDxC02N3KjAnUq2iJU2X9oQ3M9tD9Bho7tE6rWDO4h3bSeHDEcIUrIrjf2ohGQcaPohV/oWs2KNruFB4JZeuiyt9CAwVm004lnlTd7JhOVX/KD9SryN0ky1XyR1niZYVAnPyfMSdkIFgzbJVKfTaaTPdGZL7w+f+bE4qSspUp233S4m8+5rIVPHCWuvox3sZOY/kYnGiMYuFds86/wUAZ3AUccROrFhgX8typNiwwk2SOXDoMPKBUyiC5EGXDOwUSQqATA==
+ b=kDf2gqGsSoWgYos6Q1rHQ91k3wRawda+yhu6nG6WDpkfL4bQ2J6w1WmAZf5KxhufTv06wit0Pc6YRmZHDU37zBmYcOkfHCHNOEhMc8XOsi71TzWZqAXhVQK9/hHO9N9/KV6croNMUdJ3Jo661XMbmixc7dveilmpTtB2ca0rwgstaTZWbF8fjEpHPnJTtSsuSleI/Nk2hb6GxTB6nQIpj549+C1MCeQCtQFbsJwsuoEJv7FnwxhqZrKXJaO406DWCmYSm5QGPxH+QtAloY+JIO1dRpDo8lz30uGESek8nBBSE8rpkvyuFgQSkrQVm4NZLGRS8sD2ZGZzSciKonuqzQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=g3iYHc/cGw68Rf8EXw4n0VrOiJgfRXkvmY9aIAH0ek8=;
- b=NFcTZYKHiod5wKfVllM1ictjNC/DuQSBPJymdQnHfEk7n1egL8ZK83AtTKUeN65HDuegs2/DWDZL/AGv6ec9msLBxjAApIng1gFIiDGbT0nNwjyQWqjkWAKVLIs86g3FC8KTyhyv1PdPXW58r/5aDNNZn/4wglLS0v4l9ov/CLye5mG4HlpqFSaktL8D2Y7UU/+JMcKm4gGKuKQia5E36MD2Psx3sKpdGvI1BTy6+dgDdE0SNhSgoZBce+qkUYnG5o09P+3MHhiqUtcKR1sUXcJzgiFHwIPZZXk9Oq6DZv9ydN9LIjgi1/Izs9IWUn3g/99yhfX21wcE5RYeFssDPQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=synopsys.com; dmarc=pass action=none header.from=synopsys.com;
- dkim=pass header.d=synopsys.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com;
- s=selector1;
+ bh=VkYQULVRPzF5b7/3O1lI1HUzxhLjHe4sZ21bUPgRId8=;
+ b=swOjc7l2Syeb87M8JfPCj8JbbSZp9UEjVSG452CoWt5V3XyKS42zWkWJX4CUL3bAvcdcHPLQZbbDrCRJZe31dXOe/UCGVMvC7otfNVM6JyRuq4fMVxvxuTvWIjCjtgubuchTl2SNYWpgj6Rfe1/VCIY4wyHSrap5p0FwsAl61ESON1D3+bgG/AxUkgxrbmPOv9Cls2Uk4NS0Kb/D5Y0Oa9IXLvc5tBUHsGuQAGlwavViuinMYhPxj7qsm6K/QUn+EiEDbmyElGCmVACn0RbQB4UJPFkI/zUHHgF/LZl8JlhrINhKZmlykFaSP+AocEPQ4ute5U3sTbd5vNoLrYging==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=bootlin.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=g3iYHc/cGw68Rf8EXw4n0VrOiJgfRXkvmY9aIAH0ek8=;
- b=qlm1iQL48YaAtNo3PCp9EWK3JmK9gR0iF9RLBx9yb7qnXb/CY//60CekBFO6OU+61p9Ad1Tm0RYtsEy4jc8cgTf6KWt35Gf931CGdYMwvOHnjGF/2oCynJ50jElp4UUeN/ksjcfoKUBYyUTah+YDcVqu/r2t1zq3M2LaWDzAviI=
-Received: from DM6PR12MB4074.namprd12.prod.outlook.com (2603:10b6:5:218::11)
- by PH7PR12MB6393.namprd12.prod.outlook.com (2603:10b6:510:1ff::15) with
+ bh=VkYQULVRPzF5b7/3O1lI1HUzxhLjHe4sZ21bUPgRId8=;
+ b=lspwGCl4OictPCQl7xGp6R1N3nY4Djhsp5nWIioz0lfkHKr7plcC8oyF2FQY+gdzxAQhbxn5lz9td9d1ncehPb42mO3Q/Q8KP9jlo1uOG/GleSUDuqsW22SYcooqudZE7tXk6XI1sLyBjIMZ0D9EkZReTP9oTUi+0ejGNjn6o7M=
+Received: from IA0P222CA0017.NAMP222.PROD.OUTLOOK.COM (2603:10b6:208:416::28)
+ by CHXPR12MB999246.namprd12.prod.outlook.com (2603:10b6:610:2fc::15) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Thu, 17 Dec
- 2026 10:04:47 +0000
-Received: from DM6PR12MB4074.namprd12.prod.outlook.com
- ([fe80::78e1:d71c:6c9e:382c]) by DM6PR12MB4074.namprd12.prod.outlook.com
- ([fe80::78e1:d71c:6c9e:382c%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 10:04:47 +0000
-X-SNPS-Relay: synopsys.com
-From: Dineshkumar Parameswaran <Dineshkumar.Parameswaran@synopsys.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-CC: "alexandre.belloni@bootlin.com" <alexandre.belloni@bootlin.com>,
-        Frank Li <frank.li@nxp.com>,
-        "linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-        Jose Abreu <Jose.Abreu@synopsys.com>,
-        Nelson Costa <Nelson.Costa@synopsys.com>
-Subject: RE: [PATCH v4] i3c: master: dw-i3c-master: Add HDR-DDR support to
- Designware Controller.
-Thread-Topic: [PATCH v4] i3c: master: dw-i3c-master: Add HDR-DDR support to
- Designware Controller.
-Thread-Index: AQHdfW2ONPlDr4UNRkWe8FmNfEoMZLdS/HxAgAIN0YCADBUPMA==
-Date: Thu, 17 Dec 2026 10:04:47 +0000
-Message-ID: <DM6PR12MB4074FD7354D09B76454E1852BD5D2@DM6PR12MB4074.namprd12.prod.outlook.com>
-References: <20261126061502.4771-1-parame@synopsys.com>
- <DM6PR12MB4074EF42DA3C0755AC47E594BD562@DM6PR12MB4074.namprd12.prod.outlook.com>
- <axmPhxRT4jpOkvC5@lizhi-Precision-Tower-5810>
-In-Reply-To: <axmPhxRT4jpOkvC5@lizhi-Precision-Tower-5810>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=synopsys.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM6PR12MB4074:EE_|PH7PR12MB6393:EE_
-x-ms-office365-filtering-correlation-id: 5f364ee0-e3c0-44aa-cd1f-08df5c252e96
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|4143699003|56012099006|11063799006|38070700021|22082099003|18002099003|261026121527099003|10067099003;
-x-microsoft-antispam-message-info: a/zFScoPXDOHrguyGU4ketxmyD8YaMI1/Fv+v1mPyIXnUFWMi73/j1gJK8wJdqmy43Fmw6VOKk/qA2D3htVHLj6CdJbSixBFknv5yMaxvVSUhH2FDMmKa2xxGq8F1QOKQoAhqC11AQbEpiJDVobarHeBvCS+5TejMI7vjrZriHRZmoFrJtwY/Lk0/QLf5iQDloDQTx0T/tF0WGDfZR30AZYAUmY56FAg8Hic6FVkY17L3vgF6LwqXxn52cOOY9tT+q9RgRBCV5oTMnx5xMy+jOA2/EkAscGVTs4DeAwkcVw9AqnVpRjULqJswkMXSwsAknsCyag8p8mAzv9pMmuf/FyUE/j6zzrc9KnRNBRmHeexWe2olJxafz5kxmqotUxikldUauqm9tFziQO09Ae+GwVK7KJXSumNsCIXAE7KG/7nVQt/H8AVLsEaX3vZjS62jw1qSTe9ti4xNMAmoC9Ac/tni9W8L4BnagUOOcYb7Os/X5vXLhsEj3sFD+8vibff0k8qGsocOdBjkLp76iokrsBLX84Hfqk9OadLDozFCMkVzdGjFKB6x+3QziXZKxtJWfODEcufZ+PTBGl3iqvjgewsyf+nt4+TtOqFiqBpdmu770bkavfJDDOC8blQHdgf8q1mpL6KZ3JDoXr4525pmTYzLktnxl1JOdJ/HzzwhDuaEB1aOCO9xLw8t5E9OuRvrPjuJSDSak5HSastUgeCQo8wQF2qfJI+TEHIreVM5Os=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR12MB4074.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(4143699003)(56012099006)(11063799006)(38070700021)(22082099003)(18002099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?bmW/fX7RXZCJKqoZlb+VHGiFvrykGg2KqEOxG8kYdkaiarPZ3G3ZqPQQhKZy?=
- =?us-ascii?Q?IyId15wy4cq2Pl+vfACrZrpMhlnpZhyJkKP2bXxk0dKuZq3SwFYehdxoIVnY?=
- =?us-ascii?Q?lKbfPmp73dfp8w/yCv0rM1sy27AIS9AngVMYzgMbfuw+rJ1GxafUiYijrdb6?=
- =?us-ascii?Q?L30tfBAKQRyZa9TjzZGo/J2YgVN8zm7Qt/yNVsGW7jHMyHbnsZ99NKr9e4y3?=
- =?us-ascii?Q?6f9XP2a6nfg2EVgkKFTH/MXjMRPs7piKaVAapBo45DoeN6FjsKAs68Ctmue2?=
- =?us-ascii?Q?51MY9kqQo9QpiKECiSMP1swpP4V1ofOmyjyjZCpNVgoQkSU2WefvFfTMJlDT?=
- =?us-ascii?Q?WX+NTR5c93knx4H0qFgb5wsZ3uxUTTS+3+cXFHQMxoAPYXQRNW77sbv1nGwZ?=
- =?us-ascii?Q?XlyOxji/efQFgsFAkxsjaLs00RXIc4NxDqzXghOg0WeEkb8TtW7DX8bClVlY?=
- =?us-ascii?Q?F8YrpMmQHLGGvgFx1x+fz93ske+v9KYXnBpJVnFJwcNt9+BRlAXoHJLTVnPQ?=
- =?us-ascii?Q?hAEPQwY2MJsVIHLCFA20zeGFum7s9C0iG7COWbbRDXKi1oaE0h4W0ovIkD1v?=
- =?us-ascii?Q?Lqov5P9Y34B6NXp6sEuqAw/S8opcknS5+n2D0sSFDknC5RNqOLFo9QbwhvXb?=
- =?us-ascii?Q?WQeMSoE5qfON2s01bNhYp6HAKNTxKyzJo/Af1xy3OSW7Xm47/8ySc7DK85eD?=
- =?us-ascii?Q?JKgHuaGlbUzwAvhjRXkxTi2ukBBib8bhBJEp9B2ilCg7Wz2oCdScZVP/DfzM?=
- =?us-ascii?Q?7oGvCMN/X1MCUsNx8qnSmkMCAH+cDPwBITcVnv3j2ulQmlHzteucDP4tVDAg?=
- =?us-ascii?Q?GrdtBFFyOrdBIcxzpmj8WjyKEeed/wdxCesypu+kF/20YHr5H5D6f+GKCHmS?=
- =?us-ascii?Q?FBACNiSbgviLtrN0398Qabqr+TtaN8J8PANjJcYXzQyF8EkyhDdesxt81GmV?=
- =?us-ascii?Q?rueItDvWEiY1QdR11l/CpnNwQxUZhIKiLhI3bcHzuwcrbL/EzIKub6sP4vG5?=
- =?us-ascii?Q?0z7GGDZ1mVOoUwl9YJZrz2KhPxERMuvKmR+NrWTXSuQN4ZzHctOxT3J3uXco?=
- =?us-ascii?Q?8O8CUBDD9wItHP/naX7JQpgxswix7aKyzuYzXDdtOd03znfFztbJmYjGUlnI?=
- =?us-ascii?Q?+KktlibVPtqexa3ntmahuzRwTEz3lHZmf3IU6frtFhFtvC2v0eDD+SI2Wq7t?=
- =?us-ascii?Q?trZN93cw2ZdtwFi5SOsImtCertXLzymSstvTtikPalALllqLra8X5mHq0HnL?=
- =?us-ascii?Q?5iHPT4wd+/VDK0/K9CJw2PgfpqUQ/9WeLkX8oaOfjfxmcNuQATl1PdD+BkuH?=
- =?us-ascii?Q?2BvacUvWZWJXpAr1rf5qUisuJECCPH3Q7mA1ru/CSFACitzt/QWtWJYOg1P0?=
- =?us-ascii?Q?p/EgLSZS1bICF2QbYcmLRhplY74jhI+HqnWnchM9/yBCB39JEBBrJwZKvxjL?=
- =?us-ascii?Q?lVpgDiF99Cf/+XcpNsj7AgTE+r6WcjjCLblVE4+KxZyM36oXUy+7gzA8NFQ/?=
- =?us-ascii?Q?sJX77ZQrhYS1vloEl/v2Q/97zHOcir+oHdRb+4/TYCBW44HuOpXXDwBPwfAd?=
- =?us-ascii?Q?3TeUyngzmQc3u+OHQkimT8S5MVCCFWN3OOVUwd4ejEZjpjtr6FWQU+F2t+jf?=
- =?us-ascii?Q?eM/j3ttdUqucQE6zFcxDvjNqcJxbAc6Ke2oA+/l5RYSuA4LStP9rOeux/XdI?=
- =?us-ascii?Q?6IS/YgdcXAqzhf3JWvQtaCfy1UiWJmaCoopealagQfsS94Bh?=
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 11:48:30 +0000
+Received: from BN2PEPF0000A88F.namprd04.prod.outlook.com
+ (2603:10b6:208:416:cafe::1b) by IA0P222CA0017.outlook.office365.com
+ (2603:10b6:208:416::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 11:48:29 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ BN2PEPF0000A88F.mail.protection.outlook.com (10.167.248.181) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 11:48:29 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
+ 2026 05:48:28 -0600
+Received: from xhdshubhraj40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 17 Dec 2026 05:48:26 -0600
+From: Shubham Patil <shubhamsanjay.patil@amd.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
+	<Frank.Li@nxp.com>
+CC: <linux-i3c@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<michal.simek@amd.com>, <git@amd.com>, Shubham Patil
+	<shubhamsanjay.patil@amd.com>
+Subject: [PATCH v6 0/2] i3c: master: amd: Add IBI and hot-join support
+Date: Thu, 17 Dec 2026 17:18:16 +0530
+Message-ID: <20261217114818.3323126-1-shubhamsanjay.patil@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Cx1Zcb5k8wNuDtVqWS8LSZ054KC/IVzdL54hbXHlplRLeQn1+Wq6nCrntsq9qGL6KUB2Ksbee+5/i4rgho+AIBFSGZHBlvoHqvPzuv6OVFIcqLZfBxs6PRI6txjl63VH98gljDMbCgM1NVwmpCmJqrQGjzcOa3oSJUW+LJxuHF8g9CAnQ0d01CEnv2QnYUmfT59qieau0qANf74kYgnAMWVbBUL6vP1GMucmDZjgAyNEuK/Ag+ESbVc4B57MGLqpR7fZAwNRGVG/BcGl2zxOacuhNJvMIQYFMsDptGgj6p4PwJojaMK/1jWY4u0jeosLLHKo4jMmARZMVYY1+o7m1g==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: UQkmZScmNNmgBYykUukJJ5OkjNeO5TgThhcR+U+u0WQEbTaA8KINIIE+IZ8HS7L80yLRXmQW8aO4n2RWcwOioytoXUo9HjnFqiqiFr28jG4tqIlDxNctg2vrJFUYTk0wAUxLCuxwN4MDOuzmPaMDnN3tSfLEQ9culzLlfqRG+P1KlxHgoSy+8LtyJHJnsDAFTjiFhH5Oq02pZ5CP036Wq7eVXndNp9Vw5sdfOUxa/oePH/hFkSKiMeQgNLKLJIRouWty7OVTGkpEQMGMgvFBQwcyj2yN/7frZoDoOH/p3gMuCrJgorUyIqG5InY+ppzTWsZjzwVMhdPGcFxdQ5jlL0XC56rRjLMZKdLha6NycBd8QsSyAyckILGu8Vi+6tB53AXZ3moPJ/bV6pNlpgdtIus59Q7AAOeT2JHxLD7KbPgGquElrQ6sMZ3J44adQgYWH5m8yrOYgM9sFCvrUGO6gDaQ2hf7cbUkXHANGKU8HnO2gdl1x+d8zq8wnoFYl+EuLTai0tAbI4xABsK+472w6+EhMLi4I8g/+Mjep3YXzTV+ltbDgLd7xk0hnO4cAJU/zwSawD42QyJ6/ndsEI2DhYinAXsw3dmautcmgolvFIPqNNEqV4ZFi9ATvgNludByCTOgbzoh8mrWDW12CFio+w==
-X-OriginatorOrg: synopsys.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM6PR12MB4074.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5f364ee0-e3c0-44aa-cd1f-08df5c252e96
-X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 10:04:47.4477
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN2PEPF0000A88F:EE_|CHXPR12MB999246:EE_
+X-MS-Office365-Filtering-Correlation-Id: 51cee452-45b8-4221-0196-08df5c33ab47
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|36860700016|23010399003|82310400026|376014|18002099003|10067099003|261022105027099003|261021121427099003|261021123027099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261009223027099003|261009221227099003|6133799003|56012099006|5023799004|11063799006|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info: CU9GdU4wG4/ZNkrQrNKQwJscmruCowCbp0sRun5deT1/xHW+L5bbP3UEVxbAm3yR6Q5LXjYG/3LVstzwWGUAIBWG3fx+zx3pNBPc4OA6cJ0OzAlbC8hkmD4lmEFrv13oOvWOCbkNhkpJAB4FYUUHkdQVJMfndGhsHZkywXNStik3n5ppuXJh9iMnF/Esih5NFVyr3k251t6qbSOn3Sg5tXVQQ4OmrYTJnlhGubVT7b+hJKmEHojqqfa+JHwk9N35dX8LjpPqBF3bIrVDelSSGwmtsyVcfr9v952K6xoMZ/HmA0oAKnCABrWPRnOmyDKKuBca2pnPUO+U7RXpZdnBp5R2e2u7jOjyN2btS36cFSxu83yjkC2fFYH1yEFm1//+9yH2enCeHRF+qN209VSs+h1qM1KtFjlHmo1gF76Rop1vrvfEd2Sk942k6GGbGQ3mje88Ea59GfByFqdx7+KLkvYq3/n8ZID45OsXwK68bC37YS9gPZAAAMBn4N5sV1iQ71tNSyj6P+vyS0IY+x5HdkPHpX0vSJpOLvxDHKnorftV0r8NiLQRJoz/5bmy/AxVE6UP17KFd/Xgr9yzwxP8X2sMVkR97kZehFNd86nJjWry74RpQ+zstA1/L54oI3Nk84Hnh6X11aHeLfBNqJFFkw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(23010399003)(82310400026)(376014)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261009223027099003)(261009221227099003)(6133799003)(56012099006)(5023799004)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: gu4cGr9gwmj5rp1LCyZxFx+jJB5wBTCkcBQkCW1RVz9uJe1m+4E/OhddZWPPtPDpcXgkKN5QOkSNDL3P/nB5bqgL+KkvlhuWjG/MEqJD1fqakXdx4P6al9nm6T2jcfSfYEGIvWycgN1xQ9zVw791Q97imLc7HK0Ssa3vMKNwltuAZkPQvi6pDRCD+Yp3783iqZ50MqfghB2/FqgVn3MwY/zwhydgk/5V1Nty2q3US4MmWTtwjgUW514gjG0rmxvlSOoazHpdR3+QYZFTjiF8Ai2SrbbVVkxiU7q6hc1hzlou7p3GaGGaAOjA5Hgknq5RbSYwyd3ZHEpw661DJWYOxrCihcheHJOEJpuIyyjn/u5dQHwXKlH23Z4yvs8r5+tG9zCeFXgaceRkYDG06vcyKU9iwgbqKVfOrV/McODo3KxuqAwVZl9Li+llskQXUI3O
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:48:29.6111
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: c33c9f88-1eb7-4099-9700-16013fd9e8aa
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: h/m0tSNoERiC/PSG5Ox3XjlplkKLEwJ+7dFtTZXR5wqRMoay3TdC/ykeUzM+C/k6PywFcOe25AFeClBdlTQ4xQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6393
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MCBTYWx0ZWRfX+a1rdawQhZuD
- gjEAtAHqv6Rje7R3GctKkFxePTURgY4ocE7lvSIYFFx9ofVCDqdsWhcSs5kolsi1HgTv8u6xG9W
- uYZ9pUVjWfYI7MBNsnm6tgcIMiHXZS8=
-X-Authority-Analysis: v=2.4 cv=LMfz05W9 c=1 sm=1 tr=0 ts=6b23b3c7 cx=c_pps
- a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22 a=Wo6YDfOMAEstGd-0DxeT:22
- a=eK4X18IAsnGm37J4ddoA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: rzxduGibms8y2Gkf3UBoxPhu0ytyGvBV
-X-Proofpoint-ORIG-GUID: rzxduGibms8y2Gkf3UBoxPhu0ytyGvBV
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MCBTYWx0ZWRfX8lqu8r5Ecd+e
- Lee7ScIQjIM13/ZwmFDPbo6VILXJG9PK8cncQIMJzcjS6HQfSM+ONVCPv9sn6xyGz1YzNqGLEo6
- J4HpOe/BILXnLawGXHVXOcY3xQQLpNf6rmbg5ByxFaKFR0HkXx0Zi7t9JLysPq7C0p1/2PO35G8
- Gegmfi8x5be9fWj9t3M6zulV7FPsIaKJTBbf0bcxI/bRdbXcebYmcycX+uYh+TLeXmG4xZqNFa7
- Tsa3eot995QRd189/3prWyFuj6/rJOt6GqMMMk63MH2z6+VPB/3NclLNca/Hw9sPGzC4NpGmaSy
- KRB6m9SlMWnF7vS3WtAefLNAXAX6kDtOlMLjUVEgwLB2ULJlnyL0cGF9rpBaOKBTfjcW3oluIXl
- C6dnvCn3ICCU1TrGMYiun5lqeNW8xXeL20+eYStfiFtho4ZiS8WCdd61C8L8DkyE530E1CJ2OIv
- Y62r20ynv3UQcDIu8ng==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
- policy=outbound_active_cloned score=0 impostorscore=0 bulkscore=0
- priorityscore=1501 suspectscore=0 phishscore=0 spamscore=0 lowpriorityscore=0
- clxscore=1015 adultscore=0 malwarescore=0 classifier=typeunknown authscore=0
- authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2612040000 definitions=main-2612170040
+X-MS-Exchange-CrossTenant-Network-Message-Id: 51cee452-45b8-4221-0196-08df5c33ab47
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN2PEPF0000A88F.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHXPR12MB999246
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_100515_443541_B8C3E029 
-X-CRM114-Status: GOOD (  10.27  )
-X-Spam-Score: -0.9 (/)
+X-CRM114-CacheID: sfid-20261217_034838_942302_71BE2270 
+X-CRM114-Status: GOOD (  11.35  )
+X-Spam-Score: -3.1 (---)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -247,29 +120,96 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 10:07:31AM +0000, Dineshkumar Parameswaran wrote:
->> Hi Frank Li,
->>
->> Do you expect any other changes on this patch ?.
+This series adds In-Band Interrupt (IBI) and Hot-Join support to the AMD
+AXI I3C master controller.
 
->You can post new version according to my feedback. I may/(may not) find new problem at new version.
+The controller interrupt remains optional. IBI and Hot-Join callbacks are
+registered only when an IRQ is available, preserving polling operation for
+existing configurations without interrupts.
 
->Frank
+Patch 1 adds IBI reception, per-device slot management and recovery.
+Patch 2 adds Hot-Join support through i3c_master_queue_hotjoin().
+Hot-Join acknowledgment is disabled by default and can be enabled through
+the I3C core's sysfs interface.
 
-Hi Frank Li,
+Changes in v6:
+- Addressed sashiko review comments [1].
+[1]:
+ https://sashiko.dev/#/patchset/20261206161251.3043714-1-shubhamsanjay.patil@amd.com?part=1
 
-Thanks for your response. I created new thread with [PATCH v4] instead of replying to old thread. I don't see
-Anything missed out from your comments. If you find out anything, Please let me know.
+Link to v5:
+https://lore.kernel.org/linux-i3c/20261206161251.3043714-1-shubhamsanjay.patil@amd.com/
 
-Thanks,
-Dineshkumar.
+Changes in v5:
+- Drop the capability-property binding patch; keep interrupts optional.
+- Register IBI and Hot-Join callbacks only when an IRQ is available.
+- Handle IBI completion on the falling edge and recover from errors.
+- Fix IBI enable accounting, early-termination handling and FIFO draining.
+
+Link to v4:
+https://lore.kernel.org/all/20260909071340.3649271-1-shubhamsanjay.patil@amd.com/
+
+Changes in v4:
+- Patch 1: Restore v2 DT. Keep xlnx,in-band-interrupt-capable and
+  xlnx,hot-join-capable in the AMD binding; do not move them into
+  i3c.yaml.
+- Added Acked-by: Conor Dooley tag.
+- Patch 2: Probe "xlnx,in-band-interrupt-capable" again.
+- Patch 3: Probe "xlnx,hot-join-capable" again.
+
+Link to v3:
+https://lore.kernel.org/all/20260908094257.3196120-1-shubhamsanjay.patil@amd.com/
+
+Changes in v3:
+- Patch 1: Move in-band-interrupt-capable and hot-join-capable into
+  i3c.yaml and drop the xlnx, prefix. Keep the HJ-depends-on-IBI and
+  IBI-requires-interrupts constraints in the AMD binding.
+- Patch 2: In xi3c_xfer_resp_available(), read IBI_TARGET_ADDR before
+  popping RESP_STATUS_FIFO so a raced IBI is not paired with the next
+  address. Call i3c_dev_set_master_data() before publishing the IBI.
+- Patch 3: Probe the generic hot-join-capable property.
+
+Link to v2:
+https://lore.kernel.org/all/20260824044835.2924141-1-shubhamsanjay.patil@amd.com/
+
+Changes in v2:
+- Patch 1: Renamed the properties to "xlnx,in-band-interrupt-capable"
+  and "xlnx,hot-join-capable" and expanded their descriptions; expressed
+  the interrupt requirement with dependencies: instead of an
+  allOf/if-then clause.
+- Patch 2: Do not lose an IBI raced with a transfer - the IBI ACK is now
+  held off for the duration of a transfer so the target retries, and one
+  accepted just before that is delivered through the normal IBI path
+  instead of being drained, which could also consume the transfer's read
+  data. disable_ibi() returns early on DISEC failure instead of
+  disarming and desyncing ibi.enabled_count from the core. Added
+  synchronize_irq() before disable_ibi() returns and before free_ibi()
+  frees the pool. Reworded commit message accordingly.
+- Patch 3: Use the core's i3c_master_queue_hotjoin() instead of a
+  private work item, and only queue when the design is hot-join capable;
+  the core owns the work and cancels it on unregister. Reworded commit
+  message accordingly.
+
+Link to v1:
+https://lore.kernel.org/all/20260814115155.3974988-1-shubhamsanjay.patil@amd.com/
+
+Shubham Patil (2):
+  i3c: master: amd: Add support for in-band interrupts
+  i3c: master: amd: Add hot-join support
+
+ drivers/i3c/master/amd-i3c-master.c | 714 ++++++++++++++++++++++++++--
+ 1 file changed, 680 insertions(+), 34 deletions(-)
+
+-- 
+2.34.1
+
 
 -- 
 linux-i3c mailing list
