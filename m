@@ -2,66 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14748606A32C
-	for <linux-i3c@archiver.kernel.org>; Thu, 17 Dec 2026 15:36:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C17606A338
+	for <linux-i3c@archiver.kernel.org>; Thu, 17 Dec 2026 15:58:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eEyr0JNz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlGkDw+9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OrnJEQzk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tGLvyldq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NxbaO4F8S5CSS7PMeiPqZpjWgIemx2RpUrXeEExXyhM=; b=eEyr0JNzWgWbUarl1RsdvDkiTq
-	0XwjzRzn0cV9IPLUso0asuifgO0VjlqDJzBcT4oSLnS+qX2P4bow5b9Pwzd/77S8ucmtruIusdYj3
-	WXHCym3trfWYGcjcvQxwChCdfzK16qsrLqqxoHhCCIDYWZBOs5xNRQtBXz+YA6JBSh/1ay9jRICqK
-	7JA7l1GGEFqntuToJaVHVYgu3MCMyC7Vo/oHHo9PuGGjHew3HFiIZq7D3/y1V/NuGjsXKHdH6j3Ni
-	pgkgo3KYVZVPgIfxjHUtXPWmCTEKs2ZsGH1X7y8fRSNKTQnEgWXcw2+kE7woF3mmILvlJXqI4QOFI
-	dnDY3HUw==;
+	bh=1YnCHG+7DrJAPjLQEE48Xcl/4r24UnCxiy8B4Hi65K0=; b=OrnJEQzkce9IYHPmMyHn1x5OuY
+	FB9n2Vy490BGaTESlhNZpYP6b3dc4Xm1WLR9X9Hlk0IEVPp6CHUl6NET2PLC32kCn0CPBRKCrjoIP
+	OAV31n8l3BXglxxl9uBy4ygmT2Hm1hITypw1YgEQgD5QNZ39O6Vzmp8w2QcEJp9GVlBKVmagXkfSd
+	txEOyYgr8w4XF672I4s2kn5AJ7ARmlZ+MgRr9C0Y+54pwZkQh7HCKAfSd1AQ1dOxpnWvzFcJT340q
+	fAzD3Ge1gOZH7c9lHtxJ1v6ERnDjLUat111LdGKyb+Fia5pS8hzd4e3tOraI/n8RR0+o9movJXLTt
+	zYeFieDA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDX2-0000000HDjj-27ZH;
-	Thu, 17 Dec 2026 15:36:36 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeDsG-0000000HGAn-49zg;
+	Thu, 17 Dec 2026 15:58:33 +0000
+Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDX0-0000000HDjX-1rQb
+	id 1xeDsD-0000000HGA0-3oWX
 	for linux-i3c@lists.infradead.org;
-	Thu, 17 Dec 2026 15:36:34 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8F38660E4F;
-	Thu, 17 Dec 2026 15:36:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3EB11F000D9;
-	Thu, 17 Dec 2026 15:36:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521793;
-	bh=hzM2ls6vLRPD2RKR1iXRWmpyhxVKzny5TfiYOQvPFdI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nlGkDw+9z520q21W/o2wiCUOnqTKJcbZ3PcSiZ4BiQ/uodZ8rV7nF4fxIbJcdMUvu
-	 PHoG/w6SYQFk/WLb8M8XWcpyWIGJJRUIWMPFIK4GfQ9Hmr9eSVnMNXxrC/9lX9yqIp
-	 TM4TctdkG2HHMVeQQAx68UpI/x6pFSR3ZpXg7cpAdMs4PXWa1I6DaxofLFUkBTXUIC
-	 5rXq11rMxtE28y8KjOWFFoEtlEo11fuAGV01MvzGWMpUESuYlIKK/8qqX/0dZnqaQP
-	 kb30caZ0aijUZWZOZNv1FdMIfDBtvfi88Q2dN/pAaEiKtLjM/JL8Jm+A6Rmd3P4ZZ1
-	 dsgWePjO8wU9g==
-Date: Thu, 17 Dec 2026 09:36:31 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>, Frank Li <Frank.Li@nxp.com>,
-	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	linux-i3c@lists.infradead.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	devicetree@vger.kernel.org,
-	"Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>
-Subject: Re: [PATCH v4] dt-bindings: i3c: Document generic bus timing
- properties
-Message-ID: <179752179095.334814.13470096058777937695.robh@kernel.org>
-References: <20261211-i3c-bus-timing-binding-v4-1-28f730952557@aspeedtech.com>
+	Thu, 17 Dec 2026 15:58:30 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rpwfKIO7GARbSkdQmQFx/u3Tc3TjR/iK9XPV6+bMoif+VyQd/mHUlnvcFhl2+M8D49QsIG8t3aMngtp/y7ih7FkQfKvahfBaXORPYWBbcC3VV5pLGkRtW9+njXxP5WBVOdGtCHLPlOH6fJLDjrXFEYCgirnzirdy6mRnf+cblfkkjc9jie77YnuSOKgsV+c9HYR2XJnlemEHwyhLgHT+V7seoW+nLEfN0r+XSsyXObjJTbs+V8LhMjIcCzWpnH2hAhEWUkPp0QVTipnLGKVH9zOX+LjAZrGSNDWry3yMUrPyWOCZ3WgghyvavXqDMLk5ZcqQYage2igbyJa/xz3vIg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oIf8v7LqkAmuLJdu05uj3wliHpNS0MBxYWhe789aZCA=;
+ b=IyDqXQRr62pDlQwMqnpR8ugEsV/9aY09OdIjxAGt/DdywbR5sLwrR81LVLmYKZ+qMotg+XxyZ89eroc9+Br7PDXr8Ds7P4IBgGKYKqGsBh0BpKpinhM2tK7ZUsfzK7dyyRvHQAbEM4iywwXAKeo5700GjlMIBejbyr3ky2lkfdqSneDExIfmXDQbfGlk+B0i4yEZc6E7BeBFDiSLhUBgzOE4AYVqMm5eY8CDpmh47FJHYWlTLl9t22RPLJsbNGxELMOm00KJcTP8RnejaduLlhqDAGlVY0XIN4pQk+Sq6qNrseM2QEjdbJs7pPa10/+WXZl0LvtPCCXofxw6suLp6g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oIf8v7LqkAmuLJdu05uj3wliHpNS0MBxYWhe789aZCA=;
+ b=tGLvyldqVCvo6rF5h5BgOdX2b3QP1ZOnreGJjVxYNPfGkU60yKui3C+luSFkSuTFSKMBj8ymO83PjMSxoN1XtC43wonCuWVo9DyiQKjWhcSbRt2sGEQox0xMxba+h1ZYmREITNqxE/ebEDf+A6jiY7ywM7KlXt1ZlzLvXyCb8DNYb2UlZHjpx+jttJLRLjXhbicZ9KkCvJ4UNP3Xc/Shyn24AgY5+Uh6+2AOz533h0IDUy71F8XMaHjb1loO3HNNWwHGCexzU/cBHZj0fMvuzZeMX7Q536zH04RLdc+/5Nea7jAIa6I4kf1wPmJkZqdRWmS5EH8DZc5hkJueL9zh8Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DBBPR04MB7722.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 15:58:24 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
+ 15:58:24 +0000
+Date: Thu, 17 Dec 2026 10:58:18 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Dineshkumar Parameswaran <Dineshkumar.Parameswaran@synopsys.com>
+Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
+	linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Jose.Abreu@synopsys.com, Nelson.Costa@synopsys.com
+Subject: Re: [PATCH v4] i3c: master: dw-i3c-master: Add HDR-DDR support to
+ Designware Controller.
+Message-ID: <ayQGmviZ_zdkr63D@lizhi-Precision-Tower-5810>
+References: <20261126061502.4771-1-parame@synopsys.com>
+Content-Disposition: inline
+In-Reply-To: <20261126061502.4771-1-parame@synopsys.com>
+X-ClientProxiedBy: CPCP307CA0005.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::14)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261211-i3c-bus-timing-binding-v4-1-28f730952557@aspeedtech.com>
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DBBPR04MB7722:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 5fd6669a-4a73-482f-82f0-93f9304c1b93
+request-id: fd93aa81-4508-4729-ea0a-08df5c569471
+X-MS-Office365-Filtering-Correlation-Id: fd93aa81-4508-4729-ea0a-08df5c569471
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|366016|1800799024|23010399003|376014|11063799006|261009223027099003|261009221727099003|3023799007|261009221227099003|261009220027099003|261009223327099003|22082099003|18002099003|56012099006|261026121527099003|261021123027099003|261102123227099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Ow51DX++AZZ+ZW3KNzdvZkzVMC8fjS0/y0m0tmWYDnfyEx2z9uqqUANio7yNSnmIH9zPxt413g2M4xgYENt55yy+yzZP+VktZ4ped9j99BWouVQ81oHKZqO8Mfo2Bsa6hLvpfOAhcD04E+Hw1pHYWTYgr8cVE5aFnqaKVOLjKa4Fh1oNk0JRcFYYxD4Gq8IL/Dkgl2zU+XwLMEPNeUXzPqKK4tuveT120y+v3/DdQFiQ6A/M0j99sZi+N9CQHczH+hNRjytgsMPFV0kz90blT6sfwltc9trm7xO4oT0KAvbgFTMj07Zmq/evijREPtfY0zuLXrnpEbihi/bRSMUrZbnEObi/Zhaa9OegZ11TsGkzjbJI7flkfdaOQ/RkOvMujLrclVMs6eDvR3vJpkN38e1KMWWZHWrtEQje85VsGN2JrKiK6kjAcCgHuVr8nMLCYsfVTSrQlOAzTXJBHBAQTdp/NUKRQPn50WaMaKVk5XBUmUHXYHHJQ7DDVpoF11qH4FhPlDOX6bZHIBVjwiCmaviRNP1K7E8/MFn5ZKunvsp2FohVt4RXPD4tGK1b3jTHmh6N+N2g2jcwbcJRxigA48fedRzpV6HKsqKNx9wIYdzE9MI80PcXjcH2SATnjx7ikeBdsgc/lrjSVR8Z2LlYtUu0e8sJBbpc4faYiR4ug3w=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(1800799024)(23010399003)(376014)(11063799006)(261009223027099003)(261009221727099003)(3023799007)(261009221227099003)(261009220027099003)(261009223327099003)(22082099003)(18002099003)(56012099006)(261026121527099003)(261021123027099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?tmZM4MoszmGkQBwIPfxPORcQAAJDhDOlHcLsjfeOSU5erxGYC40JkLvNQYHB?=
+ =?us-ascii?Q?RbrKyLJMNKGANsArJIIa18CAKmEzy9dv4XaMHhthCAwI+dAvfVeDM6XJhaT5?=
+ =?us-ascii?Q?kN6H1yiDraTiXozQzh9pOSQK+4Vz/yASiF1Tbhyjw+kSa6a/8cNnQiDuOCc8?=
+ =?us-ascii?Q?Ho9FEE70rRd5Kp2l2mTEDdOURCvMv4dxncDMqwTmtrZUtplKf1DWryp7F33o?=
+ =?us-ascii?Q?pq5h+rL5IAqMyYoWqxmBes885BLECe8hHYwz3dlzDnYvyOIyqO0aEB+L1ujB?=
+ =?us-ascii?Q?PJBxNbmadd5qSIm++E3gy6+ToB5RFHi9N4St0VEA3H1MByfD+J+h9TMkXAMF?=
+ =?us-ascii?Q?L5+VKKgIRsuGYxZtVCDtWLh1425Nx9htck1Eih4PSM5rOM1p6k/g6LaCYxVa?=
+ =?us-ascii?Q?BrpNNk54vVFgpnuJRj+E95BQs2HBd2j3s85EzwKh0Y7BREoj5+xhaHhQuMU/?=
+ =?us-ascii?Q?ZT5J42BB3XGFMqjObF8ifUwqXnvD5EKiQsNALyRTwXbNd1ZTudAR+OEpS2Ej?=
+ =?us-ascii?Q?IPpSWaPNrl25bvEu8smx7TLFvWpkXmDxgXDWydfqAFqlEa/Si9vY/d3feTod?=
+ =?us-ascii?Q?UhRBcWQ5e9c/6DzsD2qIHc8KIf1vYB7krJHXsc8EC/vHaoiDc/enLdmt82ta?=
+ =?us-ascii?Q?exepBCct2Q7Y/rHCp1Tl6YAWU94M33Ud9zyHxC2xKNWkiiG6SgSIpneUqVSZ?=
+ =?us-ascii?Q?5hGeDgyfhnSKXJ10Q5bJu3zv1Eu2w+j+EXuPKDvzVh8qMCzHGfiFLBOtBVWl?=
+ =?us-ascii?Q?hM081zn7w3nez17DfRk20P920SWKSCpC0/hE8PWxk+9yFnABe/Bb8XQHNNbt?=
+ =?us-ascii?Q?npGrjrs5cSdo2Pis0mD2Xo3vGG0YkoN9zHv3RuPc5wqxZrqsqYYbDPOTcSNe?=
+ =?us-ascii?Q?C+nKuHWlw9pWNIjUU6u/PSC205onDHGq/pTojalbd0yhk3XqP6/c4KKo2GT5?=
+ =?us-ascii?Q?NYcr0G4sYrTa9yrFGZpz6mYT0oLzyQ1WnRSbnzlUfyYnBew9tL67XDMEzTnM?=
+ =?us-ascii?Q?5ZXV6A6nSbImEOQUcW/TdFEFOB9iM5rW3lSutxnwu4yYpXudru5yQ6QAGIs9?=
+ =?us-ascii?Q?u12dVOAxw7oSfx/Zxz1VHGjN6CMyKrtEz9OVqNmS8CeBFfwYWhIxtmKGncLA?=
+ =?us-ascii?Q?qh441YF/wYw0GG5wIJ7l316K85DUg7Cy5kmGU+TKTX0z77igTvi+94MAsCCi?=
+ =?us-ascii?Q?tu0w7H1sk56rqBNSKxr63MxOgVMtllIKjkj3UW1t7antPK9OxqBUSqvD3E+q?=
+ =?us-ascii?Q?iHqpd5f2zKszuU/AtyPRbaJbY4yckcneJ9LWsaDYJIK0rDGZQw7KFIHPkooP?=
+ =?us-ascii?Q?xLEENXk5beKr2yPMHr42yKLEUJ12hXKWzBPN+n9WhtnJQGFDcOSFijGYGb/L?=
+ =?us-ascii?Q?VEeqFpCWUdQaqfFPFHlCf+omAj/2tSP5WFpuxEfjmZrZYkRLwOBCELhYUcR+?=
+ =?us-ascii?Q?a30ghMOdAMyKIcjrMW3Boxwbn9niMflmM0pEJWb2TW1afHsU04iiw0H0qcA0?=
+ =?us-ascii?Q?H3hYDODhCGtI3tRu/CxzHgOQYGWZyz5OQYGRcF1ouJ7D92auskpmeJwNrN4X?=
+ =?us-ascii?Q?9BJCcIvzqcIMWhlWW3oR6N1E1rvvrCIcKWJfqGIIW5pDyHSsTAyV8+BNo0cr?=
+ =?us-ascii?Q?PMgqL+acOvC1t8lfQIhkODYppLki0Ke2aaIH8rKrUTSX4wl3Zzjx/M6Kqdzq?=
+ =?us-ascii?Q?kUiKb2qQXi8+83ukOQcQ1TEW3njFyCJJ7fH1MToXc3RMI6vZ9hXJDpNi6lJ6?=
+ =?us-ascii?Q?vEWWoic5Kl5d5xLnE5LxK20Ejb0taxpIEDe04gd6aDoYD2vf6eET?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fd93aa81-4508-4729-ea0a-08df5c569471
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 15:58:24.0991
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: pnZENW/dxM7woOa/cJ2c9mg8r1/sosVHDbE2j0QR5kfwlHtclSbTfUXBZoNIijwPc1WxrLJG3C0x9PkKEKnRV0cTuDEnEbOO+QU9isSJXvqDGc19wr6afw9e9hKyHAgW
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7722
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_075829_959439_D72D3B68 
+X-CRM114-Status: GOOD (  24.62  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,69 +144,155 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On Fri, 11 Dec 2026 18:54:10 +0800, Billy Tsai wrote:
-> The push-pull SCL period is normally derived from i3c-scl-hz, and the
-> tCAS/tCBP periods around START and STOP conditions from the SCL low
-> period of the applicable bus context. The open-drain SCL period, the
-> push-pull SDA output hold time and the clock-stalling SCL low period
-> come from controller defaults. Board-level trace length, pull-up
-> strength and capacitive loading can require different values than
-> these produce for a given board.
-> 
-> Document properties to override these, naming them after the MIPI I3C
-> Basic Specification v1.1.1 timing parameters they adjust:
-> 
->  - i3c-pp-scl-high-period-ns, i3c-pp-scl-low-period-ns
->    tHIGH, tLOW: Table 87 (I3C Push-Pull Timing Parameters)
-> 
->  - i3c-od-scl-high-period-ns, i3c-od-scl-low-period-ns
->    tHIGH, tLOW_OD: Table 86 (I3C Open Drain Timing Parameters)
-> 
->  - i3c-pp-sda-hold-ns
->    tHD_PP: Table 87 (I3C Push-Pull Timing Parameters)
-> 
->  - i3c-cas-period-ns, i3c-cbp-period-ns
->    tCAS, tCBP: Table 86, Figures 144/145 (I3C Open Drain Timing
->    Parameters). These carry the protocol minima as constraints.
-> 
->  - i3c-sr-p-scl-low-period-ns
->    The SCL low period held while a Controller stalls the clock in
->    the T-Bit phase before a STOP or repeated START, per Section
->    5.1.2.5 "Controller Clock Stalling" (Figures 19 and 20). The
->    specification describes this requirement qualitatively and does
->    not assign it a dedicated timing symbol, unlike the other
->    properties above.
-> 
-> The SCL high and low periods together define the SCL period and duty
-> cycle, so each push-pull or open-drain pair is overridden as a whole:
-> setting one property of a pair requires the other. Any property left
-> out keeps its default.
-> 
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
+On Thu, Nov 26, 2026 at 11:45:02AM +0530, Dineshkumar Parameswaran wrote:
+> Implement HDR-DDR transfer support for the DesignWare Controller.
+> Only support for private transfers and does not support sending CCC
+> commands in HDR mode.
+>
+> Key differences:
+> - Sets the speed to HDR_DDR_SPEED(6) and COMMAND_PORT_CP to do
+> data transfer in HDR-DDR mode. Hardware will generate the ENTHDR0
+> based on this.
+> - HDR exit pattern will generated from the hardware when it sees
+> the TOC on HDR-DDR mode.
+>
+> Signed-off-by: Dineshkumar Parameswaran <parame@synopsys.com>
 > ---
-> These board-level I3C timing overrides were posted as part of the
-> AST2700 I3C HCI series. The DesignWare I3C master driver needs the same
-> properties [1], so the binding is posted on its own here and the
-> AST2700 series will be resent on top of it.
-> 
-> [1] https://lore.kernel.org/r/c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com
-> 
-> Changes in v4:
-> - Post separately from the AST2700 I3C HCI series
-> - Use folded block scalars for the new property descriptions
-> - State in the commit message where each default comes from and that
->   the SCL high and low period overrides are set in pairs
-> - Collect Frank's Reviewed-by
-> - Link to v3: https://lore.kernel.org/r/20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com
-> ---
->  Documentation/devicetree/bindings/i3c/i3c.yaml | 89 ++++++++++++++++++++++++++
->  1 file changed, 89 insertions(+)
-> 
+> changes in v4:
+> - Fixed using HDR-DDR cmd direction instead of using rnw directly.
+>
+>  drivers/i3c/master/dw-i3c-master.c | 41 ++++++++++++++++++++++++------
+>  1 file changed, 33 insertions(+), 8 deletions(-)
+>
+> diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
+> index 05584ddaf104..d94e7a6d28f9 100644
+> --- a/drivers/i3c/master/dw-i3c-master.c
+> +++ b/drivers/i3c/master/dw-i3c-master.c
+> @@ -65,6 +65,8 @@
+>  #define COMMAND_PORT_DEV_COUNT(x)	(((x) << 21) & GENMASK(25, 21))
+>  #define COMMAND_PORT_ADDR_ASSGN_CMD	0x03
+>
+> +#define HDR_DDR_CMD_READ		0x80
+> +
+>  #define RESPONSE_QUEUE_PORT		0x10
+>  #define RESPONSE_PORT_ERR_STATUS(x)	(((x) & GENMASK(31, 28)) >> 28)
+>  #define RESPONSE_NO_ERROR		0
+> @@ -232,6 +234,8 @@
+>  #define I3C_BUS_I2C_FMP_TLOW_MIN_NS	500
+>  #define I3C_BUS_THIGH_MAX_NS		41
+>
+> +#define DW_I3C_HDR_DDR_SPEED	6
+> +
+>  #define XFER_TIMEOUT (msecs_to_jiffies(1000))
+>  #define RPM_AUTOSUSPEND_TIMEOUT 1000 /* ms */
+>
+> @@ -381,6 +385,11 @@ static void dw_i3c_master_read_ibi_fifo(struct dw_i3c_master *master,
+>  	i3c_readl_fifo(master->regs + IBI_QUEUE_STATUS, bytes, nbytes);
+>  }
+>
+> +static bool dw_cmd_is_read(u32 rnw_cmd, enum i3c_xfer_mode mode)
+> +{
+> +	return (mode == I3C_HDR_DDR) ? (rnw_cmd & HDR_DDR_CMD_READ) : rnw_cmd;
+> +}
+> +
+>  static struct dw_i3c_xfer *
+>  dw_i3c_master_alloc_xfer(struct dw_i3c_master *master, unsigned int ncmds)
+>  {
+> @@ -726,6 +735,8 @@ static int dw_i3c_master_bus_init(struct i3c_master_controller *m)
+>  	memset(&info, 0, sizeof(info));
+>  	info.dyn_addr = ret;
+>
+> +	info.hdr_cap = I3C_CCC_HDR_MODE(I3C_HDR_DDR);
+> +
+>  	ret = i3c_master_set_info(&master->base, &info);
+>  	if (ret)
+>  		goto rpm_out;
+> @@ -962,7 +973,8 @@ static int dw_i3c_master_i3c_xfers(struct i3c_dev_desc *dev,
+>  	struct dw_i3c_i2c_dev_data *data = i3c_dev_get_master_data(dev);
+>  	struct i3c_master_controller *m = i3c_dev_get_master(dev);
+>  	struct dw_i3c_master *master = to_dw_i3c_master(m);
+> -	unsigned int nrxwords = 0, ntxwords = 0;
+> +	unsigned int nrxwords = 0, ntxwords = 0, rnw_cmd;
+> +	bool rnw;
+>  	int i, ret = 0;
+>
+>  	if (!i3c_nxfers)
+> @@ -972,7 +984,10 @@ static int dw_i3c_master_i3c_xfers(struct i3c_dev_desc *dev,
+>  		return -EOPNOTSUPP;
+>
+>  	for (i = 0; i < i3c_nxfers; i++) {
+> -		if (i3c_xfers[i].rnw)
+> +		rnw_cmd = (mode == I3C_SDR) ? i3c_xfers[i].rnw : i3c_xfers[i].cmd;
+> +		rnw = dw_cmd_is_read(rnw_cmd, mode);
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Can you pass i3x_xfer[i], so needn't everywhere check SDR
 
+	if (dw_cmd_is_read(&i3c_xfers[i], mode))
+
+Frank
+
+> +
+> +		if (rnw)
+>  			nrxwords += DIV_ROUND_UP(i3c_xfers[i].len, 4);
+>  		else
+>  			ntxwords += DIV_ROUND_UP(i3c_xfers[i].len, 4);
+> @@ -995,28 +1010,36 @@ static int dw_i3c_master_i3c_xfers(struct i3c_dev_desc *dev,
+>  	}
+>
+>  	for (i = 0; i < i3c_nxfers; i++) {
+> +		rnw_cmd = (mode == I3C_SDR) ? i3c_xfers[i].rnw : i3c_xfers[i].cmd;
+> +		rnw = dw_cmd_is_read(rnw_cmd, mode);
+>  		struct dw_i3c_cmd *cmd = &xfer->cmds[i];
+>
+>  		cmd->cmd_hi = COMMAND_PORT_ARG_DATA_LEN(i3c_xfers[i].len) |
+>  			COMMAND_PORT_TRANSFER_ARG;
+>
+> -		if (i3c_xfers[i].rnw) {
+> +		if (rnw) {
+>  			cmd->rx_buf = i3c_xfers[i].data.in;
+>  			cmd->rx_len = i3c_xfers[i].len;
+> -			cmd->cmd_lo = COMMAND_PORT_READ_TRANSFER |
+> -				      COMMAND_PORT_SPEED(dev->info.max_read_ds);
+> +			cmd->cmd_lo = COMMAND_PORT_READ_TRANSFER;
+>
+>  		} else {
+>  			cmd->tx_buf = i3c_xfers[i].data.out;
+>  			cmd->tx_len = i3c_xfers[i].len;
+> -			cmd->cmd_lo =
+> -				COMMAND_PORT_SPEED(dev->info.max_write_ds);
+>  		}
+>
+>  		cmd->cmd_lo |= COMMAND_PORT_TID(i) |
+>  			       COMMAND_PORT_DEV_INDEX(data->index) |
+>  			       COMMAND_PORT_ROC;
+>
+> +		if (mode == I3C_HDR_DDR) {
+> +			cmd->cmd_lo |= COMMAND_PORT_CMD(rnw_cmd) | COMMAND_PORT_CP |
+> +				COMMAND_PORT_SPEED(DW_I3C_HDR_DDR_SPEED);
+> +		} else {
+> +			cmd->cmd_lo |= (i3c_xfers[i].rnw) ?
+> +				COMMAND_PORT_SPEED(dev->info.max_read_ds) :
+> +				COMMAND_PORT_SPEED(dev->info.max_write_ds);
+> +		}
+> +
+>  		if (i == (i3c_nxfers - 1))
+>  			cmd->cmd_lo |= COMMAND_PORT_TOC;
+>  	}
+> @@ -1027,8 +1050,10 @@ static int dw_i3c_master_i3c_xfers(struct i3c_dev_desc *dev,
+>
+>  	for (i = 0; i < i3c_nxfers; i++) {
+>  		struct dw_i3c_cmd *cmd = &xfer->cmds[i];
+> +		rnw_cmd = (mode == I3C_SDR) ? i3c_xfers[i].rnw : i3c_xfers[i].cmd;
+> +		rnw = dw_cmd_is_read(rnw_cmd, mode);
+>
+> -		if (i3c_xfers[i].rnw)
+> +		if (rnw)
+>  			i3c_xfers[i].len = cmd->rx_len;
+>  	}
+>
+> --
+> 2.34.1
+>
 
 -- 
 linux-i3c mailing list
