@@ -2,60 +2,133 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4359606A331
-	for <linux-i3c@archiver.kernel.org>; Fri, 18 Dec 2026 07:17:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9533606A32E
+	for <linux-i3c@archiver.kernel.org>; Fri, 18 Dec 2026 15:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2dg/z0Xp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Je5pCU/5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D8pF/AEu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nJSKofXA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rIbO7miTj4AQI5KSnPW4zXSmcD9Hr9JMYTGJfANoQec=; b=2dg/z0Xps6fkKzil/ZCFQV73Tx
-	3548DuWyKz0Ai8tgaETbH1qxokzSUkDSYO91ROHkjRmzGsaVNgseuyTeUGHemRtB8pyszLcwXnAo/
-	5PpGZkOy+G6TTt4USoDshCDgM8asHr9kLWRfWWWBbw4F1/8B+Q3EJ+VSLMoR1r9VO/bK3FtNVI2BT
-	FQO4ZcMmW58UeEU5wpy/O3fjHhJxW8qzdX0eVhDyO6UN2/VcUuznq0hAGdA6PfrnE6AgSS/ZF2zl+
-	5u5jKz9egtQ5xtjzcdScuADoYCVmzRQAti70nXEt/YhRJimW6as6bTUCgSKStFfHUTq1eIiuyhGXb
-	QWqShi9w==;
+	bh=pYkFv2ry9L2FHgFj+DMtVpxthaWc1QKspgGDJ3f0XAA=; b=D8pF/AEu13ZyHoT8iO5kl7bqld
+	cII9MytLGBNp19SpE10vUJ85IacmWLt10TbX9N2/o8hn4nCQxRK2UESRNJswzsLAMOx+tST8cuSX/
+	yb7RAd4xVb0Gt4YCMX3thjX504l8ahTwnNbKEN+0Q0QjRye2IkKIYLp9aQ2SN1bMGXR5ODIM3ZveY
+	v4j/IV50ggHXPDoA6N02ZkyxEWVjpHqqcefuS6EgLFN41xWujW5CRIjywSAnPWyQSI18EK+w69/y+
+	8y3+wldhYnW/2Njf7VBV5gKAn8orVhjZQyKfIAH4tznPxkBmWrmK1vvgLf9OllUgyXXo/Dc0JgeU8
+	YZxvE+DA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeSDo-00000001RrZ-3qs0;
-	Fri, 18 Dec 2026 07:17:45 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeaHj-000000030VA-22GK;
+	Fri, 18 Dec 2026 15:54:19 +0000
+Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeSDe-00000001Rqu-1PCq
+	id 1xeaHf-000000030Rn-2a1i
 	for linux-i3c@lists.infradead.org;
-	Fri, 18 Dec 2026 07:17:37 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5C06060087;
-	Fri, 18 Dec 2026 07:17:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC3F91F000D9;
-	Fri, 18 Dec 2026 07:17:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797578253;
-	bh=Z0tr+moWyGpMSJkogw7eoxIftzJ+3A9AEUuM3j5Md5c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Je5pCU/5qLth5rXiAoTvK4L5k5ygO3X4JqU13j0Zh5827jmEiJpnBYMfXUBiMR2JN
-	 BnKpieNB4Y+5HQ5vypT8OnArQNA6nc+mKmDlPhcCRaU8Vfhb7w3As9QBDDrKU0ZY1b
-	 FmHSdAx+0+3LXMLRHtUJYkgEL31r90nqh70KEJXW/RPRnjYPUqzB2k055RJtEgLyyr
-	 4pl32q3lB/JC4rdrRlWQhZiGtt2aGOohFCUhmjsi1q7V5H7/EDz4YPax0T/7beq9k3
-	 n4ybsw1lwRO0Iqo6161LgNAe3mMFd54PGinZ0fTZcWY+XlcB9JRwDSYrqWGfkwdGjE
-	 m1KcmDSAJN5rg==
-Message-ID: <sashiko-outbox-276894@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v24 11/11] i3c: hub: p3h2x4x: Add SMBus slave mode
- support
-To: "Lakshay Piplani" <lakshay.piplani@nxp.com>, linux-i3c@lists.infradead.org, mfd@lists.linux.dev
-Cc: Frank.Li@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, lee@kernel.org
-In-Reply-To: <20261218065004.3915317-12-lakshay.piplani@nxp.com>
-References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
- <20261218065004.3915317-12-lakshay.piplani@nxp.com>
+	Fri, 18 Dec 2026 15:54:18 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=q00wA8oRUjUIPAc8nrPN7f0toBbjFBL6TqyapYtdKeAIRu2P3FgHY9U9++1XFKWZGE592C5hFJcsUzUDcGDd26D6NR5fumfaYB83Xlh+qcwPwZZdCkpPMFssdYYnor0vxIrLDRKaqughXkq0kwQyEzRQd3vAouIiJB9p7wxhjJZA4bF0zjnoTHfLbFhRNKRZgaU0roOXzva+1NfTcXhe0PuyvdEs3m+G+8Ue+lzc5oCoYxo+UpkfWfudcY20ya9FH86DNfljPSpG62o3RcHybvidCWkaxB0k89+xnr+kDEOEFUhJZIjU+HwvYvsnFswBr1gZ7B4rE5I2sqwkc//zDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JU45O9eX7ewgXht+DAqVvsuxfwux5B233xqf8jYFeHQ=;
+ b=YokDv8ZV4pDLFQQ2qUo6ynrACv3GIQNpFm3PAm/1LBJBxqqCMR9Xjs3uLyykjT0YRK0H/m+nIzvQ0pwiuRXNjvsGkKARC/Wlgg79dcKDAJpd5CfZcAZURKd/yPAtRuln/tsJZdTulA7sYPGphzXkj617Jwz06eaWFZivv3lIRMC6m/tRtKTkcdYD4jCSjeK2xW7aHepS2FMt33BARz02ZaboUl8yGgqIjPZazg4TdPulVzCN1rCdRZf+kQOZQZQYOJ4rLJXD3K5S8oIWOGwDJbORoqnQuHXGJbohEfzlF3+cxnypggZlWpnbtga7dZGSL6BAKmc+awwsOOlhcFsJXA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JU45O9eX7ewgXht+DAqVvsuxfwux5B233xqf8jYFeHQ=;
+ b=nJSKofXAO7kfsFULIJIBiNeRVkvuFo9IcAYdA3H+GHddLQM+ED/B2wX8xY1khuNwti38mhHq1QmTjMW/dWZVYwrKP6D16F+t3yJSC5PqkESUDxEU5wdEjaJF4UpHkOakxVnDSN0PyHl49EpDp32dFaHZxzdBDVfh+L2X8Vl1vRBL3pe3stic8kB4w3AxwxMzFavDK/nPC4tsL0TTyg5NZVdZ79tIfMRjWUCbkRHLDsBg+7YczR1ay09PUGl3oGN4XZAOBZbM3Q61AOqLe0YKZb1ikqOIXPCT0VCjt16YYUGybdEf9zDFyHgvNfnwXJxRNMM5jP8cYZfABMPlUXAbXQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by MI9PR04MB022814.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 15:54:09 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 15:54:09 +0000
+Date: Fri, 18 Dec 2026 09:54:03 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: "Patil, Shubham Sanjay" <shubpati@amd.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, linux-i3c@lists.infradead.org,
+	linux-kernel@vger.kernel.org, michal.simek@amd.com, git@amd.com,
+	Shubham Patil <shubhamsanjay.patil@amd.com>
+Subject: Re: [PATCH v6 2/2] i3c: master: amd: Add hot-join support
+Message-ID: <ayVXG-cKAdrGNiS8@SMW015318>
+References: <20261217114818.3323126-1-shubhamsanjay.patil@amd.com>
+ <20261217114818.3323126-3-shubhamsanjay.patil@amd.com>
+ <ayQJf4PrgqAfysQT@lizhi-Precision-Tower-5810>
+ <de843669-32dc-4804-822a-b6611eb2bfe8@amd.com>
+Content-Disposition: inline
+In-Reply-To: <de843669-32dc-4804-822a-b6611eb2bfe8@amd.com>
+X-ClientProxiedBy: CPH2EPF0000012B.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::605) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:17:32 +0000
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MI9PR04MB022814:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 8c8b1e2f-17da-4c7a-b1ed-a9162c577e34
+request-id: d0392ed7-f3ef-4ecc-6435-08df5d1f2716
+X-MS-Office365-Filtering-Correlation-Id: d0392ed7-f3ef-4ecc-6435-08df5d1f2716
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|18002099003|22082099003|10067099003|261028144727099003|261009221227099003|261102123227099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261026140227099003|261009223027099003|261026121527099003|6133799003|56012099006|4143699003|11063799006|5023799004|3023799007;
+X-Microsoft-Antispam-Message-Info: zsMDnx4DRyJeyv5xgL7z3tYRZLITP5BnHgNZfKe5F7M/xIJ7xDmEXGnyg7hPB6HJcCJcO5lLiHoSO3bTZ1Qm88kUkBpphwhuWJ8FKIrWPtRq9ySojKrNuoncRB47OVSYSfG4cAbUba1I4FEKHIma5DspkfxiaAlPJNnUX10RU/AA11k7RYhLVXgSId41DUPVpPpZFOMW0XqNpnNn6S/JIAjfaI3aOHAMC8MRpH/EWRkWR7I3I4UdC1W8sBxzFJeDdmik7syDtLmG2TlXmGC2ThpjQp3l7oHXVu/DAsfJDE2tafN2DXy73SEqLhLcah2k/EVwSAr9YnyOo49pf8IBqvZfM0BI+lDUZBedTsu7aJumlFh3Hdon7M1+NqCU4CXLiLR7+uPHCdzt1ccCS1K1e0RA7bcrhVe5agFgxhhQqHpsOj7pqwd3Fkenp7zLrb5lQ5X+1vdb4wao57q4nWUC2Pfq3w3EdjPiLn0nU9WxbPrJ6e3HW/Hhlhf/uWUcSloYrI+iPrKwYtNVd1zPEiFQPTrgxco+3Rx5/aF8NYUZ4sLMzuq+qEaWLWBPTqb/PveP8oR3NJIQW3qkncrMG9DVVfqZz97Lob79kID9B9HA2Zk3J9p+tuHXhwUxEojJI+6qpF1nV5RgElO9KVAiw5mNQTvrzYh9wEV85M9i6ponD6M=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(18002099003)(22082099003)(10067099003)(261028144727099003)(261009221227099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261009223027099003)(261026121527099003)(6133799003)(56012099006)(4143699003)(11063799006)(5023799004)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?fJ3pxxzej7gKBUk63IHta+TbwvzBLsyAQ/INTroD0Hbwo1TsN/hgz8bVcgBC?=
+ =?us-ascii?Q?Isv2FAYSFa7wWOF+zRR7UiVUKbGz1vW8YsKvqDouyONQqWqioITkkNVdGGnj?=
+ =?us-ascii?Q?T0l8MiNIuESxbX95h7TnFDlXFVmhfQjFuG++A/2N7kw/WQ9DtHSUmQbXAmnC?=
+ =?us-ascii?Q?T2sf7TQLDkrdJnphksNORN2639nLFwt3xM4HJr8Too5K7XdVMtErchfF3vzQ?=
+ =?us-ascii?Q?z1wO3kUeagYuLiiiegmvfS5Tky9FzpTUaoO6iiJzHyQj1uNKoA/U+KoXUSFO?=
+ =?us-ascii?Q?Os52jggCGm3t5T7eVtVqFmiEEHiTLV9mVIDC3hd7gGilg8bT15HRsYILY9s5?=
+ =?us-ascii?Q?pg/RX1Iq841dAsbxzC7WcOq9UigzRrdGmlftOgw3jhUdLdJ3Gwy8mjhR0UF+?=
+ =?us-ascii?Q?0Z9oQHPCcmsPm7L88fVuayQ6i1flsnKtxe2TZVrTFCXbVPxqBZQh00N9lhE1?=
+ =?us-ascii?Q?/9jQ2RLHDEZ2LpP933/mE7h0fOY0Ch00Ij2OCX3itEXAVnDPtRqv2CGZr0lz?=
+ =?us-ascii?Q?TkHIXWppFi/p7uXpzWKMVkqnzHaMElidNGfwZQ1rieiTyAj+xohMOGsQ0RGR?=
+ =?us-ascii?Q?wD249fUUOVFtWGe3lGB042UW0ClBKzvsmHq0l1GkJmb6sFaZcvzbG5WBrp9q?=
+ =?us-ascii?Q?qASuWe6lGREBnPKWL5ero2w2/mRWZ7BbIN+Tl+3HqdfQlOzLOK15uYCEpPgv?=
+ =?us-ascii?Q?sTf0/h1luHgr1F9zdMP9DS6jJXoz+nf7127H/IO2qM2e5wTAXe2i+AaK20Mv?=
+ =?us-ascii?Q?qDYWLcA594mVCWWu9KCcoaUQ5xfq8BY93YftNGNq0JvDPbKHzyvrarHmE0YE?=
+ =?us-ascii?Q?f8kYs9KJLd7q0k4vMuHA5mLe+y4VG1rcDbsbBAuLSZmL3zYXNg6Z+XjvBo3W?=
+ =?us-ascii?Q?G+cNqJWRA9mvMFW0fuB3l0hDiFEO1CBTcVC/K5hgYFVUzfnA1yTLHVQnuJ3N?=
+ =?us-ascii?Q?Nq4++7xEuCqICG2QdnDXxM9S8c9zzRhiXZ3Sxm4/T3xojtSkDZkriR512yJI?=
+ =?us-ascii?Q?PECgXFVwdUAgi3bfv9tpgUosVI8qL04YC4gqo9u+1NdnNbFwCwFcZ/PNLwnc?=
+ =?us-ascii?Q?aFER9SAYbkotICSSW72MlrEmQF1rRl4/ir1U8WhNOeKgzJQtlNOxBmuuPdXQ?=
+ =?us-ascii?Q?It148zVew5b+D1A76gIEWP87YWEzZqEKu+MG8xl5HiJFPx7qC8GzYEWE5Yvt?=
+ =?us-ascii?Q?dPsuKUo37yMJdYaBQmOyVEXR9cqttlZgtS7BSaR1uWNlLwHwkVI5jcZ/ObyK?=
+ =?us-ascii?Q?JHbX8I2nBb2J3z/LgBHx0njAz3aDxufJXJcH3bbeIT6QYcZp7NNEGxLE+kpx?=
+ =?us-ascii?Q?7+6WoodE0Qq330URJ9MMCggsVECuDFJkiS8+ktHZmlulUt+05pjRJiwYxOEC?=
+ =?us-ascii?Q?sGvlO4EV3IUOr1dqCePUFKUSUrIOaOhGwQBlnFm0aU7WTeNjcWaAxmQIGq5N?=
+ =?us-ascii?Q?gBSnQ7Tp3COyADjn75Dtz3v/X7cI0pWuAaT2FnVkQQw0UocWA3R8Ujzfk2cn?=
+ =?us-ascii?Q?l94lWCCACyN8dakFhaRxEApEPnM9RTaJNKCMzPF4EdyPhgoIUee9db4v7cv0?=
+ =?us-ascii?Q?4mjI9Mj4CLJd1PiKlQjfaw0slH/dsvajSb1hwtRe4jpXCRngEAJfkHo1calN?=
+ =?us-ascii?Q?/qge5Zulkktawi2Zo8N/UIn9F5/2xFxNULKJ2LHcTUi404LskZP6JeKopRL6?=
+ =?us-ascii?Q?IwWAbXdqtJ6EwuMTVYSEIGbQ9z5Km0BNUSB7h6fIbCPZFXe8MiGL0M1ggiw7?=
+ =?us-ascii?Q?SNckN3O11oqWSKYIb6UdwgWa36hZ86PRv5YJOnabPkwuwVp4+PiD?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d0392ed7-f3ef-4ecc-6435-08df5d1f2716
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 15:54:09.3133
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lEl4lEeA3e3x+e0+s8RVIL1r4U5iUo7Y1gTKKHZ1ORKu4eQls+8QPHhJAp4bFfwK9UW3PzMPmJ/hTjVisql5E3+cvAcnO6mB+U1ezTBrS1nTE3krCuD9+hZ9N3nJ6H1r
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR04MB022814
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_075415_828701_8F2769E7 
+X-CRM114-Status: GOOD (  35.03  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,217 +138,205 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MTIgcG90ZW50aWFsCmlzc3VlcyB0byBjb25zaWRlcjoKLSBbSGlnaF0gaTNjOiBodWI6IGRlYWRs
-b2NrIG9uIHBhcmVudCBpM2NfYnVzLmxvY2sgaW4KICBwM2gyeDR4X2liaV9oYW5kbGVyKCkKLSBb
-TWVkaXVtXSBpM2M6IGh1YjogSUJJIGVuYWJsZWQgYmVmb3JlIFNNQnVzIElCSSBtYXNrIGFuZCB0
-YXJnZXQKICBmbG93LWNvbnRyb2wgc2V0dXAKLSBbTWVkaXVtXSBpM2M6IGh1YjogcHJvYmUgdW5j
-b25kaXRpb25hbGx5IGVuYWJsZXMgSUJJLCBibG9ja2luZyBwYXJlbnQKICBydW50aW1lIFBNCi0g
-W01lZGl1bV0gaTNjOiBodWI6IHAzaDJ4NHg6IGh1Yi13aWRlIGV0eF9tdXRleCBzdGFsbHMgSUJJ
-IFJYIGJlaGluZAogIFNNQnVzIHBvbGxpbmcKLSBbTWVkaXVtXSBpM2M6IGh1YjogcDNoMng0eDog
-Zml4ZWQgUkNWX0JVRl8wIGJlZm9yZSBSQ1ZfQlVGXzEgb3JkZXIKICByZW9yZGVycyBwYWNrZXRz
-Ci0gW01lZGl1bV0gaTNjOiBodWI6IHAzaDJ4NHg6IHVuc2VydmljZWQgUlggYnVmZmVycyBjYW4g
-d2VkZ2UgZG93bnN0cmVhbQogIFNEQSBsb3cKLSBbTG93XSBpM2M6IGh1YjogcDNoMng0eDogdXNl
-IG9mIGRlcHJlY2F0ZWQgLnJlZ19zbGF2ZS8udW5yZWdfc2xhdmUKICBjYWxsYmFja3MKLSBbTG93
-XSBpM2M6IGh1YjogcDNoMng0eDogJXUgZm9ybWF0IHVzZWQgZm9yIGludCBpIGluCiAgcDNoMng0
-eF9pYmlfaGFuZGxlcigpCi0gW0xvd10gaTNjOiBodWI6IHAzaDJ4NHg6IHNoYXJlZCBpc19yZWdp
-c3RlcmVkIGJ5cGFzc2VzIFNNQnVzIGd1YXJkIGluCiAgSUJJIGhhbmRsZXIKLSBbTG93XSBpM2M6
-IGh1YjogcDNoMng0eDogdW4tcmF0ZWxpbWl0ZWQgZGV2X2VycigpIGluIFNNQnVzIElCSSBSWCBw
-YXRoCi0gW0xvd10gaTNjOiBodWI6IHAzaDJ4NHhfcmVhZF9zbWJ1c19hZ2VudF9yeF9idWYoKSBp
-Z25vcmVzIGFkZHJlc3MgUi9XCiAgYml0Ci0gW0xvd10gaTNjOiBodWI6IHAzaDJ4NHg6IHAzaDJ4
-NHhfcmVhZF9zbWJ1c19hZ2VudF9yeF9idWYoKSBpZ25vcmVzCiAgc2xhdmUgZXJyb3JzCi0tCgpj
-b21taXQgMTk4MTM3MmFkYzgzYWUwYzczMWFkMjU0NDNhZGY0YmY5ZGY2ZGQyOQpBdXRob3I6IExh
-a3NoYXkgUGlwbGFuaSA8bGFrc2hheS5waXBsYW5pQG54cC5jb20+CgppM2M6IGh1YjogcDNoMng0
-eDogQWRkIFNNQnVzIHNsYXZlIG1vZGUgc3VwcG9ydAoKVGhpcyBjb21taXQgYWRkcyBTTUJ1cyBz
-bGF2ZSBtb2RlIHN1cHBvcnQgZm9yIHRoZSBQM0gyeDR4IGh1YiBTTUJ1cwp0YXJnZXQgcG9ydHMg
-YmVoaW5kIENPTkZJR19JMkNfU0xBVkUuICBJdCByZXF1ZXN0cyBhbiB1cHN0cmVhbSBJM0MgSUJJ
-CnRvIGRyYWluIHRoZSB0YXJnZXQgcmVjZWl2ZSBidWZmZXJzIGFuZCBmb3J3YXJkcyByZWNlaXZl
-ZCBwYXlsb2FkcyB0bwpyZWdpc3RlcmVkIEkyQyBzbGF2ZSBjbGllbnRzIHZpYSBpMmNfc2xhdmVf
-ZXZlbnQoKS4KCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvaTNjL2h1Yi9wM2gyODQwX2kzY19odWJf
-aTNjLmMgYi9kcml2ZXJzL2kzYy9odWIvcDNoMjg0MF9pM2NfaHViX2kzYy5jCj4gaW5kZXggMzY0
-OGJkNzRjNGQ4Mi4uZDkxMzQyODEyMjJlMiAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL2kzYy9odWIv
-cDNoMjg0MF9pM2NfaHViX2kzYy5jCj4gKysrIGIvZHJpdmVycy9pM2MvaHViL3AzaDI4NDBfaTNj
-X2h1Yl9pM2MuYwoKWyAuLi4gXQoKPiBAQCAtNzksNiArODcsMTYgQEAgc3RhdGljIHZvaWQgcDNo
-Mng0eF9kaXNjb25uZWN0X2kzY19wb3J0cyh2b2lkICpkYXRhKQo+ICAJaTNjX2h1Yl9yZWxlYXNl
-X3BhcmVudF9hZGRyc2xvdHMoaHViLT5odWIsIHJldCA9PSAwKTsKPiAgfQo+ICAKPiArI2lmIElT
-X0VOQUJMRUQoQ09ORklHX0kyQ19TTEFWRSkKPiArc3RhdGljIHZvaWQgcDNoMng0eF9mcmVlX2li
-aSh2b2lkICpkYXRhKQo+ICt7Cj4gKwlzdHJ1Y3QgaTNjX2RldmljZSAqaTNjZGV2ID0gZGF0YTsK
-PiArCj4gKwlpM2NfZGV2aWNlX2Rpc2FibGVfaWJpKGkzY2Rldik7Cj4gKwlpM2NfZGV2aWNlX2Zy
-ZWVfaWJpKGkzY2Rldik7Cj4gK30KPiArI2VuZGlmCgpbU2V2ZXJpdHk6IEhpZ2hdCkNhbiBzeW5j
-aHJvbm91cyByZWdtYXAgSS9PIGluc2lkZSBwM2gyeDR4X2liaV9oYW5kbGVyKCkgZGVhZGxvY2sg
-b24gdGhlCnBhcmVudCBpM2NfYnVzLmxvY2s/CgpGb3IgYW4gSTNDLWF0dGFjaGVkIGh1YiwgcmVn
-bWFwIHJlYWRzIGFuZCB3cml0ZXMgZ28gdGhyb3VnaAppM2NfZGV2aWNlX2RvX3hmZXJzKCksIHdo
-aWNoIGFjcXVpcmVzIGRvd25fcmVhZCgmcGFyZW50LT5idXMubG9jaykuCnAzaDJ4NHhfaWJpX2hh
-bmRsZXIoKSBydW5zIG9uIGRldi0+aWJpLT53cSwgd2hpY2ggdGhlIEkzQyBjb3JlIGZsdXNoZXMK
-YW5kIGRlc3Ryb3lzIHdoaWxlIGhvbGRpbmcgcGFyZW50LT5idXMubG9jazoKCkNQVTAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICBkZXYtPmliaS0+d3EKLS0tLSAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgIC0tLS0KX19pM2NfbWFzdGVyX2FkZF9pM2NfZGV2X2xvY2tlZCgpCiAgZG93
-bl93cml0ZSgmcGFyZW50LT5idXMubG9jaykKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIHAzaDJ4NHhfaWJpX2hhbmRsZXIoKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICByZWdtYXBfcmVhZCgpIC0+IGkzY19kZXZpY2VfZG9feGZlcnMoKQogICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgIGRvd25fcmVhZCgmcGFyZW50LT5idXMubG9jaykKICBp
-M2NfZGV2X2ZyZWVfaWJpX2xvY2tlZCgpCiAgICBkZXN0cm95X3dvcmtxdWV1ZShpYmktPndxKSAg
-ICA8LS0gZGVhZGxvY2sKCiAqKiogREVBRExPQ0sgKioqCgpUaGUgc2FtZSBsb2NrIGludmVyc2lv
-biBjYW4gd2VkZ2UgZHJpdmVyIHVuYmluZCBpbiBwM2gyeDR4X2ZyZWVfaWJpKCksCndoZXJlIGkz
-Y19kZXZpY2VfZGlzYWJsZV9pYmkoKSBhbmQgaTNjX2RldmljZV9mcmVlX2liaSgpIHdhaXQgb24K
-ZGV2LT5pYmktPndxIHVuZGVyIGRvd25fcmVhZCgmcGFyZW50LT5idXMubG9jaykgd2hpbGUgYSBj
-b25jdXJyZW50Cm1haW50ZW5hbmNlIHdyaXRlciBxdWV1ZXMgb24gZG93bl93cml0ZSgmcGFyZW50
-LT5idXMubG9jaykuICBEZWZlcnJpbmcKdGhlIHJlZ21hcCBJL08gdG8gYSBkcml2ZXItb3duZWQg
-d29ya3F1ZXVlIGNhbmNlbGxlZCBiZWZvcmUKcDNoMng0eF9mcmVlX2liaSgpIHdvdWxkIGF2b2lk
-IHRha2luZyBwYXJlbnQtPmJ1cy5sb2NrIGZyb20gZGV2LT5pYmktPndxLgoKWyAuLi4gXQoKPiBA
-QCAtMjA4LDUgKzIyNiwzOCBAQCBpbnQgcDNoMng0eF90cF9pM2NfYWxnbyhzdHJ1Y3QgcDNoMng0
-eF9pM2NfaHViX2RldiAqcDNoMng0eF9odWIpCj4gIAkJcDNoMng0eF9odWItPnRwX2J1c1t0cF0u
-aXNfcmVnaXN0ZXJlZCA9IHRydWU7Cj4gIAl9Cj4gIAo+ICsjaWYgSVNfRU5BQkxFRChDT05GSUdf
-STJDX1NMQVZFKQo+ICsJcDNoMng0eF9odWItPnNsYXZlX3J4X2J1ZmZlciA9IGRldm1fa3phbGxv
-YyhwM2gyeDR4X2h1Yi0+ZGV2LAo+ICsJCQkJCQkgICAgUDNIMlg0WF9TTUJVU19UQVJHRVRfUEFZ
-TE9BRF9TSVpFLAo+ICsJCQkJCQkgICAgR0ZQX0tFUk5FTCk7Cj4gKwlpZiAoIXAzaDJ4NHhfaHVi
-LT5zbGF2ZV9yeF9idWZmZXIpCj4gKwkJcmV0dXJuIC1FTk9NRU07Cj4gKwo+ICsJcmV0ID0gaTNj
-X2RldmljZV9yZXF1ZXN0X2liaShwM2gyeDR4X2h1Yi0+aTNjZGV2LCAmcDNoMng0eF9pYmlyZXEp
-OwoKW1NldmVyaXR5OiBNZWRpdW1dClNob3VsZCBJQkkgc2V0dXAgYmUgc2tpcHBlZCB3aGVuIG5v
-IFNNQnVzIHBvcnRzIGFyZSBjb25maWd1cmVkIGFuZAplbmFibGVkIG9uIGRlbWFuZCB3aGVuIGEg
-c2xhdmUgaXMgcmVnaXN0ZXJlZD8KClVuY29uZGl0aW9uYWxseSBjYWxsaW5nIGkzY19kZXZpY2Vf
-ZW5hYmxlX2liaSgpIGF0IHByb2JlIGhvbGRzIGEgcnVudGltZQpQTSByZWZlcmVuY2UgdmlhIGkz
-Y19idXNfcnBtX2dldCgpIGZvciB0aGUgZW50aXJlIGRyaXZlciBsaWZldGltZSBvbgptYXN0ZXJz
-IHdpdGggcnBtX2FsbG93ZWQgc2V0IGFuZCBycG1faWJpX2FsbG93ZWQgY2xlYXIgKHN1Y2ggYXMK
-YW1kLXB0LWkzYy1oY2kpLCBwZXJtYW5lbnRseSBibG9ja2luZyBydW50aW1lIHN1c3BlbmQuICBJ
-dCBhbHNvIGFsbG9jYXRlcwphIGRlZGljYXRlZCBXUV9NRU1fUkVDTEFJTSB8IFdRX0hJR0hQUkkg
-d29ya3F1ZXVlLCBzaXggSUJJIHNsb3RzLCBhbmQKc2xhdmVfcnhfYnVmZmVyIGV2ZW4gb24gcHVy
-ZS1JM0Mgb3IgU01CdXMgbWFzdGVyLW9ubHkgc2V0dXBzLgoKPiArCWlmIChyZXQpIHsKPiArCQlk
-ZXZfd2FybihwM2gyeDR4X2h1Yi0+ZGV2LAo+ICsJCQkgIklCSSBub3QgYXZhaWxhYmxlLCBTTUJ1
-cyBzbGF2ZSBtb2RlIGRpc2FibGVkXG4iKTsKPiArCQlwM2gyeDR4X2h1Yi0+aWJpX3JlYWR5ID0g
-ZmFsc2U7Cj4gKwl9IGVsc2Ugewo+ICsJCXJldCA9IGkzY19kZXZpY2VfZW5hYmxlX2liaShwM2gy
-eDR4X2h1Yi0+aTNjZGV2KTsKCltTZXZlcml0eTogTWVkaXVtXQpJcyBJQkkgZW5hYmxlZCBoZXJl
-IGJlZm9yZSBTTUJ1cyBhZ2VudCBJQkkgbWFza2luZyBhbmQgdGFyZ2V0CmZsb3ctY29udHJvbCBz
-ZXR1cCBoYXZlIHJ1bj8KCnAzaDJ4NHhfaTNjX2h1Yl9wcm9iZSgpIGNhbGxzIHAzaDJ4NHhfdHBf
-aTNjX2FsZ28oKSBiZWZvcmUKcDNoMng0eF90cF9zbWJ1c19hbGdvKCksIHNvIHVwc3RyZWFtIElC
-SXMgY2FuIGZpcmUgYmVmb3JlClAzSDJYNFhfVFBfU01CVVNfQUdOVF9JQklfQ09ORklHIGlzIGNs
-ZWFyZWQgaWYgYW55IHBvcnQgYml0cyB3ZXJlIGxlZnQKc2V0IGZyb20gcmVzZXQgZGVmYXVsdHMg
-b3IgYSBwcmV2aW91cyB1bmJpbmQuICBJbiBhZGRpdGlvbiwKcDNoMng0eF90cF9zbWJ1c19hbGdv
-KCkgY2FsbHMgaTJjX2FkZF9hZGFwdGVyKCkgYmVmb3JlIHVwZGF0aW5nClAzSDJYNFhfT05DSElQ
-X1REX0FORF9TTUJVU19BR05UX0NPTkYsIGFsbG93aW5nIERUIHNsYXZlIGNsaWVudHMgdG8KcmVn
-aXN0ZXIgYW5kIHJlY2VpdmUgdHJhZmZpYyBiZWZvcmUgYnVmZmVyLWZ1bGwgU0RBLWxvdyBmbG93
-IGNvbnRyb2wgaXMKZW5hYmxlZCBhbmQgbG9vcGJhY2sgaXMgY2xlYXJlZC4KCkNsZWFyaW5nIFAz
-SDJYNFhfVFBfU01CVVNfQUdOVF9JQklfQ09ORklHIGJlZm9yZSBlbmFibGluZyBJQkkgYW5kCnBy
-b2dyYW1taW5nIFAzSDJYNFhfT05DSElQX1REX0FORF9TTUJVU19BR05UX0NPTkYgYmVmb3JlIHJl
-Z2lzdGVyaW5nIHRoZQpTTUJ1cyBhZGFwdGVycyB3b3VsZCBjbG9zZSBib3RoIHdpbmRvd3MuCgo+
-IGRpZmYgLS1naXQgYS9kcml2ZXJzL2kzYy9odWIvcDNoMjg0MF9pM2NfaHViX3NtYnVzLmMgYi9k
-cml2ZXJzL2kzYy9odWIvcDNoMjg0MF9pM2NfaHViX3NtYnVzLmMKPiBpbmRleCA2MTEyOTBmMDJm
-NDM3Li42ODc3YTdlMjhhMjRjIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvaTNjL2h1Yi9wM2gyODQw
-X2kzY19odWJfc21idXMuYwo+ICsrKyBiL2RyaXZlcnMvaTNjL2h1Yi9wM2gyODQwX2kzY19odWJf
-c21idXMuYwoKWyAuLi4gXQoKPiArCS8qIG5vdGlmeSBzbGF2ZSBkcml2ZXIgYWJvdXQgcmVjZWl2
-ZWQgZGF0YSAqLwo+ICsJaWYgKChjbGllbnQtPmFkZHIgJiAweDdmKSA9PSAoc2xhdmVfYWRkcmVz
-cyA+PiAxKSkgewo+ICsJCWFkZHIgPSBzbGF2ZV9hZGRyZXNzID4+IDE7CgpbU2V2ZXJpdHk6IExv
-d10KU2hvdWxkIHRoaXMgY2hlY2sgdmVyaWZ5IHRoYXQgdGhlIFIvVyBiaXQgaW4gc2xhdmVfYWRk
-cmVzcyBpcyBjbGVhcgpiZWZvcmUgZGVsaXZlcmluZyBJMkNfU0xBVkVfV1JJVEVfUkVRVUVTVEVE
-PwoKU2hpZnRpbmcgc2xhdmVfYWRkcmVzcyByaWdodCBieSAxIGRpc2NhcmRzIGJpdCAwLiAgSWYg
-dGhlIGhhcmR3YXJlIGV2ZXIKbGF0Y2hlcyBhIHJlYWQtYWRkcmVzc2VkIGZyYW1lIGludG8gUDNI
-Mlg0WF9UQVJHRVRfQlVGRl9BRERSRVNTLCB0aGUKZHJpdmVyIHdvdWxkIGRpc3BhdGNoIGEgc3B1
-cmlvdXMgd3JpdGUgZXZlbnQgdG8gdGhlIHNsYXZlIGJhY2tlbmQsCnZpb2xhdGluZyBEb2N1bWVu
-dGF0aW9uL2kyYy9zbGF2ZS1pbnRlcmZhY2UucnN0OyBjaGVja2luZwohKHNsYXZlX2FkZHJlc3Mg
-JiBCSVQoMCkpIHByZXZlbnRzIHRoYXQuCgo+ICsJCWkyY19zbGF2ZV9ldmVudChjbGllbnQsCj4g
-KwkJCQlJMkNfU0xBVkVfV1JJVEVfUkVRVUVTVEVELCAmYWRkcik7Cj4gKwkJZm9yIChpID0gMDsg
-aSA8IHBhY2tldF9sZW47IGkrKykgewo+ICsJCQl0ZW1wID0gc2xhdmVfcnhfYnVmZmVyW2ldOwo+
-ICsJCQlpMmNfc2xhdmVfZXZlbnQoY2xpZW50LAo+ICsJCQkJCUkyQ19TTEFWRV9XUklURV9SRUNF
-SVZFRCwgJnRlbXApOwo+ICsJCX0KPiArCQlpMmNfc2xhdmVfZXZlbnQoY2xpZW50LCBJMkNfU0xB
-VkVfU1RPUCwgJnRlbXApOwo+ICsJfQoKW1NldmVyaXR5OiBMb3ddClNob3VsZCBub24temVybyBy
-ZXR1cm5zIGZyb20gaTJjX3NsYXZlX2V2ZW50KCkgc2tpcCB0aGUgcmVtYWluaW5nCkkyQ19TTEFW
-RV9XUklURV9SRUNFSVZFRCBldmVudHMgYW5kIGp1bXAgdG8gSTJDX1NMQVZFX1NUT1A/CgpQZXIg
-RG9jdW1lbnRhdGlvbi9pMmMvc2xhdmUtaW50ZXJmYWNlLnJzdCwgZnVydGhlciBkYXRhIGJ5dGVz
-IG11c3Qgbm90IGJlCmRlbGl2ZXJlZCBhZnRlciBJMkNfU0xBVkVfV1JJVEVfUkVRVUVTVEVEIG9y
-IEkyQ19TTEFWRV9XUklURV9SRUNFSVZFRApyZXR1cm5zIGFuIGVycm5vLiAgRm9yIGV4YW1wbGUs
-IHNzaWZfYm1jX2NiKCkgcmV0dXJucyAtRUJVU1kgb24KSTJDX1NMQVZFX1dSSVRFX1JFUVVFU1RF
-RCB3aGlsZSBidXN5LCBhbmQgY29udGludWluZyB0byBwdXNoIHdyaXRlIGFuZApzdG9wIGV2ZW50
-cyBvdmVyd3JpdGVzIGl0cyB1bnJlYWQgcmVxdWVzdCBidWZmZXIuCgpbIC4uLiBdCgo+ICsJcGF5
-bG9hZF9ieXRlX3R3byA9IGRhdGFbMV07Cj4gKwlndWFyZChtdXRleCkoJnAzaDJ4NHhfaTNjX2h1
-Yi0+ZXR4X211dGV4KTsKCltTZXZlcml0eTogTWVkaXVtXQpDYW4gdGFraW5nIHRoZSBodWItd2lk
-ZSBldHhfbXV0ZXggaGVyZSBzdGFsbCBTTUJ1cyBzbGF2ZSByZWNlcHRpb24gYmVoaW5kCnVucmVs
-YXRlZCBtYXN0ZXIgdHJhbnNmZXJzPwoKcDNoMng0eF90cF9pMmNfeGZlcigpIGhvbGRzIGV0eF9t
-dXRleCBhY3Jvc3MgbXVsdGktbWVzc2FnZSB0cmFuc2ZlcnMgYW5kCnVwIHRvIDUwIG1zIG9mIHN0
-YXR1cyBwb2xsaW5nIGluIHAzaDJ4NHhfcmVhZF9zbWJ1c190cmFuc2FjdGlvbl9zdGF0dXMoKS4K
-QmVjYXVzZSBwM2gyeDR4X2liaV9oYW5kbGVyKCkgcnVucyBvbiBhIHNpbmdsZSBvcmRlcmVkIHdv
-cmtxdWV1ZSB3aXRoIHNpeApJQkkgc2xvdHMsIGJsb2NraW5nIG9uIGV0eF9tdXRleCBkZWxheXMg
-ZHJhaW5pbmcgdGhlIHR3by1lbnRyeSB0YXJnZXQgUlgKYnVmZmVycyBvbiBhbGwgcG9ydHMsIHJp
-c2tpbmcgZG93bnN0cmVhbSB0aW1lb3V0cyBvciBidWZmZXIgb3ZlcmZsb3dzLgpwM2gyeDR4X3Jl
-YWRfc21idXNfYWdlbnRfcnhfYnVmKCkgYWxzbyBpbnZva2VzIGkyY19zbGF2ZV9ldmVudCgpIHdo
-aWxlCnN0aWxsIGhvbGRpbmcgZXR4X211dGV4IGFuZCBiZWZvcmUgcmVsZWFzaW5nIHRoZSBoYXJk
-d2FyZSBidWZmZXIgdmlhCmZsYWdfY2xlYXIuCgo+ICsKPiArCWZvciAoaSA9IDA7IGkgPCBwM2gy
-eDR4LT5udW1fdGFyZ2V0X3BvcnRzOyArK2kpIHsKPiArCQlpZiAoISgocGF5bG9hZF9ieXRlX3R3
-byA+PiBpKSAmIDB4MDEpKQo+ICsJCQljb250aW51ZTsKPiArCj4gKwkJaWYgKCFwM2gyeDR4X2kz
-Y19odWItPnRwX2J1c1tpXS5pc19yZWdpc3RlcmVkKSB7CgpbU2V2ZXJpdHk6IExvd10KRG9lcyBj
-aGVja2luZyB0cF9idXNbaV0uaXNfcmVnaXN0ZXJlZCBsZXQgSTNDLW1vZGUgcG9ydHMgYnlwYXNz
-IHRoaXMKdW5yZWdpc3RlcmVkLVNNQnVzLXBvcnQgZ3VhcmQ/CgpwM2gyeDR4X3RwX2kzY19hbGdv
-KCkgc2V0cyBpc19yZWdpc3RlcmVkID0gdHJ1ZSBmb3IgSTNDIHBvcnRzIGFzIHdlbGwsIHNvCmEg
-c3RhbGUgb3Igc3B1cmlvdXMgSUJJIGJpdCBmb3IgYW4gSTNDIHBvcnQgd291bGQgZmFsbCB0aHJv
-dWdoIHRvIHBhZ2VkClNNQnVzIHJlZ2lzdGVyIHJlYWRzIGluc3RlYWQgb2YgdGFraW5nIHRoaXMg
-cGF0aC4gIENoZWNraW5nCnRwX2J1c1tpXS50cF9zbWJ1c19hZGFwdGVyIChvciBtb2RlID09IFAz
-SDJYNFhfVFBfTU9ERV9TTUJVUykgd291bGQgbWF0Y2gKb25seSBTTUJ1cyBwb3J0cy4KCj4gKwkJ
-CWRldl9kYmcoJmkzY2Rldi0+ZGV2LCAiSUJJIGZvciB1bnJlZ2lzdGVyZWQgU01CdXMgcG9ydCAl
-dVxuIiwgaSk7CgpbU2V2ZXJpdHk6IExvd10KVGhpcyBpc24ndCBhIHJ1bnRpbWUgYnVnLCBidXQg
-aSBpcyBkZWNsYXJlZCBhcyBpbnQgd2hpbGUgdGhlIGZvcm1hdApzcGVjaWZpZXIgaXMgJXUgKHVu
-bGlrZSAlZCB1c2VkIGxhdGVyIGluIHRoZSBzYW1lIGxvb3ApLCB3aGljaCB0cmlnZ2VycwotV2Zv
-cm1hdC1zaWduZWRuZXNzIHdhcm5pbmdzLgoKWyAuLi4gXQoKPiArCQkvKiBTZXJ2aWNlIHRoZSBy
-ZWNlaXZlIGZsYWdzIGluZGVwZW5kZW50bHkgb2YgdGhlIG92ZXJmbG93IGZsYWcuICovCj4gKwkJ
-aWYgKHRhcmdldF9wb3J0X3N0YXR1cyAmIFAzSDJYNFhfVEFSR0VUX0JVRl8wX1JFQ0VJVkUpCj4g
-KwkJCXAzaDJ4NHhfcmVhZF9zbWJ1c19hZ2VudF9yeF9idWYoaTNjZGV2LCBSQ1ZfQlVGXzAsIGkp
-Owo+ICsKPiArCQlpZiAodGFyZ2V0X3BvcnRfc3RhdHVzICYgUDNIMlg0WF9UQVJHRVRfQlVGXzFf
-UkVDRUlWRSkKPiArCQkJcDNoMng0eF9yZWFkX3NtYnVzX2FnZW50X3J4X2J1ZihpM2NkZXYsIFJD
-Vl9CVUZfMSwgaSk7CgpbU2V2ZXJpdHk6IE1lZGl1bV0KQ2FuIGFsd2F5cyBzZXJ2aWNpbmcgUkNW
-X0JVRl8wIGJlZm9yZSBSQ1ZfQlVGXzEgZGVsaXZlciBTTUJ1cyBzbGF2ZQpwYWNrZXRzIG91dCBv
-ZiBvcmRlcj8KCklmIFBhY2tldCAxIGZpbGxzIEJVRl8wIGFuZCBQYWNrZXQgMiBhcnJpdmVzIGlu
-IEJVRl8xIHdoaWxlIElCSSAxIGlzCnJlYWRpbmcgQlVGXzAsIElCSSAxIGNsZWFycyBCVUZfMF9S
-RUNFSVZFIGFuZCBleGl0cyB3aXRob3V0IHNlZWluZyBCVUZfMS4KSWYgUGFja2V0IDMgdGhlbiBm
-aWxscyB0aGUgbmV3bHkgZnJlZWQgQlVGXzAgYmVmb3JlIElCSSAyIHJlYWRzCnRhcmdldF9wb3J0
-X3N0YXR1cywgSUJJIDIgc2VlcyBib3RoIHJlY2VpdmUgZmxhZ3Mgc2V0IGFuZCBkZWxpdmVycwpQ
-YWNrZXQgMyBhaGVhZCBvZiBQYWNrZXQgMiwgYnJlYWtpbmcgc2VxdWVuY2VkIHByb3RvY29scyBs
-aWtlCm11bHRpLXBhY2tldCBNQ1RQIG92ZXIgU01CdXMuCgo+ICsKPiArCQlpZiAodGFyZ2V0X3Bv
-cnRfc3RhdHVzICYgUDNIMlg0WF9UQVJHRVRfQlVGX09WUkZMKSB7Cj4gKwkJCS8qCj4gKwkJCSAq
-IFRoZSBoZWxwZXJzIGhhbmRsZSByZWNlaXZlLWZsYWcgYWNrbm93bGVkZ21lbnQuIENsZWFyIG9u
-bHkKPiArCQkJICogb3ZlcmZsb3cgaGVyZSwgYXMgYSByZWxlYXNlZCBidWZmZXIgbWF5IGFscmVh
-ZHkgaGF2ZSByZWZpbGxlZC4KPiArCQkJICovCj4gKwkJCXJlZ21hcF93cml0ZShwM2gyeDR4X2kz
-Y19odWItPnJlZ21hcCwKPiArCQkJCSAgICAgUDNIMlg0WF9UUDBfU01CVVNfQUdOVF9TVFMgKyBp
-LAo+ICsJCQkJICAgICBQM0gyWDRYX1RBUkdFVF9CVUZfT1ZSRkwpOwo+ICsJCQlkZXZfZXJyKCZp
-M2NkZXYtPmRldiwKPiArCQkJCSJTTUJ1cyByZWNlaXZlIGJ1ZmZlciBvdmVyZmxvdyBvbiBwb3J0
-ICVkXG4iLCBpKTsKPiArCQl9CgpbU2V2ZXJpdHk6IExvd10KU2hvdWxkIHRoaXMgb3ZlcmZsb3cg
-bG9nIChhbmQgdGhlIHBlci1wYWNrZXQgZGV2X2VycigpIGNhbGxzIGluCnAzaDJ4NHhfcmVhZF9z
-bWJ1c19hZ2VudF9yeF9idWYoKSBhbmQgcDNoMng0eF9pYmlfaGFuZGxlcigpKSBiZQpyYXRlbGlt
-aXRlZD8KCk92ZXJmbG93IGhhcHBlbnMgd2hlbiBSWCB0cmFmZmljIGFscmVhZHkgb3V0cGFjZXMg
-YnVmZmVyIGRyYWluaW5nLCBzbwp1bi1yYXRlbGltaXRlZCBkZXZfZXJyKCkgY2FsbHMgdW5kZXIg
-ZXR4X211dGV4IG9uIHRoZSBvcmRlcmVkIElCSSB3b3JrZXIKY2FuIGZsb29kIHRoZSBjb25zb2xl
-IGFuZCB3b3JzZW4gcGFja2V0IGxvc3MuCgpbIC4uLiBdCgo+ICsJCXJldCA9IHJlZ21hcF9jbGVh
-cl9iaXRzKGh1Yi0+cmVnbWFwLAo+ICsJCQkJCVAzSDJYNFhfVFBfU01CVVNfQUdOVF9JQklfQ09O
-RklHLAo+ICsJCQkJCWJ1cy0+dHBfbWFzayk7CgpbU2V2ZXJpdHk6IE1lZGl1bV0KQ2FuIG1hc2tp
-bmcgdGhlIHBvcnQgSUJJIHdpdGhvdXQgY2xlYXJpbmcgcGVuZGluZyByZWNlaXZlIGZsYWdzIG9y
-Cm1hbmFnaW5nIFRBUkdFVF9BR0VOVF9CVUZfRlVMTF9TREFfTE9XX0VOIHdlZGdlIHRoZSBkb3du
-c3RyZWFtIFNNQnVzCnNlZ21lbnQgd2l0aCBTREEgaGVsZCBsb3c/CgpwM2gyeDR4X3RwX3NtYnVz
-X2FsZ28oKSBnbG9iYWxseSBlbmFibGVzIFRBUkdFVF9BR0VOVF9CVUZfRlVMTF9TREFfTE9XX0VO
-CmluIFAzSDJYNFhfT05DSElQX1REX0FORF9TTUJVU19BR05UX0NPTkYsIGFuZCB0YXJnZXQgUlgg
-YnVmZmVycyBrZWVwCmZpbGxpbmcgd2hpbGUgdGhlIHBvcnQgSUJJIGlzIG1hc2tlZC4gIElmIGJv
-dGggYnVmZmVycyBmaWxsIHJpZ2h0IGJlZm9yZQpwM2gyeDR4X3RwX2kyY191bnJlZ19zbGF2ZSgp
-IG1hc2tzIHRoZSBJQkksIG9yIHdoaWxlIG5vIHNsYXZlIGlzCnJlZ2lzdGVyZWQsIG5vdGhpbmcg
-Y2xlYXJzIEJVRl9SRUNFSVZFRF9GTEFHX01BU0sgYW5kIHRoZSBodWIgaG9sZHMgU0RBCmxvdyBp
-bmRlZmluaXRlbHksIGJsb2NraW5nIGJvdGggZG93bnN0cmVhbSBwZWVycyBhbmQgbWFzdGVyIHRy
-YW5zZmVycyBvbgp0aGF0IHBvcnQuCgpbIC4uLiBdCgo+IEBAIC0yNDksNiArNTYyLDEwIEBAIHN0
-YXRpYyBjb25zdCBzdHJ1Y3QgaTJjX2FkYXB0ZXJfcXVpcmtzIHAzaDJ4NHhfdHBfaTJjX3F1aXJr
-cyA9IHsKPiAgICovCj4gIHN0YXRpYyBzdHJ1Y3QgaTJjX2FsZ29yaXRobSBwM2gyeDR4X3RwX2ky
-Y19hbGdvcml0aG0gPSB7Cj4gIAkubWFzdGVyX3hmZXIgICAgPSBwM2gyeDR4X3RwX2kyY194ZmVy
-LAo+ICsjaWYgSVNfRU5BQkxFRChDT05GSUdfSTJDX1NMQVZFKQo+ICsJLnJlZ19zbGF2ZSA9IHAz
-aDJ4NHhfdHBfaTJjX3JlZ19zbGF2ZSwKPiArCS51bnJlZ19zbGF2ZSA9IHAzaDJ4NHhfdHBfaTJj
-X3VucmVnX3NsYXZlLAo+ICsjZW5kaWYKPiAgCS5mdW5jdGlvbmFsaXR5ICA9IHAzaDJ4NHhfdHBf
-c21idXNfZnVuY3MsCj4gIH07CgpbU2V2ZXJpdHk6IExvd10KU2hvdWxkIHRoZXNlIHVzZSAucmVn
-X3RhcmdldCBhbmQgLnVucmVnX3RhcmdldCBpbnN0ZWFkIG9mIHRoZSBkZXByZWNhdGVkCi5yZWdf
-c2xhdmUgYW5kIC51bnJlZ19zbGF2ZSBhbGlhc2VzIGluIHN0cnVjdCBpMmNfYWxnb3JpdGhtPwoK
-LS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8y
-MDI2MTIxODA2NTAwNC4zOTE1MzE3LTEtbGFrc2hheS5waXBsYW5pQG54cC5jb20/cGFydD0xMQoK
-LS0gCmxpbnV4LWkzYyBtYWlsaW5nIGxpc3QKbGludXgtaTNjQGxpc3RzLmluZnJhZGVhZC5vcmcK
-aHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1pM2MK
+On Fri, Dec 18, 2026 at 09:48:24AM +0530, Patil, Shubham Sanjay wrote:
+>
+>
+> On 12/17/2026 9:40 PM, Frank Li wrote:
+> > Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
+> >
+> >
+> > On Thu, Dec 17, 2026 at 05:18:18PM +0530, Shubham Patil wrote:
+> > > Add hot-join support for the AMD AXI I3C master controller.
+> > > By default, the hot-join acknowledgment is disabled. Users can use the
+> > > sysfs entry to enable it. A hot-join event is handed to the i3c core
+> > > with i3c_master_queue_hotjoin(), which runs DAA from the core workqueue
+> > > so the new device is enumerated.
+> > >
+> > > Register Hot-Join callbacks only when a controller interrupt is
+> > > available and the Hot-Join ACK-enable bit reads back as set.
+> > > Runtime enable/disable stays on the controller ops / sysfs.
+> > >
+> > > Signed-off-by: Shubham Patil <shubhamsanjay.patil@amd.com>
+> > > ---
+> > > Changes in V6:
+> > > - Unmask the Hot-Join interrupt before enabling Hot-Join ACK. Disable
+> > >    ACK before masking the interrupt, so the controller only accepts
+> > >    requests while the interrupt is unmasked.
+> > >
+> > > Changes in V5:
+> > > - Detect Hot-Join support by writing the Hot-Join ACK-enable bit and
+> > >    reading it back. Register Hot-Join callbacks only when an IRQ is
+> > >    available and the bit reads back as 1.
+> > > - Update the commit desciption accordingly.
+> > >
+> > > Changes in V4:
+> > > - Probe "xlnx,hot-join-capable" again, matching the restored v2 binding.
+> > > - Update the commit desciption accordingly.
+> > >
+> > > Changes in V3:
+> > > - Probe "hot-join-capable" instead of the xlnx, property.
+> > > - Update the commit description accordingly.
+> > >
+> > > Changes in V2:
+> > > - Use the core's i3c_master_queue_hotjoin() instead of a private work
+> > >    item, and only queue when hj_capable is set; the core owns the work
+> > >    and cancels it on unregister.
+> > > - Update the commit description accordingly.
+> > > ---
+> > >   drivers/i3c/master/amd-i3c-master.c | 51 +++++++++++++++++++++++++----
+> > >   1 file changed, 44 insertions(+), 7 deletions(-)
+> > >
+> > > diff --git a/drivers/i3c/master/amd-i3c-master.c b/drivers/i3c/master/amd-i3c-master.c
+> > > index 6ae28f9740e7..3c769a67dc8a 100644
+> > > --- a/drivers/i3c/master/amd-i3c-master.c
+> > > +++ b/drivers/i3c/master/amd-i3c-master.c
+> > > @@ -56,10 +56,12 @@
+> > >   #define XI3C_CR_EN_MASK                              BIT(0)  /* Core Enable */
+> > >   #define XI3C_CR_RESUME_MASK                  BIT(2)  /* Core Resume */
+> > >   #define XI3C_CR_IBI_MASK                     BIT(3)  /* IBI ACK enable */
+> > > +#define XI3C_CR_HJ_MASK                              BIT(4)  /* Hot-Join ACK enable */
+> > >   #define XI3C_SR_RESP_NOT_EMPTY_MASK          BIT(4)  /* Resp Fifo not empty status mask */
+> > >   #define XI3C_SR_IBI_STS_MASK                 BIT(7)  /* IBI in progress */
+> > >   #define XI3C_RD_FIFO_NOT_EMPTY_MASK          BIT(15) /* Read Fifo not empty status mask */
+> > >   #define XI3C_INTR_IBI_MASK                   BIT(7)  /* IBI event (INTR status/enable) */
+> > > +#define XI3C_INTR_HJ_MASK                    BIT(8)  /* Hot-Join event */
+> > >
+> > >   #define XI3C_BCR_MASK                                GENMASK(23, 16)
+> > >   #define XI3C_DCR_MASK                                GENMASK(31, 24)
+> > > @@ -190,10 +192,11 @@ struct xi3c_xfer {
+> > >    *                been taken from the shared response FIFO. Guarded by @lock.
+> > >    * @xfer_resp: Response word claimed for the transfer in flight; valid while
+> > >    *          @xfer_resp_valid is set. Guarded by @lock.
+> > > - * @irq: Controller interrupt line, used for IBI events; 0 when the controller
+> > > - *    has none and runs in polling mode only.
+> > > + * @irq: Controller interrupt line, used for IBI/Hot-Join events; 0 when the
+> > > + *    controller has none and runs in polling mode only.
+> > >    * @ops: Controller ops handed to the framework, assembled at probe time from
+> > > - *    the base ops plus, when @irq is available, the IBI callbacks.
+> > > + *    the base ops plus the supported IBI and Hot-Join callbacks when
+> > > + *    @irq is available.
+> > >    * @ibi: In-Band Interrupt slot tracking.
+> > >    * @ibi.lock: Protects @ibi.slots against the IBI handler.
+> > >    * @ibi.slots: Per-device IBI registration, indexed by slot.
+> > > @@ -1268,14 +1271,15 @@ static void xi3c_master_bus_cleanup(struct i3c_master_controller *m)
+> > >        struct xi3c_master *master = to_xi3c_master(m);
+> > >
+> > >        /*
+> > > -      * Disarm all interrupt sources and the IBI ACK so the controller can't
+> > > -      * assert once disabled; reset the refcount that tracks them.
+> > > +      * Disarm the interrupts and the IBI/Hot-Join ACKs so nothing is left
+> > > +      * armed for a later bus_init(); reset the refcount that tracks them.
+> > >         */
+> > >        scoped_guard(spinlock_irqsave, &master->reg_lock) {
+> > >                iowrite32(0, master->membase + XI3C_INTR_FE_OFFSET);
+> > >                iowrite32(0, master->membase + XI3C_INTR_RE_OFFSET);
+> > >                iowrite32(ioread32(master->membase + XI3C_CR_OFFSET) &
+> > > -                       ~XI3C_CR_IBI_MASK, master->membase + XI3C_CR_OFFSET);
+> > > +                       ~(XI3C_CR_IBI_MASK | XI3C_CR_HJ_MASK),
+> > > +                       master->membase + XI3C_CR_OFFSET);
+> > >                master->ibi.enabled_count = 0;
+> > >        }
+> > >
+> > > @@ -1590,6 +1594,32 @@ static void xi3c_master_process_ibi(struct xi3c_master *master, u32 resp, u8 da)
+> > >                xi3c_master_resume(master);
+> > >   }
+> > >
+> > > +static int xi3c_master_enable_hotjoin(struct i3c_master_controller *m)
+> > > +{
+> > > +     struct xi3c_master *master = to_xi3c_master(m);
+> > > +
+> > > +     guard(spinlock_irqsave)(&master->reg_lock);
+> > > +     iowrite32(ioread32(master->membase + XI3C_INTR_RE_OFFSET) |
+> > > +               XI3C_INTR_HJ_MASK, master->membase + XI3C_INTR_RE_OFFSET);
+> > > +     iowrite32(ioread32(master->membase + XI3C_CR_OFFSET) | XI3C_CR_HJ_MASK,
+> > > +               master->membase + XI3C_CR_OFFSET);
+> > > +
+> > > +     return 0;
+> > > +}
+> > > +
+> > > +static int xi3c_master_disable_hotjoin(struct i3c_master_controller *m)
+> > > +{
+> > > +     struct xi3c_master *master = to_xi3c_master(m);
+> > > +
+> > > +     guard(spinlock_irqsave)(&master->reg_lock);
+> > > +     iowrite32(ioread32(master->membase + XI3C_CR_OFFSET) & ~XI3C_CR_HJ_MASK,
+> > > +               master->membase + XI3C_CR_OFFSET);
+> > > +     iowrite32(ioread32(master->membase + XI3C_INTR_RE_OFFSET) &
+> > > +               ~XI3C_INTR_HJ_MASK, master->membase + XI3C_INTR_RE_OFFSET);
+> > > +
+> > > +     return 0;
+> > > +}
+> > > +
+> > >   static irqreturn_t xi3c_master_irq_handler(int irq, void *dev_id)
+> > >   {
+> > >        struct xi3c_master *master = dev_id;
+> > > @@ -1610,6 +1640,9 @@ static irqreturn_t xi3c_master_irq_handler(int irq, void *dev_id)
+> > >                        xi3c_master_handle_ibi(master);
+> > >        }
+> > >
+> > > +     if (status & XI3C_INTR_HJ_MASK)
+> > > +             i3c_master_queue_hotjoin(&master->base);
+> > > +
+> > >        return IRQ_HANDLED;
+> > >   }
+> > >
+> > > @@ -1632,6 +1665,10 @@ static void xi3c_master_init_event_ops(struct xi3c_master *master, u32 caps)
+> > >                master->ops.disable_ibi = xi3c_master_disable_ibi;
+> > >                master->ops.recycle_ibi_slot = xi3c_master_recycle_ibi_slot;
+> > >        }
+> > > +     if (caps & XI3C_CR_HJ_MASK) {
+> > > +             master->ops.enable_hotjoin = xi3c_master_enable_hotjoin;
+> > > +             master->ops.disable_hotjoin = xi3c_master_disable_hotjoin;
+> > > +     }
+> > >   }
+> > >
+> > >   static int xi3c_master_probe(struct platform_device *pdev)
+> > > @@ -1690,7 +1727,7 @@ static int xi3c_master_probe(struct platform_device *pdev)
+> > >                                             "Failed to request IRQ\n");
+> > >
+> > >                /* With the core disabled, read back which ACK bits exist. */
+> > > -             iowrite32(XI3C_CR_IBI_MASK,
+> > > +             iowrite32(XI3C_CR_HJ_MASK | XI3C_CR_IBI_MASK,
+> > >                          master->membase + XI3C_CR_OFFSET);
+> >
+> > Did you set i3c_master_controller::hotjoin to true? if not, framework
+> > think your controller don't support hj.
+> >
+> > Frank
+>
+> The driver leaves master->hotjoin false at probe so Hot-Join starts
+> disabled. It registers both Hot-Join callbacks when an IRQ is available and
+> the ACK bit reads back as set. i3c_set_hotjoin() checks those callbacks and
+> sets master->hotjoin to true after a successful enable through sysfs.
+
+Yes, I forget it.
+
+Frank
+
+>
+> Thanks,
+> Shubham
+>
+>
+> >
+> > >                caps = ioread32(master->membase + XI3C_CR_OFFSET);
+> > >                iowrite32(0, master->membase + XI3C_CR_OFFSET);
+> > > --
+> > > 2.34.1
+> > >
+>
+
+-- 
+linux-i3c mailing list
+linux-i3c@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-i3c
