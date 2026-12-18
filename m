@@ -2,82 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6FC606A333
-	for <linux-i3c@archiver.kernel.org>; Fri, 18 Dec 2026 06:52:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB9C606A33A
+	for <linux-i3c@archiver.kernel.org>; Fri, 18 Dec 2026 07:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WAX9uV1u;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=g+tKReTC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kgm176LI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcIeuhb6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+8cP1fqrPklyS+zvOBd6ZM1ThU2FCFkWs+6GczYvJfI=; b=WAX9uV1uIwZjToF6FXuaP/Z8VG
-	PQ1mFd5pCg40k/TwIjmWT0jvjyDkRum0rM2piT+lbL46I0y7rI7jJxNOnfpmtyfgQYE6x9622enTm
-	4eMNnLtcs9cuAC+fZyk9zrmu5IPNSzriBVAO6FcfOsJqOC/C31TdM0998eAYbkIrtJVs5LshJHH43
-	zjFoAC/JnSEhD03c0Tk3S6SELkw/KID7PGHsllwO7z2KW1kYkI9kyLGQZP/Pktg2oY6g3UJCaJeBA
-	IM8ht2YdReBMWiIKN4stFVi0h5ctVPALsTFS6p2mwCagHDMnSQ8BAi9T7GAfMUrUEPQi1OlAMuqCz
-	RJ/gseew==;
+	bh=I2GntDKD3dHAKwCYG7m44OC310Rdto7dLy2C9ys+/jg=; b=Kgm176LIfCx+DvXPSaxkI7xeWh
+	IvW22FNN3yCnAlLQROPGlhv5c9eJ/+5j8ebOsDysUzinZVtFRfTCTIgnH8HFMaGPn2wzBTVCTmSRI
+	McTWbbTExwG0PFMYGtuh3OCeudP+uVWm4KkDyosj1mQCuN3XDG0lZ3G6hcJiS6ABPp7jfWk6/fsza
+	ly1/GCZios5KJwBmFL82+WXnqRQ2wAGU7QfpJoxRD62FUkN5QsBsKn25xPKWznJwb8ifxFgLwNZ5l
+	A/0lnc3n42z6L5F98m6LEwC39jSs2d3JpV9wUDX5WACj847n4DhmwOsPeeYWILw6MqvtQSD3Oqmns
+	GuZa/1qg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRpI-00000001Nwk-0jRf;
-	Fri, 18 Dec 2026 06:52:25 +0000
-Received: from inva130.nxp.com ([92.121.32.55])
+	id 1xeRws-00000001Pi2-0bet;
+	Fri, 18 Dec 2026 07:00:14 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRnJ-00000001NcO-0j22
+	id 1xeRwp-00000001Pci-0bf1
 	for linux-i3c@lists.infradead.org;
-	Fri, 18 Dec 2026 06:51:27 +0000
-Received: from localhost (localhost [127.0.0.1])
-	by inva130.nxp.com (Postfix) with ESMTP id 7C6D660000B5;
-	Fri, 18 Dec 2026 07:50:13 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva130.nxp.com ([127.0.0.1])
- by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iI-NPRCQR003; Fri, 18 Dec 2026 07:50:12 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva130.nxp.com (Postfix) with ESMTP id B3DF760000B4;
-	Fri, 18 Dec 2026 07:50:12 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com B3DF760000B4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1797576612;
-	bh=/tDXCQkhte909Nn8wxrUXtk5SR7npAj9XXqD71+BJ1s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=g+tKReTChylwbdTCB2I/7gQTxUzh/gdfFdfJooV3KO7rkgQVul+lCmArkTjy6TAQu
-	 j54JLAwgrXXCftMX4YRWx4hc9ZyXwsz7gogqzgqJeKu4XYMomyA0jtXvZGO9BG5/3y
-	 yziLmSvpaURB6za27Yn3q3I8a9yT2qmWFbL455Cxv7P9LkOU5VtNIMwLGiyRaeiPY5
-	 D5PzMz4KrKHEJpfa2EbvIvnpSwPb6REr+hH6DMXTfBJU06nZespaovEuNPAz6T8V1j
-	 VnI/HgH9trF6LiiN+iml10aK8sXq9klTrHrEo+14ybndkzMPaByEx3Wu9r+nrnyimQ
-	 bSJEMpf1SlnMg==
-Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id C3FAB18000AE;
-	Fri, 18 Dec 2026 14:50:11 +0800 (+08)
-From: Lakshay Piplani <lakshay.piplani@nxp.com>
-To: linux-kernel@vger.kernel.org,
-	linux-i3c@lists.infradead.org,
-	alexandre.belloni@bootlin.com,
-	broonie@kernel.org,
-	mfd@lists.linux.dev,
-	lee@kernel.org,
-	Frank.Li@nxp.com,
-	lgirdwood@gmail.com
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	aman.kumarpandey@nxp.com,
-	Lakshay Piplani <lakshay.piplani@nxp.com>
-Subject: [PATCH v24 02/11] i3c: master: Fix firmware node reference ownership
-Date: Fri, 18 Dec 2026 12:19:55 +0530
-Message-Id: <20261218065004.3915317-3-lakshay.piplani@nxp.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
+	Fri, 18 Dec 2026 07:00:11 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A62BB4432C;
+	Fri, 18 Dec 2026 07:00:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BC611F000DD;
+	Fri, 18 Dec 2026 07:00:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797577210;
+	bh=WiBPCcIoVuPeDQCexzuFsaD2FmPPRBhn11qkhJvdYoM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bcIeuhb649k0S4TWmG0KjgKqPxpU7VH20zswSbxj/FF2pwTQwh1UG/uOdp6zo+bRo
+	 c4E5a1rVuG6S8j9csagDNgut9dVNtUldo9/gmiq5fBDAMMR6Nd9Sn3WVzgKIF8uvMK
+	 V9S2ydEJs74JH3rblXWfEC+uBF5G/UD1kHTs6Le59bcuw8ZRpIVyuMzVKx6oy5cQ2f
+	 1BYEbhVknAP8U1BuwxIMQlqXwLkKcYYeeQK1yK1DwZdOzDcfc/duq0vLpBilmz5nE/
+	 L4fofymSP4CchpAV3Quist+RQxl5dzzaAjsCA7fwfwxcMIrA9tcPrz5k7lRowAmByM
+	 mWjcHhEIVKsLw==
+Message-ID: <sashiko-outbox-276861@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v24 02/11] i3c: master: Fix firmware node reference
+ ownership
+To: "Lakshay Piplani" <lakshay.piplani@nxp.com>, linux-i3c@lists.infradead.org, mfd@lists.linux.dev
+Cc: Frank.Li@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, lee@kernel.org
+In-Reply-To: <20261218065004.3915317-3-lakshay.piplani@nxp.com>
 References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
+ <20261218065004.3915317-3-lakshay.piplani@nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_225041_612763_0DC3E504 
-X-CRM114-Status: GOOD (  18.31  )
-X-Spam-Score: -2.1 (--)
+Date: Fri, 18 Dec 2026 07:00:09 +0000
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,146 +65,57 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A boardinfo entry stores the firmware node of the device it describes and
-hands that node on to the device in i3c_master_register_new_i3c_devs().
-Two reference counting bugs follow from that.
-
-device_set_node() does not take a reference, but i3c_device_release()
-drops one. The device therefore releases a reference it never acquired,
-so the node is put once per device registration.
-
-The reference the entry itself takes in i3c_master_add_i3c_boardinfo() is
-never released. A boardinfo entry is allocated with devm on the
-controller and lives as long as the controller does, so nothing ever
-drops that reference.
-
-Take a reference when handing the node to the device, and register a
-devres action that releases the entry's own reference. Register the
-action after the entry is allocated so that devres, which unwinds in
-reverse, runs it before that memory is freed.
-
-Move the reference acquisition and list insertion into
-i3c_master_publish_i3c_boardinfo() so that every publisher of a boardinfo
-entry gets the same reference handling.
-
-Free the entry when publication fails, so that a failed publication
-leaves nothing allocated and nothing on the list.
-
-Fixes: ee170021bee1 ("i3c: master: Use unified device property interface")
-Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
----
- drivers/i3c/master.c | 61 +++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 58 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-index 38cabd832783..1be196661b92 100644
---- a/drivers/i3c/master.c
-+++ b/drivers/i3c/master.c
-@@ -2243,8 +2243,13 @@ i3c_master_register_new_i3c_devs(struct i3c_master_controller *master)
- 			dev_set_name(&desc->dev->dev, "%d-%02x", master->bus.id,
- 				     desc->info.static_addr);
- 
-+		/*
-+		 * device_set_node() does not take a reference while
-+		 * i3c_device_release() drops one, so take it here.
-+		 */
- 		if (desc->boardinfo)
--			device_set_node(&desc->dev->dev, desc->boardinfo->fwnode);
-+			device_set_node(&desc->dev->dev,
-+					fwnode_handle_get(desc->boardinfo->fwnode));
- 
- 		/* If the device has IBI capability, set as wakeup capable */
- 		if (master->ibi_wakeup && (desc->info.bcr & I3C_BCR_IBI_REQ_CAP))
-@@ -3165,6 +3170,51 @@ i3c_master_add_i2c_boardinfo(struct i3c_master_controller *master,
- 	return 0;
- }
- 
-+static void i3c_master_put_boardinfo_fwnode(void *data)
-+{
-+	struct i3c_dev_boardinfo *boardinfo = data;
-+
-+	fwnode_handle_put(boardinfo->fwnode);
-+}
-+
-+/**
-+ * i3c_master_publish_i3c_boardinfo() - Make a boardinfo entry visible
-+ * @master: Controller the entry describes a device of.
-+ * @boardinfo: Entry allocated with devm on @master, already filled in.
-+ * @fwnode: Firmware node @boardinfo describes.
-+ *
-+ * Take the firmware node reference the entry keeps, arrange for it to be
-+ * released, and add the entry to @master's list. An entry needs its own
-+ * reference because it may outlive the device it describes and hands the node
-+ * on to it in i3c_master_register_new_i3c_devs(). The release action is
-+ * registered after @boardinfo is allocated so that devres, which unwinds in
-+ * reverse, runs it before that memory is freed.
-+ *
-+ * Context: The caller must hold @master's bus maintenance lock, or be in a
-+ *	    bus registration path where no concurrent access is possible.
-+ *
-+ * Return: 0 on success, or a negative error code, in which case nothing has
-+ *	   been published and the reference has already been dropped.
-+ */
-+static int i3c_master_publish_i3c_boardinfo(struct i3c_master_controller *master,
-+					    struct i3c_dev_boardinfo *boardinfo,
-+					    struct fwnode_handle *fwnode)
-+{
-+	struct device *dev = &master->dev;
-+	int ret;
-+
-+	boardinfo->fwnode = fwnode_handle_get(fwnode);
-+
-+	ret = devm_add_action_or_reset(dev, i3c_master_put_boardinfo_fwnode,
-+				       boardinfo);
-+	if (ret)
-+		return ret;
-+
-+	list_add_tail(&boardinfo->node, &master->boardinfo.i3c);
-+
-+	return 0;
-+}
-+
- static int
- i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
- 			     struct fwnode_handle *fwnode, u32 *reg)
-@@ -3173,6 +3223,7 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
- 	struct device *dev = &master->dev;
- 	enum i3c_addr_slot_status addrstatus;
- 	u32 init_dyn_addr = 0, static_addr_method = 0;
-+	int ret;
- 
- 	boardinfo = devm_kzalloc_obj(dev, *boardinfo);
- 	if (!boardinfo)
-@@ -3234,8 +3285,12 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
- 	}
- 
- 	boardinfo->init_dyn_addr = init_dyn_addr;
--	boardinfo->fwnode = fwnode_handle_get(fwnode);
--	list_add_tail(&boardinfo->node, &master->boardinfo.i3c);
-+
-+	ret = i3c_master_publish_i3c_boardinfo(master, boardinfo, fwnode);
-+	if (ret) {
-+		devm_kfree(dev, boardinfo);
-+		return ret;
-+	}
- 
- 	return 0;
- }
--- 
-2.25.1
-
-
--- 
-linux-i3c mailing list
-linux-i3c@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-i3c
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gaTNjOiBGaXhlcyB0cmFpbGVy
+IGNpdGVzIGVlMTcwMDIxYmVlMSBpbnN0ZWFkIG9mIDNhMzc5YmJjZWEwYQotLQoKY29tbWl0IDc2
+NGU4MDQyMjI0YTFiODEwNjhjZmI1OTRlYjhlMzE2NjExNGJhMjAKQXV0aG9yOiBMYWtzaGF5IFBp
+cGxhbmkgPGxha3NoYXkucGlwbGFuaUBueHAuY29tPgoKPiBpM2M6IG1hc3RlcjogRml4IGZpcm13
+YXJlIG5vZGUgcmVmZXJlbmNlIG93bmVyc2hpcAo+Cj4gQSBib2FyZGluZm8gZW50cnkgc3RvcmVz
+IHRoZSBmaXJtd2FyZSBub2RlIG9mIHRoZSBkZXZpY2UgaXQgZGVzY3JpYmVzIGFuZAo+IGhhbmRz
+IHRoYXQgbm9kZSBvbiB0byB0aGUgZGV2aWNlIGluIGkzY19tYXN0ZXJfcmVnaXN0ZXJfbmV3X2kz
+Y19kZXZzKCkuCj4gVHdvIHJlZmVyZW5jZSBjb3VudGluZyBidWdzIGZvbGxvdyBmcm9tIHRoYXQu
+Cj4KPiBkZXZpY2Vfc2V0X25vZGUoKSBkb2VzIG5vdCB0YWtlIGEgcmVmZXJlbmNlLCBidXQgaTNj
+X2RldmljZV9yZWxlYXNlKCkKPiBkcm9wcyBvbmUuIFRoZSBkZXZpY2UgdGhlcmVmb3JlIHJlbGVh
+c2VzIGEgcmVmZXJlbmNlIGl0IG5ldmVyIGFjcXVpcmVkLAo+IHNvIHRoZSBub2RlIGlzIHB1dCBv
+bmNlIHBlciBkZXZpY2UgcmVnaXN0cmF0aW9uLgo+Cj4gVGhlIHJlZmVyZW5jZSB0aGUgZW50cnkg
+aXRzZWxmIHRha2VzIGluIGkzY19tYXN0ZXJfYWRkX2kzY19ib2FyZGluZm8oKSBpcwo+IG5ldmVy
+IHJlbGVhc2VkLiBBIGJvYXJkaW5mbyBlbnRyeSBpcyBhbGxvY2F0ZWQgd2l0aCBkZXZtIG9uIHRo
+ZQo+IGNvbnRyb2xsZXIgYW5kIGxpdmVzIGFzIGxvbmcgYXMgdGhlIGNvbnRyb2xsZXIgZG9lcywg
+c28gbm90aGluZyBldmVyCj4gZHJvcHMgdGhhdCByZWZlcmVuY2UuCj4KPiBUYWtlIGEgcmVmZXJl
+bmNlIHdoZW4gaGFuZGluZyB0aGUgbm9kZSB0byB0aGUgZGV2aWNlLCBhbmQgcmVnaXN0ZXIgYQo+
+IGRldnJlcyBhY3Rpb24gdGhhdCByZWxlYXNlcyB0aGUgZW50cnkncyBvd24gcmVmZXJlbmNlLiBS
+ZWdpc3RlciB0aGUKPiBhY3Rpb24gYWZ0ZXIgdGhlIGVudHJ5IGlzIGFsbG9jYXRlZCBzbyB0aGF0
+IGRldnJlcywgd2hpY2ggdW53aW5kcyBpbgo+IHJldmVyc2UsIHJ1bnMgaXQgYmVmb3JlIHRoYXQg
+bWVtb3J5IGlzIGZyZWVkLgo+Cj4gTW92ZSB0aGUgcmVmZXJlbmNlIGFjcXVpc2l0aW9uIGFuZCBs
+aXN0IGluc2VydGlvbiBpbnRvCj4gaTNjX21hc3Rlcl9wdWJsaXNoX2kzY19ib2FyZGluZm8oKSBz
+byB0aGF0IGV2ZXJ5IHB1Ymxpc2hlciBvZiBhIGJvYXJkaW5mbwo+IGVudHJ5IGdldHMgdGhlIHNh
+bWUgcmVmZXJlbmNlIGhhbmRsaW5nLgo+Cj4gRnJlZSB0aGUgZW50cnkgd2hlbiBwdWJsaWNhdGlv
+biBmYWlscywgc28gdGhhdCBhIGZhaWxlZCBwdWJsaWNhdGlvbgo+IGxlYXZlcyBub3RoaW5nIGFs
+bG9jYXRlZCBhbmQgbm90aGluZyBvbiB0aGUgbGlzdC4KPgo+IEZpeGVzOiBlZTE3MDAyMWJlZTEg
+KCJpM2M6IG1hc3RlcjogVXNlIHVuaWZpZWQgZGV2aWNlIHByb3BlcnR5IGludGVyZmFjZSIpCj4g
+U2lnbmVkLW9mZi1ieTogTGFrc2hheSBQaXBsYW5pIDxsYWtzaGF5LnBpcGxhbmlAbnhwLmNvbT4K
+CltTZXZlcml0eTogTG93XQpTaG91bGQgdGhlIEZpeGVzIHRhZyBwb2ludCB0byAzYTM3OWJiY2Vh
+MGEgKCJpM2M6IEFkZCBjb3JlIEkzQwppbmZyYXN0cnVjdHVyZSIpIGluc3RlYWQgb2YgZWUxNzAw
+MjFiZWUxICgiaTNjOiBtYXN0ZXI6IFVzZSB1bmlmaWVkIGRldmljZQpwcm9wZXJ0eSBpbnRlcmZh
+Y2UiKT8KCkNvbW1pdCBlZTE3MDAyMWJlZTEgKCJpM2M6IG1hc3RlcjogVXNlIHVuaWZpZWQgZGV2
+aWNlIHByb3BlcnR5IGludGVyZmFjZSIpCm9ubHkgZGlkIGEgbWVjaGFuaWNhbCBjb252ZXJzaW9u
+IGZyb20gT0YgdG8gZndub2RlIEFQSXMuICBCb3RoIHJlZmVyZW5jZQpjb3VudGluZyBidWdzIHdl
+cmUgYWxyZWFkeSBwcmVzZW50IHdoZW4gM2EzNzliYmNlYTBhICgiaTNjOiBBZGQgY29yZSBJM0MK
+aW5mcmFzdHJ1Y3R1cmUiKSB3YXMgYWRkZWQsIHNvIHBvaW50aW5nIGF0IGl0IGFsbG93cyBzdGFi
+bGUgdHJhY2tpbmcgdG8KcmVhY2ggb2xkZXIga2VybmVsczoKCiAgRml4ZXM6IDNhMzc5YmJjZWEw
+YSAoImkzYzogQWRkIGNvcmUgSTNDIGluZnJhc3RydWN0dXJlIikKCi0tIApTYXNoaWtvIEFJIHJl
+dmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMTgwNjUwMDQuMzkx
+NTMxNy0xLWxha3NoYXkucGlwbGFuaUBueHAuY29tP3BhcnQ9MgoKLS0gCmxpbnV4LWkzYyBtYWls
+aW5nIGxpc3QKbGludXgtaTNjQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJh
+ZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1pM2MK
