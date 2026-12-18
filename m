@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8993A606A32D
-	for <linux-i3c@archiver.kernel.org>; Fri, 18 Dec 2026 06:52:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BBA606A32E
+	for <linux-i3c@archiver.kernel.org>; Fri, 18 Dec 2026 06:52:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Btwap6iM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Ub/0kS1F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YZYlvj68;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=tN6k6dSh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +14,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jbZJOMIjLXIQHwhMntovlub98E+NrvPeexzl7W04WwQ=; b=Btwap6iMvxjZYGcnP2y3aFWTql
-	6kQw1fz929n2Pz+6F3c6mWaqIEHYsDLbxExbEn9gyhA2CKXCNM66K6bKyjH1IvkQ+Gf5NaUBhYqwe
-	IXr3Ie3nMmXS54iEzWiCy7mFMt35u89G8ZsarvNM0Ms70RuyAr1RLLG5hIexvZBvg9vGbppVA9bbw
-	OjSgHjp3qttC62qjYKC+SnFBG1WfA2YsdSBoh2qw2DmY6+IckuhtdGp66yx6MECcY6vIR3b9e2y/D
-	ESiagAW9JfLDaEe/NLIcfAnq3RbdOf0UdbftFSEGDvwKIIHhX4J0JaoSgLD5lxyys+97+iW65AHGY
-	41L3KJzA==;
+	bh=mjoWfSN61SZ4Nv57Zyc8+3IKQ1E4FkHSeTGXN1fQf54=; b=YZYlvj68xeHm8FhEaZUpZHtk8d
+	u5ssRkQENBaAfcpdpBOaxO0sQa706qMCpG0GnZ+95hSWlW/OAY3+8gVgC+vPyrNRzE9oqQhTaLaox
+	r7+Eg8iVJ/Ukk3Qki9oq24VnK3LM1nmIb+TbHy8DLQiO+00GAHrZkZv+O6BXrK4xsajscCZGFFdy/
+	JYh8JwV5ycqE9PirglDfs+LZjq6XgAxfLF+RTf30HqL9rAmPQlPI4R7ANtZqdRNonBB802pe7mLJJ
+	CkxV7r5YgaJl/MGPn70erW/xuNeZD4vRZllI9cZgynAciHvK8J98sIX/bUH4nnXeIwtZyZuZayAKG
+	1Scsm0eQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRou-00000001Nps-0zeb;
-	Fri, 18 Dec 2026 06:52:00 +0000
-Received: from inva129.nxp.com ([92.121.32.54])
+	id 1xeRov-00000001NqH-14uJ;
+	Fri, 18 Dec 2026 06:52:01 +0000
+Received: from inva130.nxp.com ([92.121.32.55])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRnJ-00000001NcU-0jG3
+	id 1xeRnP-00000001Nct-09ez
 	for linux-i3c@lists.infradead.org;
-	Fri, 18 Dec 2026 06:51:09 +0000
+	Fri, 18 Dec 2026 06:51:26 +0000
 Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id A78D560000AF;
-	Fri, 18 Dec 2026 07:50:18 +0100 (CET)
+	by inva130.nxp.com (Postfix) with ESMTP id 8712660000B2;
+	Fri, 18 Dec 2026 07:50:25 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3bM09gtRO9tx; Fri, 18 Dec 2026 07:50:17 +0100 (CET)
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id j0i6zwlOCdAm; Fri, 18 Dec 2026 07:50:24 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id 03050600009C;
-	Fri, 18 Dec 2026 07:50:17 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 03050600009C
+	by inva130.nxp.com (Postfix) with ESMTP id 6801060000AF;
+	Fri, 18 Dec 2026 07:50:24 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 6801060000AF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1797576617;
-	bh=WN0e2Nm0x9YO8oUKIMASJMfbOCwDzL+9c9zVU583Jwg=;
+	s=nselector2; t=1797576624;
+	bh=OZ8aGdCyYAWVGSDMd6zPxk8MUr3qT1ShG+VejFcxKnQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Ub/0kS1F08pDjNQlt3nF7joFWK2QjAh1NasprHZ2wwldj1StfJqukx1ios5E+SpkQ
-	 HpxKtCqraWHSFVtg+VaTAQSaN2j1jKJMuasrFXS60WMQJHF4DZ3lSPC6qw6TW16ScD
-	 MfuemsDMzDf4NndvfQf09plEpkw9q4oMEfiAKrKrscXBUiub5i+KedS9HNuC5Ax7Tr
-	 kYAfXSZsGnKD74RcgpEjLDhfih6VGYgSqsHJUvZMY50yJDE5k4Ue1eF0pP17M8LPal
-	 w6rSzaEsGdyJXzdS1hif/Q6J9ly2+pgnniaKdY/WZFJRZ/loe1x8c0RhjvcfB9KTHx
-	 77PW7plvQ+OHA==
+	b=tN6k6dShe2UVjCAEM9q2kNR0oQtLWLe38CdiF+GbvEDw4C3+uBW2hBooEn+ZdwVcV
+	 Qo41kRRLxQvNDM4qlGTRYLBeCyA9ntS+ibBrMWt4H3Sg2+aCQblvq02qBrOk+sjnAk
+	 bJWg8MEAKMcyIXlzJ4mNUryQqZuyFUMwyQtkOhnr+S73UmVvZHOADRCaBR4NW4ClKT
+	 F69QXrD16RBQcJ8d92VxNkRvzVlyfa9jMgvgKCcXnuWIsJT8WVw5AnJ1NQKwFZugyC
+	 oc7Vz8tyfjJm4i2hmNTfU9L8GlgjL+6q1PkYOKxZVfXXXbZhNBMdIVFp3XI081K9ih
+	 S0TvAFkMr+KoA==
 Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id C7F7A1800079;
-	Fri, 18 Dec 2026 14:50:15 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 3569A18000AC;
+	Fri, 18 Dec 2026 14:50:23 +0800 (+08)
 From: Lakshay Piplani <lakshay.piplani@nxp.com>
 To: linux-kernel@vger.kernel.org,
 	linux-i3c@lists.infradead.org,
@@ -66,17 +66,17 @@ Cc: vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
 	aman.kumarpandey@nxp.com,
 	Lakshay Piplani <lakshay.piplani@nxp.com>
-Subject: [PATCH v24 04/11] i3c: master: Separate firmware parsing from bus validation
-Date: Fri, 18 Dec 2026 12:19:57 +0530
-Message-Id: <20261218065004.3915317-5-lakshay.piplani@nxp.com>
+Subject: [PATCH v24 08/11] mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub and on-die regulator
+Date: Fri, 18 Dec 2026 12:20:01 +0530
+Message-Id: <20261218065004.3915317-9-lakshay.piplani@nxp.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
 References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_225036_648666_81D56BA5 
-X-CRM114-Status: GOOD (  30.67  )
+X-CRM114-CacheID: sfid-20261217_225041_616970_554D300D 
+X-CRM114-Status: GOOD (  32.66  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,284 +97,404 @@ X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-i3c_master_add_i3c_boardinfo() both reads a firmware node and checks the
-result against the bus it is building. The reading half is useful on its
-own: a driver may need to know which addresses a firmware node asks for
-on a bus it does not own, before any slot for them exists. An I3C hub is
-the first such consumer.
+From: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
 
-Split the firmware reading into i3c_master_parse_i3c_boardinfo(), which
-touches no bus state, and leave the address checks in the caller. The
-caller also keeps updating master->addr_method, which describes how that
-controller discovers its own devices.
+Add core MFD support for the NXP P3H2x4x (P3H2440/P3H2441/P3H2840/P3H2841)
+family of multiport I3C hub devices. These devices connect to a host via
+I3C/I2C/SMBus and expose multiple downstream target ports.
 
-Report the "assigned-address" property through a separate parameter
-instead of inferring it from boardinfo->init_dyn_addr. The two differ:
-SETAASA overwrites init_dyn_addr with the static address, and a device
-that requests nothing gets 0, which is indistinguishable from an explicit
-0. U32_MAX means the property is absent, so a caller can tell a requested
-address from no request.
+All variants share the same register interface. Read the implemented
+target-port count from DEV_CAPAB, so no per-compatible driver data is
+required.
 
-Also extract i3c_bus_addr_is_reserved(), which answers for an address
-rather than for a slot, so it can be used before a bus exists.
-i3c_bus_init_addrslots() now walks the address space and asks it instead
-of open-coding the same rule.
-
-Preserve the existing address validation rules, including checking the
-static address slot only when a static address is specified. Address 0
-continues to represent the absence of a static address.
-
+Signed-off-by: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
+Signed-off-by: Vikash Bansal <vikash.bansal@nxp.com>
 Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
----
- drivers/i3c/internals.h |   6 ++
- drivers/i3c/master.c    | 175 ++++++++++++++++++++++++++++------------
- 2 files changed, 128 insertions(+), 53 deletions(-)
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-diff --git a/drivers/i3c/internals.h b/drivers/i3c/internals.h
-index 24f67fef65bd..fc62109af882 100644
---- a/drivers/i3c/internals.h
-+++ b/drivers/i3c/internals.h
-@@ -20,6 +20,12 @@ void i3c_bus_normaluse_unlock(struct i3c_bus *bus);
+---
+Changes in v24:
+ - Rework line wrapping of function declarations, devm_mfd_add_devices()
+   and dev_err_probe() calls to fit within 100 columns.
+ - Align the target-port count ternary continuation.
+ - Remove the redundant comments describing how child drivers retrieve
+   information from the parent.
+ - Move p3h2x4x_i2c_of_match[] above the I2C driver declaration.
+ - Rebase onto v7.4-rc7.
+
+Changes in v23:
+ - Rebase onto v7.4-rc4.
+
+Changes in v22:
+ - Factor common I2C and I3C MFD probe initialization into
+   p3h2x4x_probe(), removing duplicated initialization logic.
+ - Keep transport-specific device validation and regmap initialization in
+   the respective probe functions.
+ - Use dev_set_drvdata() in the shared probe path to publish the common
+   MFD device state.
+ - Rename the I2C device ID from "nxp-i3c-hub" to "p3h2x4x" for
+   device-specific naming.
+
+Changes in v21:
+ - Rebased onto v7.4-rc2; no functional changes
+
+Changes in v20:
+ - No change
+
+Changes in v19:
+ - Retain only nxp,p3h2840 in the OF match table because the other
+   variants use it as their fallback compatible
+
+Changes in v18:
+ - Rebased onto v7.3-rc1; no intended driver behaviour changes
+
+Changes in v17:
+ - No change
+
+Changes in v16:
+ - Use a named initializer for struct i2c_device_id
+  ({ .name = "nxp-i3c-hub" })
+ - Keep the shared header in include/linux/mfd/ (struct p3h2x4x is shared by
+   the mfd parent and its regulator/i3c-hub children). The i3c_hub_priv
+   back-pointer is retained for IBI routing, with documented publish/clear
+   ordering
+
+Changes in v15:
+ - Read the device capability register to determine whether the device has
+   four or eight target ports
+ - Store the detected target-port count in the shared MFD data
+ - Add OF match entries for all P3H2440, P3H2441, P3H2840 and P3H2841
+   variants
+ - Add a shared hub-context pointer for use by the IBI handler without
+   overwriting the MFD parent's driver data
+
+Changes in v14:
+ - Clean up MFD driver comments, formatting, variable names and author
+   information
+ - Define and document the I3C hub DCR value in hexadecimal form
+ - Use direct regmap bit-width values instead of local macros
+ - Add a shared protected_reg_lock for protected register accesses across
+   P3H2X4X child drivers
+
+Changes in v13:
+ - Use i3c_device helpers (i3cdev_to_dev()) instead of direct struct access
+   to maintain API abstraction
+ - Avoid including internal I3C headers and use public device headers instead
+ - Ensure proper device matching by relying on manufacturer ID checks in probe
+
+Changes in v12:
+ - No change, added Reviewed-By tag
+
+Changes in v11:
+ - Use MFD_CELL_NAME() for child device registration
+ - Rename local variables for consistency
+ - Rename driver names to follow subsystem conventions:
+   - Use '-' instead of '_' in driver names
+   - Drop the "_drv" suffix from driver names
+
+Changes in v10:
+ - Drop redundant is_p3h2x4x_in_i3c flag
+
+Changes in v9:
+ - Renamed macros to follow consistent uppercase naming conventions
+ - Made REGMAP selects in the P3H2X4X MFD Kconfig conditional,
+   to avoid I3C/I2C dependency issues
+
+Changes in v8:
+ - No change
+
+Changes in v7:
+ - Use new config I3C_OR_I2C
+
+Changes in v6:
+ - No change
+
+Changes in v5:
+ - Corrected the ordering in the Makefile and Kconfig for MFD_P3H2X4X
+ - Updated dev_err_probe() for regmap_init failure.
+ - Updated module description
+
+Changes in v4:
+ - Split the driver into three separate patches(mfd, regulator and I3C hub)
+ - Added support for NXP P3H2x4x MFD functionality
+---
+---
+ MAINTAINERS                 |   2 +
+ drivers/mfd/Kconfig         |  13 ++++
+ drivers/mfd/Makefile        |   1 +
+ drivers/mfd/p3h2840.c       | 148 ++++++++++++++++++++++++++++++++++++
+ include/linux/i3c/device.h  |   2 +
+ include/linux/mfd/p3h2840.h |  41 ++++++++++
+ 6 files changed, 207 insertions(+)
+ create mode 100644 drivers/mfd/p3h2840.c
+ create mode 100644 include/linux/mfd/p3h2840.h
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 38fdab4554c6..521850f87d3d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20305,6 +20305,8 @@ L:	linux-kernel@vger.kernel.org
+ L:	linux-i3c@lists.infradead.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/i3c/nxp,p3h2840.yaml
++F:	drivers/mfd/p3h2840.c
++F:	include/linux/mfd/p3h2840.h
  
- u32 i3c_dev_supported_xfer_modes_locked(struct i3c_dev_desc *dev);
+ NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
+ M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 87ed55c155f0..680d81a0e572 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -631,6 +631,19 @@ config MFD_MX25_TSADC
+ 	  i.MX25 processors. They consist of a conversion queue for general
+ 	  purpose ADC and a queue for Touchscreens.
  
-+bool i3c_bus_addr_is_reserved(u16 addr);
++config MFD_P3H2X4X
++	tristate "NXP P3H2X4X I3C Hub Device"
++	depends on I3C_OR_I2C
++	select MFD_CORE
++	select REGMAP_I3C if I3C
++	select REGMAP_I2C if I2C
++	help
++	  Enable Support for NXP P3H244x/P3H284x I3C HUB device using I3C/I2C
++	  communication interface.
 +
-+int i3c_master_parse_i3c_boardinfo(struct fwnode_handle *fwnode, u32 *reg,
-+				   struct i3c_dev_boardinfo *boardinfo,
-+				   u32 *assigned_addr);
++	  This driver provides support for I3C hub and regulator, each subdriver
++	  can be enabled independently depending on the required functionality.
 +
- int i3c_dev_setdasa_locked(struct i3c_dev_desc *dev);
- int i3c_dev_do_xfers_locked(struct i3c_dev_desc *dev,
- 			    struct i3c_xfer *xfers,
-diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-index ec2fb8c1925e..6cd6e73645d4 100644
---- a/drivers/i3c/master.c
-+++ b/drivers/i3c/master.c
-@@ -502,23 +502,46 @@ static int i3c_bus_get_free_addr(struct i3c_bus *bus, u8 start_addr)
- 	return -ENOMEM;
- }
+ config MFD_PF1550
+ 	tristate "NXP PF1550 PMIC Support"
+ 	depends on I2C=y && OF
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index f8101d2a9ce9..f3780584e97e 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -122,6 +122,7 @@ obj-$(CONFIG_MFD_MC13XXX)	+= mc13xxx-core.o
+ obj-$(CONFIG_MFD_MC13XXX_SPI)	+= mc13xxx-spi.o
+ obj-$(CONFIG_MFD_MC13XXX_I2C)	+= mc13xxx-i2c.o
  
--static void i3c_bus_init_addrslots(struct i3c_bus *bus)
-+/**
-+ * i3c_bus_addr_is_reserved() - Tell whether an address is reserved by I3C
-+ * @addr: Address to test, which must be within %I3C_MAX_ADDR.
++obj-$(CONFIG_MFD_P3H2X4X)	+= p3h2840.o
+ obj-$(CONFIG_MFD_PF1550)	+= pf1550.o
+ 
+ obj-$(CONFIG_MFD_NCT6694)	+= nct6694.o
+diff --git a/drivers/mfd/p3h2840.c b/drivers/mfd/p3h2840.c
+new file mode 100644
+index 000000000000..78e2a636b44c
+--- /dev/null
++++ b/drivers/mfd/p3h2840.c
+@@ -0,0 +1,148 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright 2025-2026 NXP
 + *
-+ * A property of the address itself, not of any bus, so it also answers for an
-+ * address firmware describes before any slot exists.
++ * Authors:
++ *	Aman Kumar Pandey <aman.kumarpandey@nxp.com>
++ *	Vikash Bansal <vikash.bansal@nxp.com>
++ *	Lakshay Piplani <lakshay.piplani@nxp.com>
 + *
-+ * Return: true if no device may use @addr.
++ * NXP P3H2x4x multi-port I3C hub.
 + */
-+bool i3c_bus_addr_is_reserved(u16 addr)
- {
- 	int i;
- 
- 	/* Addresses 0 to 7 are reserved. */
--	for (i = 0; i < 8; i++)
--		i3c_bus_set_addr_slot_status(bus, i, I3C_ADDR_SLOT_RSVD);
-+	if (addr < 8)
-+		return true;
- 
- 	/*
--	 * Reserve broadcast address and all addresses that might collide
--	 * with the broadcast address when facing a single bit error.
-+	 * The broadcast address, and all addresses that might collide with
-+	 * the broadcast address when facing a single bit error.
- 	 */
--	i3c_bus_set_addr_slot_status(bus, I3C_BROADCAST_ADDR,
--				     I3C_ADDR_SLOT_RSVD);
-+	if (addr == I3C_BROADCAST_ADDR)
-+		return true;
++#include <linux/i2c.h>
++#include <linux/i3c/device.h>
++#include <linux/mfd/core.h>
++#include <linux/mfd/p3h2840.h>
++#include <linux/regmap.h>
 +
- 	for (i = 0; i < 7; i++)
--		i3c_bus_set_addr_slot_status(bus, I3C_BROADCAST_ADDR ^ BIT(i),
--					     I3C_ADDR_SLOT_RSVD);
-+		if (addr == (I3C_BROADCAST_ADDR ^ BIT(i)))
-+			return true;
++static const struct mfd_cell p3h2x4x_devs[] = {
++	MFD_CELL_NAME("p3h2x4x-regulator"),
++	MFD_CELL_NAME("p3h2x4x-i3c-hub"),
++};
 +
-+	return false;
-+}
-+EXPORT_SYMBOL_GPL(i3c_bus_addr_is_reserved);
++static const struct regmap_config p3h2x4x_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = 0xFF,
++};
 +
-+static void i3c_bus_init_addrslots(struct i3c_bus *bus)
++/* Read port count from the device capability register (4- or 8-port variant). */
++static int p3h2x4x_read_num_target_ports(struct device *dev, struct p3h2x4x *ddata)
 +{
-+	unsigned int addr;
++	unsigned int val;
++	int ret;
 +
-+	for (addr = 0; addr <= I3C_MAX_ADDR; addr++)
-+		if (i3c_bus_addr_is_reserved(addr))
-+			i3c_bus_set_addr_slot_status(bus, addr,
-+						     I3C_ADDR_SLOT_RSVD);
- }
- 
- static void i3c_bus_cleanup(struct i3c_bus *i3cbus)
-@@ -3207,6 +3230,82 @@ i3c_master_add_i2c_boardinfo(struct i3c_master_controller *master,
- 	return 0;
- }
- 
-+/**
-+ * i3c_master_parse_i3c_boardinfo() - Validate a firmware node description
-+ * @fwnode: Firmware node describing an I3C device.
-+ * @reg: The three "reg" cells of @fwnode.
-+ * @boardinfo: Returns the addresses, PID and assignment method of the device.
-+ * @assigned_addr: Returns the "assigned-address" property as firmware wrote
-+ *		   it, left untouched when the property is absent. The caller
-+ *		   must initialize it to %U32_MAX. This differs from
-+ *		   @boardinfo->init_dyn_addr, the address the device ends up
-+ *		   asking for: SETAASA replaces that with the static address,
-+ *		   and a device that asks for nothing gets 0.
-+ *
-+ * Fill @boardinfo in from what firmware says, without consulting or modifying
-+ * any bus state. This makes it usable both to create boardinfo and to find out
-+ * which addresses a firmware node needs, which an I3C hub has to know about a
-+ * device on a bus it does not own.
-+ *
-+ * Context: Any. No shared state is read or written.
-+ *
-+ * Return: 0 if @boardinfo was filled in, or -EINVAL if firmware does not
-+ *	   describe a usable I3C device.
-+ */
-+int i3c_master_parse_i3c_boardinfo(struct fwnode_handle *fwnode, u32 *reg,
-+				   struct i3c_dev_boardinfo *boardinfo,
-+				   u32 *assigned_addr)
-+{
-+	u32 init_dyn_addr = 0, static_addr_method = 0;
++	ret = regmap_read(ddata->regmap, P3H2X4X_DEV_CAPAB, &val);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read device capability\n");
 +
-+	if (reg[0] > I3C_MAX_ADDR)
-+		return -EINVAL;
-+
-+	boardinfo->static_addr = reg[0];
-+
-+	if (!fwnode_property_read_u32(fwnode, "mipi-i3c-static-method", &static_addr_method))
-+		boardinfo->static_addr_method = static_addr_method &
-+					(I3C_ADDR_METHOD_SETDASA | I3C_ADDR_METHOD_SETAASA);
-+
-+	if (!fwnode_property_read_u32(fwnode, "assigned-address", &init_dyn_addr)) {
-+		/*
-+		 * When a device advertises both SETDASA and SETAASA, an explicit
-+		 * dynamic address selects SETDASA (MIPI DISCO prefers it); drop
-+		 * SETAASA so it is not used for this device.
-+		 */
-+		if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETDASA)
-+			boardinfo->static_addr_method &= ~I3C_ADDR_METHOD_SETAASA;
-+
-+		if (init_dyn_addr > I3C_MAX_ADDR)
-+			return -EINVAL;
-+
-+		*assigned_addr = init_dyn_addr;
-+	}
-+
-+	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
-+		/* For SETAASA, static address is taken as the dynamic address. */
-+		init_dyn_addr = boardinfo->static_addr;
-+	}
-+
-+	boardinfo->pid = ((u64)reg[1] << 32) | reg[2];
-+
-+	/* For SETAASA devices, validate the static address instead of PID */
-+	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
-+		if (!boardinfo->static_addr)
-+			return -EINVAL;
-+	} else {
-+		if (!I3C_PID_MANUF_ID(boardinfo->pid) ||
-+		    (boardinfo->pid & GENMASK_ULL(63, 48)) ||
-+		    I3C_PID_RND_LOWER_32BITS(boardinfo->pid))
-+			return -EINVAL;
-+	}
-+
-+	boardinfo->init_dyn_addr = init_dyn_addr;
++	ddata->num_target_ports = (val & P3H2X4X_TARGET_PORT_COUNT) ?
++				  P3H2X4X_TARGET_PORTS_8 : P3H2X4X_TARGET_PORTS_4;
 +
 +	return 0;
 +}
-+EXPORT_SYMBOL_GPL(i3c_master_parse_i3c_boardinfo);
 +
- static void i3c_master_put_boardinfo_fwnode(void *data)
- {
- 	struct i3c_dev_boardinfo *boardinfo = data;
-@@ -3259,70 +3358,40 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
- 	struct i3c_dev_boardinfo *boardinfo;
- 	struct device *dev = &master->dev;
- 	enum i3c_addr_slot_status addrstatus;
--	u32 init_dyn_addr = 0, static_addr_method = 0;
-+	u32 assigned_addr = U32_MAX;
- 	int ret;
- 
- 	boardinfo = devm_kzalloc_obj(dev, *boardinfo);
- 	if (!boardinfo)
- 		return -ENOMEM;
- 
--	if (reg[0]) {
--		if (reg[0] > I3C_MAX_ADDR)
--			return -EINVAL;
-+	ret = i3c_master_parse_i3c_boardinfo(fwnode, reg, boardinfo,
-+					     &assigned_addr);
++/*
++ * Shared probe path for both transports. The bus-specific probe functions
++ * validate the device and initialize the regmap, then hand over here.
++ */
++static int p3h2x4x_probe(struct device *dev, struct regmap *regmap, struct i3c_device *i3cdev)
++{
++	struct p3h2x4x *ddata;
++	int ret;
++
++	ddata = devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
++	if (!ddata)
++		return -ENOMEM;
++
++	ret = devm_mutex_init(dev, &ddata->protected_reg_lock);
 +	if (ret)
 +		return ret;
++
++	ddata->regmap = regmap;
++	ddata->i3cdev = i3cdev;
++
++	ret = p3h2x4x_read_num_target_ports(dev, ddata);
++	if (ret)
++		return ret;
++
++	dev_set_drvdata(dev, ddata);
++
++	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, p3h2x4x_devs, ARRAY_SIZE(p3h2x4x_devs),
++				   NULL, 0, NULL);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to add sub devices\n");
++
++	return 0;
++}
++
++static int p3h2x4x_device_probe_i3c(struct i3c_device *i3cdev)
++{
++	struct device *dev = i3cdev_to_dev(i3cdev);
++	struct i3c_device_info devinfo;
++	struct regmap *regmap;
++
++	i3c_device_get_info(i3cdev, &devinfo);
++	if (I3C_PID_MANUF_ID(devinfo.pid) != I3C_MANUF_ID_NXP)
++		return -ENODEV;
++
++	regmap = devm_regmap_init_i3c(i3cdev, &p3h2x4x_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to register HUB regmap\n");
++
++	return p3h2x4x_probe(dev, regmap, i3cdev);
++}
++
++static int p3h2x4x_device_probe_i2c(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct regmap *regmap;
++
++	regmap = devm_regmap_init_i2c(client, &p3h2x4x_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to register HUB regmap\n");
++
++	return p3h2x4x_probe(dev, regmap, NULL);
++}
++
++static const struct i3c_device_id p3h2x4x_i3c_ids[] = {
++	I3C_CLASS(I3C_DCR_HUB, NULL),
++	{ /* sentinel */ },
++};
++MODULE_DEVICE_TABLE(i3c, p3h2x4x_i3c_ids);
++
++static const struct i2c_device_id p3h2x4x_i2c_id_table[] = {
++	{ .name = "p3h2x4x" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(i2c, p3h2x4x_i2c_id_table);
++
++static struct i3c_driver p3h2x4x_i3c = {
++	.driver = {
++		.name = "p3h2x4x-i3c",
++	},
++	.probe = p3h2x4x_device_probe_i3c,
++	.id_table = p3h2x4x_i3c_ids,
++};
++
++static const struct of_device_id p3h2x4x_i2c_of_match[] = {
++	{ .compatible = "nxp,p3h2840", },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, p3h2x4x_i2c_of_match);
++
++static struct i2c_driver p3h2x4x_i2c = {
++	.driver = {
++		.name = "p3h2x4x-i2c",
++		.of_match_table = p3h2x4x_i2c_of_match,
++	},
++	.probe = p3h2x4x_device_probe_i2c,
++	.id_table = p3h2x4x_i2c_id_table,
++};
++module_i3c_i2c_driver(p3h2x4x_i3c, &p3h2x4x_i2c);
++
++MODULE_AUTHOR("Aman Kumar Pandey <aman.kumarpandey@nxp.com>");
++MODULE_AUTHOR("Vikash Bansal <vikash.bansal@nxp.com>");
++MODULE_AUTHOR("Lakshay Piplani <lakshay.piplani@nxp.com>");
++MODULE_DESCRIPTION("NXP P3H2X4X I3C HUB multi function driver");
++MODULE_LICENSE("GPL");
+diff --git a/include/linux/i3c/device.h b/include/linux/i3c/device.h
+index e30ea2cb13cb..24b8819db6ef 100644
+--- a/include/linux/i3c/device.h
++++ b/include/linux/i3c/device.h
+@@ -86,9 +86,11 @@ struct i3c_xfer {
+ /**
+  * enum i3c_dcr - I3C DCR values
+  * @I3C_DCR_GENERIC_DEVICE: generic I3C device
++ * @I3C_DCR_HUB: I3C hub device
+  */
+ enum i3c_dcr {
+ 	I3C_DCR_GENERIC_DEVICE = 0,
++	I3C_DCR_HUB = 0xC2,
+ };
  
-+	/*
-+	 * The bus is still being brought up, so every address firmware
-+	 * describes has to be free. "assigned-address" is checked as firmware
-+	 * wrote it, so address 0 is not read as "no address requested".
-+	 */
-+	if (boardinfo->static_addr) {
- 		addrstatus = i3c_bus_get_addr_slot_status(&master->bus,
--							  reg[0]);
-+							  boardinfo->static_addr);
- 		if (addrstatus != I3C_ADDR_SLOT_FREE)
- 			return -EINVAL;
- 	}
- 
--	boardinfo->static_addr = reg[0];
--
--	if (!fwnode_property_read_u32(fwnode, "mipi-i3c-static-method", &static_addr_method))
--		boardinfo->static_addr_method = static_addr_method &
--					(I3C_ADDR_METHOD_SETDASA | I3C_ADDR_METHOD_SETAASA);
--
--	if (!fwnode_property_read_u32(fwnode, "assigned-address", &init_dyn_addr)) {
--		/*
--		 * When a device advertises both SETDASA and SETAASA, an explicit
--		 * dynamic address selects SETDASA (MIPI DISCO prefers it); drop
--		 * SETAASA so it is not used for this device.
--		 */
--		if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETDASA)
--			boardinfo->static_addr_method &= ~I3C_ADDR_METHOD_SETAASA;
--
--		if (init_dyn_addr > I3C_MAX_ADDR)
--			return -EINVAL;
--
-+	if (assigned_addr != U32_MAX) {
- 		addrstatus = i3c_bus_get_addr_slot_status(&master->bus,
--							  init_dyn_addr);
-+							  assigned_addr);
- 		if (addrstatus != I3C_ADDR_SLOT_FREE)
- 			return -EINVAL;
- 	}
- 
--	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
--		/* For SETAASA, static address is taken as the dynamic address. */
--		init_dyn_addr = boardinfo->static_addr;
--	}
--
- 	/* Update the address methods required for device discovery */
- 	master->addr_method |= boardinfo->static_addr_method;
- 
--	boardinfo->pid = ((u64)reg[1] << 32) | reg[2];
--
--	/* For SETAASA devices, validate the static address instead of PID */
--	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
--		if (!boardinfo->static_addr)
--			return -EINVAL;
--	} else {
--		if (!I3C_PID_MANUF_ID(boardinfo->pid) ||
--		    (boardinfo->pid & GENMASK_ULL(63, 48)) ||
--		    I3C_PID_RND_LOWER_32BITS(boardinfo->pid))
--			return -EINVAL;
--	}
--
--	boardinfo->init_dyn_addr = init_dyn_addr;
--
- 	ret = i3c_master_publish_i3c_boardinfo(master, boardinfo, fwnode);
- 	if (ret) {
- 		devm_kfree(dev, boardinfo);
+ #define I3C_PID_MANUF_ID(pid)		(((pid) & GENMASK_ULL(47, 33)) >> 33)
+diff --git a/include/linux/mfd/p3h2840.h b/include/linux/mfd/p3h2840.h
+new file mode 100644
+index 000000000000..eb4792de5440
+--- /dev/null
++++ b/include/linux/mfd/p3h2840.h
+@@ -0,0 +1,41 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright 2025-2026 NXP
++ */
++
++#ifndef _LINUX_MFD_P3H2840_H
++#define _LINUX_MFD_P3H2840_H
++
++#include <linux/bits.h>
++#include <linux/mutex.h>
++#include <linux/types.h>
++
++/* Device Information Registers */
++#define P3H2X4X_DEV_CAPAB					0x0a
++#define P3H2X4X_TARGET_PORT_COUNT				BIT(3)
++
++/* Downstream target port counts per variant. */
++#define P3H2X4X_TARGET_PORTS_4					4
++#define P3H2X4X_TARGET_PORTS_8					8
++
++/* Device Configuration Registers */
++#define P3H2X4X_DEV_REG_PROTECTION_CODE				0x10
++#define P3H2X4X_REGISTERS_LOCK_CODE				0x00
++#define P3H2X4X_REGISTERS_UNLOCK_CODE				0x69
++#define P3H2X4X_CP1_REGISTERS_UNLOCK_CODE			0x6a
++
++#define I3C_MANUF_ID_NXP					0x011b
++
++struct p3h2x4x_i3c_hub_dev;
++
++struct p3h2x4x {
++	struct i3c_device *i3cdev;
++	struct regmap *regmap;
++	/* Number of downstream target ports (4 or 8). */
++	u8 num_target_ports;
++	/* Serializes protected register unlock/lock sequences across MFD children. */
++	struct mutex protected_reg_lock;
++	/* Hub context for the IBI handler to reach hub state via the parent i3cdev. */
++	struct p3h2x4x_i3c_hub_dev *i3c_hub_priv;
++};
++#endif /* _LINUX_MFD_P3H2840_H */
 -- 
 2.25.1
 
