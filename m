@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9503606A682
-	for <linux-i3c@archiver.kernel.org>; Fri, 18 Dec 2026 16:35:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8743260A2605
+	for <linux-i3c@archiver.kernel.org>; Fri, 18 Dec 2026 16:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=33AGLDCC;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UjdOFGo1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qebZh+CH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=CSeKbPQo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,46 +14,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6l3VURH+BEqLVxl0fJAqRsOFAjserROLz+fTS7RnGio=; b=33AGLDCC2UK+mswvKWY20GZ8zC
-	WlalpDQ3ayYMOXFBCIw8lbQdhdk+3Xw/PWfwl4BI1avmnCUntSRCTQTawSKKFdM7Mtq/1v1h62j6i
-	NrQu2e9Asoz5LQbW9HrJ+tE5JR7X+OKGe2Zy1LWsL268PFRcwDgR7EidNSogCcgEk3ucwT1Obow1k
-	inQgTLnXGhqYWP8Ui2mQrtKJ0DA2rkYre65Ej0fdggkWqGy1p7eUFRbSum1ufv5r9DmmPhIWASqip
-	LiqOL8AVqx9RBpZEXrU+P2o4hu3EZY0VQQqD4lruMvkb8mlUC46xhZWN9okDDXly+tzFYsdzooSPM
-	+yjk/TGw==;
+	bh=iSJ2Ka0IdpLCXewwtLhibVXHcBAiP3b5uJ5vlqog5lk=; b=qebZh+CHUhABllN7hY4wP3RYKb
+	tfKiLYcnWuGYHwgpW3w5r/tk0iZ6YZMKm1UaojP9gwEEliP0HRaq2gKdUd9d1MJyikYuShCfDpHwL
+	gW6mmaC9xPoY5TPDJhNB7LhVgFWAw2A7bM9TtxQgBgkAyQVEjYTToMDFR0/s1vgRj3wSt/Zxh6ihP
+	PxL88f42XqklmTmHfaEnUD0adg8U8QhC+4PTgAFu+/4yDIb1bwTQ6fXTubzwp5N8/iiw+7wPnEG++
+	NNyEN85+1etJebeyqtZjrIZ0naY5F2ZFnJ2jj4QJYvUucNtvFpJQ++NBgT05CkhcyI0XhnclOJt43
+	le8hJL/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeav8-000000039ON-2P80;
-	Fri, 18 Dec 2026 16:35:02 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xeb05-00000003AKY-28Jl;
+	Fri, 18 Dec 2026 16:40:15 +0000
+Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeav2-000000039Mk-3Hv0
+	id 1xeb01-00000003AIL-1mrK
 	for linux-i3c@lists.infradead.org;
-	Fri, 18 Dec 2026 16:34:58 +0000
+	Fri, 18 Dec 2026 16:40:08 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NR4Fj4SnbJlbJVMcM8MjkyCTr3BuO4/KtbpR8PfDXPgoGrshICFsO3jIxKboRu7VsI/hhrtzkVR8Z8LkAqj9UOAA9Tt7x3DJHo6c/SSX0PN31xALbmMwyCggriT0OmnrWRoUIab5D5s9lucbt0A8UPD8n93iHC5L3UyaRV559pRwsgE/aRAy88i7Te7l5DpbN5BIVqTtdgvYyZ9yCJYuuAvoGM0PtEut0LMN2T+Bc+b/Hp9MCKjCLlI1Wz/YFNmlNsj/IE8DXnA431HZI7kPWWwnnzmb0GPP1ssEUSx6+cZxfS4tWeH5P/Nbk1ePqTQCzzpiuc4WqspZAYgAQGyUnA==
+ b=a0YtUSYc/OKq1Jrx4HB9BG6PODG1j6VAO6qrPevnOrG1xnyBoETUPdTDKeEW/u4PZhBe1GzKapCZ/rCDypg6oz4tuCvw3TQpF89vbsbbFYvQYmnlq6SUFlPsbkjAPrnj119p3t/Qx3ZYabAIwPZp7ODy1P5JVoL/Mek+BxYn9ezgXF9ds1Iq9lr8ErewDS/E+aOqxITuUsiDXktIjsLn0UR50IhrHWetoFAcZ8HT37fmbfI2uTIX1kTSj5kQ7jXaWv2PIbsHqEPHCkOsFtPhM9BEdE28p7/+J+hX6Lii2gpFbQfGWZqfjRtnevG+RPlTskTj6+CdfaNO75R0Wu7vBg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sFV89rxH//VKxnwmOYdpmms65cYJdLe1sk+JQB0BDSY=;
- b=Y4qRGC/yOQkm9DKuoOQ6sh7ylIUEYCv7eR/BhsHX7Q0wHN/4zR+qkQYCDRKgTARF3YV/iQxH45PqjUCZz0eiulFEQcPQrBQkcPjiv46OO+8iXwMSB9m+pQATsOr1vMdYRIq1ieB9KhppFE2Jj8vAeC90XrkHOrhBpqBrqTp3cA8N4fEaUjykT5LUJAppb9uz0h/9Updo4b0A2mTw19gdu/q7JpGz7o83P9KF3s9oiolPqhuTkyaOL6iyeJ8rq21QvY8+5JNF23PiYPIXL7aWt4pCuvLarrR798N2j266p3E7mIte9s2hkF0U2SvjVvn01BZvKpORbksNa4pSYYuJRw==
+ bh=JPChW7cHUqp50bKpjb89l/VRfYDHSvuZqS3QbLXEex4=;
+ b=pElnqYG6rzuTwc/crSRh5S+KWPJxbQjtBmJ9KvSW1gBIb8LP/CMAJQC8Cm6VofrCMA3paondq0dedJXZQ3BlLJf4htEHoEZBs6zi75uIb6lP5Qq8xPQrbpPWFSccnrTro86BGcjjrCMmVt2Pf8R5DuYqGUD/4YdEPR/y5xbhP9GjUz16NfGysyusZ056cWnBdRWgtkhX4I6X0Nc6tmvnEoVWciBPfH9jnXzvd4YInGgMzfnOURN8OF30Br4oW//ULERHmarFvbLfdvUccsYVxhXoBbn5CVL9gL2Da/3i03fxJU2a/AF7Nub08RO+KXDGoHfjyLtGeh3a5V6vKNfqew==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sFV89rxH//VKxnwmOYdpmms65cYJdLe1sk+JQB0BDSY=;
- b=UjdOFGo1KFI75y1QyBZUFk4ry8ospvx1DZfK0FeM1DS+1SYiM+nmwbUzIN2fu1/TjsGeeTiAVqzr7SCvwI3U2k8ujtZqRiVrDq5A7Qo5CuH1BypzXEgFYU5mNu1nur/FtKDHIXhcE4hlEN9o6DYuRaiaJm3JClGrIZcn9rFU9fooZOeSnjIvluP09vK+0VQCpFBu3qgFJZ6+cYJQxW2PL6fhjhuotfq7Fzg7n3XfpMPwtEjZHArK/8XV3O1D9s8AhwNlKfX7NvjSdYOPMwPMJvF0lWflVV2BNEBxdNlLE0CmblvHAnVbyiaO5D3E/Izt0spdVc+KmVmsAQ0lOkhb1w==
+ bh=JPChW7cHUqp50bKpjb89l/VRfYDHSvuZqS3QbLXEex4=;
+ b=CSeKbPQoHiaDAKEtPlyeuu36rZY8wBTTSuoD5lDrCdjbibJSX8meOqgDhV+ueXkjQmeC6CpHKFy1/q6oqBbz9fxivXjye8ZHgS1htwJ1upOFbG/XYM4UU5LN+XND18at39xg8WZCLmTgIIF4v9KZbcBfXHd+DqD30vEWsBoL8ElTCpvJ7NFX0p0W9qoLNLy1ickRDaTZJHlg2g5vTjDybLMMam2hpYCJXwKIzIZ8TjV/s6eKd1BUln4lnOJXTFhrcbhqbq8sjJZ6EBU8Y17b3xwmbVVLpHdo07XUAqxGDHsZh3yLzRomvjfzcNHS9SpY4B7qmQTKPg8cA7dybvWIkg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB10567.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 16:34:51 +0000
+ by AMBPR04MB12181.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 16:39:59 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 16:34:51 +0000
-Date: Fri, 18 Dec 2026 11:34:43 -0500
+ 16:39:59 +0000
+Date: Fri, 18 Dec 2026 11:39:51 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Lakshay Piplani <lakshay.piplani@nxp.com>
 Cc: linux-kernel@vger.kernel.org, linux-i3c@lists.infradead.org,
@@ -61,73 +61,73 @@ Cc: linux-kernel@vger.kernel.org, linux-i3c@lists.infradead.org,
 	mfd@lists.linux.dev, lee@kernel.org, Frank.Li@nxp.com,
 	lgirdwood@gmail.com, vikash.bansal@nxp.com, priyanka.jain@nxp.com,
 	aman.kumarpandey@nxp.com
-Subject: Re: [PATCH v24 04/11] i3c: master: Separate firmware parsing from
- bus validation
-Message-ID: <ayVgo80euAwWXgTA@lizhi-Precision-Tower-5810>
+Subject: Re: [PATCH v24 05/11] i3c: master: Allow describing a device another
+ controller discovers
+Message-ID: <ayVh1-4oKbnyOjvL@lizhi-Precision-Tower-5810>
 References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
- <20261218065004.3915317-5-lakshay.piplani@nxp.com>
+ <20261218065004.3915317-6-lakshay.piplani@nxp.com>
 Content-Disposition: inline
-In-Reply-To: <20261218065004.3915317-5-lakshay.piplani@nxp.com>
-X-ClientProxiedBy: PH8P222CA0023.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:510:2d7::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261218065004.3915317-6-lakshay.piplani@nxp.com>
+X-ClientProxiedBy: PH2PEPF00003847.namprd17.prod.outlook.com
+ (2603:10b6:518:1::64) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB10567:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AMBPR04MB12181:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: aaa84005-9980-4d85-99b3-bc2159393150
-request-id: a5d836ee-9b10-45ca-7179-08df5d24d6d2
-X-MS-Office365-Filtering-Correlation-Id: a5d836ee-9b10-45ca-7179-08df5d24d6d2
+client-request-id: a664b059-0b85-49bf-be29-736891fe5d8e
+request-id: 13bfab3a-a95f-4f24-6885-08df5d258e89
+X-MS-Office365-Filtering-Correlation-Id: 13bfab3a-a95f-4f24-6885-08df5d258e89
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|19092799006|366016|1800799024|5023799004|4143699003|56012099006|11063799006|261009221727099003|261009220027099003|261009223027099003|261009223327099003|261009221227099003|18002099003|22082099003|261028144727099003|261102130727099003|261026140227099003|261026121527099003|261102123227099003|261021123027099003|261022105027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: SM+sWR/DN9cBz4VYyHXCWP0sXpU8rg62rDqVfmGkkAdyWmnz6PhJEruVC7Eq3PaNJBi2IGM6TIYnrVLwZxjtnVevnwTD3XEkVUo4uhVriZY+Q2VkkgHFnm8osAvoagFUaCgUTxCV5sr1rvUUsE+QRVWkPlhWB1ZwxjYhwtQEddXL9BSIB6Fm3zaAu1xw/ARasryEn+SeUoe2/vrtP0aqmZXQ7kXHKxjbx5Z1zQJRvNi8QTXqq0Qu6A1oWh4DN+MUbrur6nj5H6KxeLtPhTKahaoZPu35kXoy8lNHhzbsq4rjVEMlU2PlGZ/uBgTMIEO47awtY4yiToBXOehR4ioC6oo7QSGgnycw3e1rUmu2uTqzD87g0N1NSpACF1KX9i3YzgGUWzgFGARCv7FRRm1CwUGHegqx4m7SJkZZYdFJz174br9MgS7hg2zpVz29K4v5mFyf604KRnTx2UPRHisqGe6vigCPlquDCMSJaGsZDLIs9Jiv4DZg72mYG4V16Mosj1hBftZg474ER00f1E2d1E2aEgv05BoWuVVhA6RQWxWVZkV7DEeKCegZW8i7a+p1ILL1mqsgaxqbYCymqfi5+37RrhMqwbfYR8J4F8PMl6kSdX+ZPmz4IPIoeLaL/rwl2JPkmAmFPIfxLbekb+OEUE5fuVoP9Y+WqSpb5Kvb4Og=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(19092799006)(366016)(1800799024)(5023799004)(4143699003)(56012099006)(11063799006)(261009221727099003)(261009220027099003)(261009223027099003)(261009223327099003)(261009221227099003)(18002099003)(22082099003)(261028144727099003)(261102130727099003)(261026140227099003)(261026121527099003)(261102123227099003)(261021123027099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|1800799024|366016|23010399003|56012099006|11063799006|4143699003|5023799004|261009223027099003|261009223327099003|261009221227099003|3023799007|261009221727099003|261009220027099003|261022105027099003|18002099003|22082099003|261102130727099003|261102123227099003|261028144727099003|261026121527099003|261021121427099003|261022075727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: PBg6HWUzIJANAIGJWyBWdehydawzRlSVzzxYDNZYlYRgr7ySNG6sxUU5kSpTDdYm4f/+6WrgYw8YeagQwG/4/7QMyq8rfAvAK2dmxZmA1AyjcyRGrCQfkKC4HF61C0qsoyrF/SOJAokuv+AkjNDrkR4hm2Bb+4jBEGkWZ9UWf1Pglsx3Dimylblv2MvuxpAnAZtqRj78jIfk6bY1+p2SfeMoosqIlPIitN4jEEhWByeM5Yu+aGlwgJ59v0Oa0RmMxIYOfloIB9LfD7fcD0jzQPeR064mpu3Q5SvbkKyId9XufdDmOhpDPzsOADojQhr45ocrDx0yLxPtMtrjeSJr053OzmFmwTVtmyJlXp7lATmAH7VJlvQIjRNyyC33q0sOB4ZwgrMgxgZQK6x1F96BNsIIPvTw8DSrhplWhnjUk8g4mk+79zc9i5I2TmjLR3rNjkZmkGl2Xz57D9x3Z9O4Nb0I3vEINZpSdP4PX5uNsWql9Ck0qQZc9KiSBxGCYldzihDiUoymGGWP9pAyJxXUXbXEGOkHc8OV2QuuRlAhtVjijIy1WZztcNI+dsm8qy9CFcu8FXhT1Om7+mFB8s9nVaRVtmgrq4TXHCJYc2/r66k+EetGphiia2ioFi8H2o0ClnIAgdEj7fIsGUvX7codxkCOZqN71yzI8pTEvfufZh0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(1800799024)(366016)(23010399003)(56012099006)(11063799006)(4143699003)(5023799004)(261009223027099003)(261009223327099003)(261009221227099003)(3023799007)(261009221727099003)(261009220027099003)(261022105027099003)(18002099003)(22082099003)(261102130727099003)(261102123227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261022075727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?mKAfdi5yhN6NmR+8Ey9zz2Jy/5mq3Ope9gbP9R1+IEbg5TsvBYcqR+cSF2bv?=
- =?us-ascii?Q?8O+YCyVYlFqcpV7IXp0IKOMRzKyhNh5SBQ0+uljbZJXLeDFC478oou/W5JIe?=
- =?us-ascii?Q?3nMpn9uj2noByMMi/NGUrOxjr0HzG04faWczX68Dg0e7KhTGJcwaYaz01E2t?=
- =?us-ascii?Q?J3YglQwleXMiGQfMXuxwTwVfOJ2ISOmgz+VCTWFG4i2qnMVJWqVGUW5IfcYW?=
- =?us-ascii?Q?mVPnsSJlfTDixd7oiokOnCgCGOr9q6rK/opUh5gmr6gnQ50NyVnb7/OQN+B/?=
- =?us-ascii?Q?rkAKmfkWhDJe4+wFOk853eUM2PsHdOOOVMzkCNLOds98PTTUOxZhuyLGHyZ7?=
- =?us-ascii?Q?Jqm8pq+h6Ge365aZMbL/WunGESZ4Pg7KRFHdU6GQzxPSo3JVaM8B7rBeCx/D?=
- =?us-ascii?Q?I0bwA8kpoETkuojfWVMH9WIkoRTv04/l7CZmJbvCSrU8sHOu10Lf2N9a94Qv?=
- =?us-ascii?Q?d/3tpfBqVfPLei30AeAOJ7pF6izHCZUWqw3XTa+HiPwQyMTeOLmerEP06mSW?=
- =?us-ascii?Q?Vb8mISQNnMG1MCW6V840SjJWsybhsuT7YNx3WNH7gpZnswGqUUZ7zLIoWFWE?=
- =?us-ascii?Q?FbbKQx7tb6z/q4oGAVmVA6uwUu5L8m7I/mC+1u2VRA936SxK8uEpt9c8G2Ol?=
- =?us-ascii?Q?6SYIv6Wirz8yE6PsLLqudUWJCut+9DNnT58+24x7DS0XgF208pNrA1MDI0BH?=
- =?us-ascii?Q?GzwK4/ehkUxgEATygUypy/ip72rdfHIuAo5o0osG6y2dQi2mg4yBLVRs4XZE?=
- =?us-ascii?Q?BIvCUssYpWrF4NF/3uqC7WxwifO2VK+rdfC5zYJnNmnaOtsDVt0vd8PbQ7lp?=
- =?us-ascii?Q?Ng9SgBh4tz52q0di1WB4myAai8EFijyjaeHsuHSlXHgkPjlwWDqGD6sZqP4Y?=
- =?us-ascii?Q?zAcW3mM9uuYGTs80gzPLqvqXYQ1Iqk2qdOjBOBx5WRyprKv2kAYdW31tUvEa?=
- =?us-ascii?Q?Z9wj3aoG8nzHice5kl3HFNP7ppKh9ZZbQNKxO2M6V94dAw7PLqEHRXWSbSF/?=
- =?us-ascii?Q?TOsur6lCIlij3npDtfHPhccoAM4e6T28dpINUYvitYndQ5SnSRd36GwK0Br0?=
- =?us-ascii?Q?GneLVm+0mHw4U3R0N8BqASQ8KCgJTVZ7yFUDUjj6+5/ejkEuY9rKolI4t6It?=
- =?us-ascii?Q?ukwNh7N/h/JGiprX3JES9Ro+aS5pXKDoQlJTUrRjSlPwdV2cmYXgPkAidG0R?=
- =?us-ascii?Q?Wx6Xy7G7WzNb6uAY5Da77UQymT8vgvv5FNsAxQzTZng/CgMUmrQrvmZEqguE?=
- =?us-ascii?Q?5CWdZcHa5yc0rHkCwknqrxl4yj4MlMQwxHZsCnnQASnUJoOmgZ7+0rZGTTX8?=
- =?us-ascii?Q?5eakF7e0jkwoUvYk6Egf7j5HqT/EZ3PAr7Xd8ed0iOVH1KSM4W+45WNEm+sC?=
- =?us-ascii?Q?Plmt1PEQPPyxC6Qxum58nAj/Cz62nPPebBpjzBP9icFbE1lqjFkJuH1FxgTq?=
- =?us-ascii?Q?m0RcFROJPLWJ1DbgSGeH5PtWpiiAirkbmoX46Lyh86su8j61vXmTkRwC99wh?=
- =?us-ascii?Q?evRnNMl7ayP6Iwa4ZPAYxrRUiCNiJJHOXZiDFgJuyWC9xe512AfLdtD5m/Gl?=
- =?us-ascii?Q?8Do7VURZe/+KFSsNESKbuSx1qv6LUnVmS2YWpT7cggwLwmCbl66QWvS+KLD2?=
- =?us-ascii?Q?0vykRLsrFWFL5NeguuV15IaNeAYr/ztjKGtznfzPO1PnG+OEDTpzBXaEQh1s?=
- =?us-ascii?Q?5L3DzKWMdfgRNTeWxH73aa8H04D1wvcN8gC1VHMe5eoyKgXdOzBeMobHeqSJ?=
- =?us-ascii?Q?Of66KDYyD4umRqB2TbYHdd6cD6yr954R/W6S40a1eHnIv1gJ+kOq?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?qBJ6NbNmEokFfni+2cXMle4LHrd92N+KKypy0kd2sDssKZ6VbPTqD9t8vlJh?=
+ =?us-ascii?Q?bDp8LIHPvwarsec/pRNmE0KNrV8T04ZhLzI0y0CSZN9Y0TwoSjrBgfCTn8dQ?=
+ =?us-ascii?Q?SL2lMEoYgyfIzRVoYACbSKLB8sihLN7ZMDxeecS/T0O6WZwAAPv73uU6HPRj?=
+ =?us-ascii?Q?HpCek3fn9O4MsddiesdsYwFt12XpPpINGW3WecC2D07XYJXzJuH8lcl9fApw?=
+ =?us-ascii?Q?NVU6FzlCOf9VCmNQ25x7jWSdZgIUPNM9NV1xo5ovcBMnMSmGlt8m82zy0IWi?=
+ =?us-ascii?Q?03bYcE9NCdS7yYRqUKh4laeigHqrTyMuDC/jSjT2ZWvyk5CfRrbjBMhCEhqM?=
+ =?us-ascii?Q?TdnSzAP1/SNNwzuFdoxdGUW2qUnaBfDiJfiRZLp7gog//BAQmiY2JXr+6W+J?=
+ =?us-ascii?Q?QDtNEx7D2X3hClML9HxCamxK08H7CgLl1KDIjAO5AFSLTb7ucExqX1CW3WXu?=
+ =?us-ascii?Q?3oopMUs6zH/320PgwfrDrTKhY6zU1MjkewJWuTZH6AXI6GpegLxHOS0VzeBs?=
+ =?us-ascii?Q?cFhUcut9I/FJaf+sI3x5YWaXKggJYC72q7m0DG2JB3EOaCNVm84mDWb6ytO0?=
+ =?us-ascii?Q?SI4WqO4nYcL1cOEI/9gBUccZGlvVdg5niP63urHiCWJdzGeVfcSxvwWP6z7p?=
+ =?us-ascii?Q?ptFhk4/nKtTe2ubD0/CU6dXCD4DjudizgcdCUMuTyXnFEwvUTq6HlFA0v6ms?=
+ =?us-ascii?Q?yWIdPrmsDoivDK8e0AwYHN0lNM0TnqrnmZwrRrqXcGagMB0C/VgbKcWZhmow?=
+ =?us-ascii?Q?FacdBfQC7z9yFAQMcivrSZ/vr6Bgkhvz3eF2ZHR8YtVGaTSIuXcbJWKqgWVJ?=
+ =?us-ascii?Q?vcu6dXnc4PtgextQYRXdjIzArDo+fGZ9cC/Dg2jKzXasyiG3XX4Zzv2zyi7z?=
+ =?us-ascii?Q?bKaP14sHzJraSCRzWPRSChK/DywTLi/oF3rLwLCjE/qbS4n1GmU7gqf5qL7g?=
+ =?us-ascii?Q?OiUL2xq4C8pQOIiqIlYUIWThUAcJxPwyBeT8fVeEG0NjuRmJj0lykNuPcndL?=
+ =?us-ascii?Q?TV3JLFLo+fXGzGn2jlw9qnZ7dAE8mLdGtDI9yDf3nDFrxYBYzet3zV0yzLde?=
+ =?us-ascii?Q?la5gOe4KjX23/iX+7ACy/MWXFYVT5jpfhLetJbLNONyukmKpWRUeSmRZanD9?=
+ =?us-ascii?Q?GXoTpInQ5tz/eOsfwgibCEgZH/Fp1BwDGdVkr3Thqpjfek4MlxZEouSz+YsS?=
+ =?us-ascii?Q?Mhpsu2KxfrpmUKJ1bHGqbqtDU3/m4X/WPsXH+37ZKxbABI2huRKwZRqTzi3e?=
+ =?us-ascii?Q?Som3ZYXjI0nZNzpe9aQvVZiHuqwXdrrv04ixh7YJXTKdDujroxDpoThmcYsf?=
+ =?us-ascii?Q?t/KrwLMUuVKpjGPJfnAqXu1hNJC+6WVwiXgv9SnJuCColuEVuRJdcbB2MhnS?=
+ =?us-ascii?Q?uUzcX+v4KLaOk7S8FDGXSsg3Yjup6Jqo2ICo/pnDK8dsMNY58gDvjZNfXKIw?=
+ =?us-ascii?Q?zRrYm+lVqEHphBBjvH3vUXfOiqXT7UA9prjKWinVmLIj65hkfTeWvgi5WIGV?=
+ =?us-ascii?Q?n5GP69alFXnzVRMI+J7x28GIMpeaf/b+/0Gg96taDYk1l691e8fQX0V+XGlR?=
+ =?us-ascii?Q?h2uQCWLMnIQHffRg7E05Jw1byhcIvbUSIIiSDk0Dw3hnHnmeDhxW4wHUwl2n?=
+ =?us-ascii?Q?0mwi7PbOHOCcJuqpeWEB73UD2Fr/igXswfoFTyWTW2GYtwjnHsvUumpYBn8f?=
+ =?us-ascii?Q?CFc6G65Ir66XQ182TJjeFmiaR54wEDg4Pi+98uxMHIVt4/HYCVr3/nlEWcsv?=
+ =?us-ascii?Q?NqDkkWC6pgqPKI4kW7n8SJ9t5utawUkG48hfq/Vr3HFlxP7+CH8K?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a5d836ee-9b10-45ca-7179-08df5d24d6d2
+X-MS-Exchange-CrossTenant-Network-Message-Id: 13bfab3a-a95f-4f24-6885-08df5d258e89
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:34:51.5488
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:39:59.7266
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QiWiy0FERPLgQCqARXUZhlkXJJSaa/C1G2WPNL0HrAySrU48xEplLsxTKXCfwgVbKBLFm3vBsDMe1JVDdfcbu4avKOQapDTM4ME2abcIZglKkhnz+GJfwFTHrlzlZSKd
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10567
+X-MS-Exchange-CrossTenant-UserPrincipalName: bauw0eGujin7e8XQi2sBY9s+qsA05g8X4AElNeQDL2cPbZNJsFMalo2sgY5pg+iEsvKMbMjlfRDDtETgpXkScOfT7C9HcTK3gpHD/UfKE8gT/OBGSFCOi2e9xaYJBFrt
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB12181
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_083456_986913_ADFEC7AF 
-X-CRM114-Status: GOOD (  36.84  )
+X-CRM114-CacheID: sfid-20261218_084007_058234_D11052DC 
+X-CRM114-Status: GOOD (  37.32  )
 X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -148,288 +148,203 @@ X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 12:19:57PM +0530, Lakshay Piplani wrote:
-> i3c_master_add_i3c_boardinfo() both reads a firmware node and checks the
-> result against the bus it is building. The reading half is useful on its
-> own: a driver may need to know which addresses a firmware node asks for
-> on a bus it does not own, before any slot for them exists. An I3C hub is
-> the first such consumer.
+On Fri, Dec 18, 2026 at 12:19:58PM +0530, Lakshay Piplani wrote:
+> A controller matches a device it discovers against its own firmware
+> children. An I3C hub cannot use that: it forwards downstream discovery to
+> the physical parent controller, so the parent is the one that runs ENTDAA
+> and registers the device, but the device's firmware node is a child of the
+> hub, not of the parent. The parent therefore cannot match the device's
+> PID, honour its "assigned-address", or give the registered device a
+> firmware node.
 >
-> Split the firmware reading into i3c_master_parse_i3c_boardinfo(), which
-> touches no bus state, and leave the address checks in the caller. The
-> caller also keeps updating master->addr_method, which describes how that
-> controller discovers its own devices.
+> Add i3c_master_add_entdaa_boardinfo_locked(), which lets a driver describe
+> such a device to the controller that will discover it.
 >
-> Report the "assigned-address" property through a separate parameter
-> instead of inferring it from boardinfo->init_dyn_addr. The two differ:
-> SETAASA overwrites init_dyn_addr with the static address, and a device
-> that requests nothing gets 0, which is indistinguishable from an explicit
-> 0. U32_MAX means the property is absent, so a caller can tell a requested
-> address from no request.
+> Only an ENTDAA device may be described this way. A SETDASA or SETAASA
+> device is configured by the controller whose firmware node describes it,
+> so forwarding one would make the parent assign an address for a device it
+> does not own. For the same reason the parent's addr_method is not
+> touched.
 >
-> Also extract i3c_bus_addr_is_reserved(), which answers for an address
-> rather than for a slot, so it can be used before a bus exists.
-> i3c_bus_init_addrslots() now walks the address space and asks it instead
-> of open-coding the same rule.
+> The preferred address need not be free. The controller is already running
+> and the core falls back to the address it assigned if the requested one is
+> taken. An address the protocol reserves is still refused.
 >
-> Preserve the existing address validation rules, including checking the
-> static address slot only when a static address is specified. Address 0
-> continues to represent the absence of a static address.
+> Entries are matched by firmware node so that rebinding the forwarding
+> driver reuses the existing entry rather than adding a duplicate, and a PID
+> already described by a different node is refused.
 >
 > Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
 > ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  drivers/i3c/internals.h |   6 ++
->  drivers/i3c/master.c    | 175 ++++++++++++++++++++++++++++------------
->  2 files changed, 128 insertions(+), 53 deletions(-)
+>  drivers/i3c/master.c       | 127 +++++++++++++++++++++++++++++++++++++
+>  include/linux/i3c/master.h |   2 +
+>  2 files changed, 129 insertions(+)
 >
-> diff --git a/drivers/i3c/internals.h b/drivers/i3c/internals.h
-> index 24f67fef65bd..fc62109af882 100644
-> --- a/drivers/i3c/internals.h
-> +++ b/drivers/i3c/internals.h
-> @@ -20,6 +20,12 @@ void i3c_bus_normaluse_unlock(struct i3c_bus *bus);
->
->  u32 i3c_dev_supported_xfer_modes_locked(struct i3c_dev_desc *dev);
->
-> +bool i3c_bus_addr_is_reserved(u16 addr);
-> +
-> +int i3c_master_parse_i3c_boardinfo(struct fwnode_handle *fwnode, u32 *reg,
-> +				   struct i3c_dev_boardinfo *boardinfo,
-> +				   u32 *assigned_addr);
-> +
->  int i3c_dev_setdasa_locked(struct i3c_dev_desc *dev);
->  int i3c_dev_do_xfers_locked(struct i3c_dev_desc *dev,
->  			    struct i3c_xfer *xfers,
 > diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-> index ec2fb8c1925e..6cd6e73645d4 100644
+> index 6cd6e73645d4..b1d5b12aa274 100644
 > --- a/drivers/i3c/master.c
 > +++ b/drivers/i3c/master.c
-> @@ -502,23 +502,46 @@ static int i3c_bus_get_free_addr(struct i3c_bus *bus, u8 start_addr)
->  	return -ENOMEM;
->  }
->
-> -static void i3c_bus_init_addrslots(struct i3c_bus *bus)
-> +/**
-> + * i3c_bus_addr_is_reserved() - Tell whether an address is reserved by I3C
-> + * @addr: Address to test, which must be within %I3C_MAX_ADDR.
-> + *
-> + * A property of the address itself, not of any bus, so it also answers for an
-> + * address firmware describes before any slot exists.
-> + *
-> + * Return: true if no device may use @addr.
-> + */
-> +bool i3c_bus_addr_is_reserved(u16 addr)
->  {
->  	int i;
->
->  	/* Addresses 0 to 7 are reserved. */
-> -	for (i = 0; i < 8; i++)
-> -		i3c_bus_set_addr_slot_status(bus, i, I3C_ADDR_SLOT_RSVD);
-> +	if (addr < 8)
-> +		return true;
->
->  	/*
-> -	 * Reserve broadcast address and all addresses that might collide
-> -	 * with the broadcast address when facing a single bit error.
-> +	 * The broadcast address, and all addresses that might collide with
-> +	 * the broadcast address when facing a single bit error.
->  	 */
-> -	i3c_bus_set_addr_slot_status(bus, I3C_BROADCAST_ADDR,
-> -				     I3C_ADDR_SLOT_RSVD);
-> +	if (addr == I3C_BROADCAST_ADDR)
-> +		return true;
-> +
->  	for (i = 0; i < 7; i++)
-> -		i3c_bus_set_addr_slot_status(bus, I3C_BROADCAST_ADDR ^ BIT(i),
-> -					     I3C_ADDR_SLOT_RSVD);
-> +		if (addr == (I3C_BROADCAST_ADDR ^ BIT(i)))
-> +			return true;
-> +
-> +	return false;
-> +}
-> +EXPORT_SYMBOL_GPL(i3c_bus_addr_is_reserved);
-> +
-> +static void i3c_bus_init_addrslots(struct i3c_bus *bus)
-> +{
-> +	unsigned int addr;
-> +
-> +	for (addr = 0; addr <= I3C_MAX_ADDR; addr++)
-> +		if (i3c_bus_addr_is_reserved(addr))
-> +			i3c_bus_set_addr_slot_status(bus, addr,
-> +						     I3C_ADDR_SLOT_RSVD);
->  }
->
->  static void i3c_bus_cleanup(struct i3c_bus *i3cbus)
-> @@ -3207,6 +3230,82 @@ i3c_master_add_i2c_boardinfo(struct i3c_master_controller *master,
+> @@ -19,6 +19,7 @@
+>  #include <linux/i2c.h>
+>  #include <linux/kernel.h>
+>  #include <linux/list.h>
+> +#include <linux/lockdep.h>
+>  #include <linux/of.h>
+>  #include <linux/of_device.h>
+>  #include <linux/pm_runtime.h>
+> @@ -3401,6 +3402,132 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
 >  	return 0;
 >  }
 >
 > +/**
-> + * i3c_master_parse_i3c_boardinfo() - Validate a firmware node description
-> + * @fwnode: Firmware node describing an I3C device.
-> + * @reg: The three "reg" cells of @fwnode.
-> + * @boardinfo: Returns the addresses, PID and assignment method of the device.
-> + * @assigned_addr: Returns the "assigned-address" property as firmware wrote
-> + *		   it, left untouched when the property is absent. The caller
-> + *		   must initialize it to %U32_MAX. This differs from
-> + *		   @boardinfo->init_dyn_addr, the address the device ends up
-> + *		   asking for: SETAASA replaces that with the static address,
-> + *		   and a device that asks for nothing gets 0.
+> + * i3c_master_add_entdaa_boardinfo_locked() - Describe a device another
+> + *					      controller will discover
+> + * @master: Controller that runs the discovery and owns the device.
+> + * @fwnode: Firmware node of a device that is found by ENTDAA.
 > + *
-> + * Fill @boardinfo in from what firmware says, without consulting or modifying
-> + * any bus state. This makes it usable both to create boardinfo and to find out
-> + * which addresses a firmware node needs, which an I3C hub has to know about a
-> + * device on a bus it does not own.
+> + * Add firmware-described information for a device that @master discovers by
+> + * ENTDAA but whose firmware node is not one of its own children. An I3C hub
+> + * needs this: it forwards downstream discovery to the physical parent, so the
+> + * parent registers the device and cannot otherwise match its PID, honour its
+> + * "assigned-address" or give it a firmware node.
 > + *
-> + * Context: Any. No shared state is read or written.
+> + * Only an ENTDAA device may be forwarded. A SETDASA or SETAASA device is
+> + * configured by the controller its firmware node belongs to, so forwarding it
+> + * would make @master assign an address for a device it does not own; for the
+> + * same reason @master->addr_method is left alone.
 > + *
-> + * Return: 0 if @boardinfo was filled in, or -EINVAL if firmware does not
-> + *	   describe a usable I3C device.
+> + * Unlike @master's own firmware description, the preferred address need not be
+> + * free, as @master is already running and the core then keeps the address it
+> + * assigned (see __i3c_master_add_i3c_dev_locked()). An address no device can
+> + * ever use is still rejected.
+> + *
+> + * Entries live as long as @master and are matched by firmware node, so that
+> + * rebinding the forwarding driver reuses an entry. A PID already described by
+> + * a different node is rejected rather than matching the wrong device.
+> + *
+> + * Context: The caller must hold @master's bus maintenance lock.
+> + *
+> + * Return: 0 on success, including when @fwnode is already described, -EINVAL
+> + *	   if firmware does not describe an ENTDAA device, -EEXIST on a
+> + *	   conflicting PID, or -ENOMEM.
 > + */
-> +int i3c_master_parse_i3c_boardinfo(struct fwnode_handle *fwnode, u32 *reg,
-> +				   struct i3c_dev_boardinfo *boardinfo,
-> +				   u32 *assigned_addr)
+> +int i3c_master_add_entdaa_boardinfo_locked(struct i3c_master_controller *master,
+> +					   struct fwnode_handle *fwnode)
 > +{
-> +	u32 init_dyn_addr = 0, static_addr_method = 0;
+> +	struct i3c_dev_boardinfo *boardinfo, *existing;
+> +	u32 assigned_addr = U32_MAX;
+> +	struct device *dev;
+> +	u32 reg[3];
+> +	int ret;
 > +
-> +	if (reg[0] > I3C_MAX_ADDR)
+> +	if (!master || !fwnode)
 > +		return -EINVAL;
 > +
-> +	boardinfo->static_addr = reg[0];
+> +	dev = &master->dev;
 > +
-> +	if (!fwnode_property_read_u32(fwnode, "mipi-i3c-static-method", &static_addr_method))
-> +		boardinfo->static_addr_method = static_addr_method &
-> +					(I3C_ADDR_METHOD_SETDASA | I3C_ADDR_METHOD_SETAASA);
+> +	lockdep_assert_held_write(&master->bus.lock);
 > +
-> +	if (!fwnode_property_read_u32(fwnode, "assigned-address", &init_dyn_addr)) {
-> +		/*
-> +		 * When a device advertises both SETDASA and SETAASA, an explicit
-> +		 * dynamic address selects SETDASA (MIPI DISCO prefers it); drop
-> +		 * SETAASA so it is not used for this device.
-> +		 */
-> +		if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETDASA)
-> +			boardinfo->static_addr_method &= ~I3C_ADDR_METHOD_SETAASA;
-> +
-> +		if (init_dyn_addr > I3C_MAX_ADDR)
-> +			return -EINVAL;
-> +
-> +		*assigned_addr = init_dyn_addr;
+> +	/*
+> +	 * Nothing to do when this node is already described, which is the
+> +	 * common case on a rebind. Checked before anything is allocated.
+> +	 */
+> +	list_for_each_entry(existing, &master->boardinfo.i3c, node) {
+> +		if (existing->fwnode == fwnode)
+> +			return 0;
 > +	}
 > +
-> +	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
-> +		/* For SETAASA, static address is taken as the dynamic address. */
-> +		init_dyn_addr = boardinfo->static_addr;
-> +	}
+> +	ret = fwnode_property_read_u32_array(fwnode, "reg", reg, ARRAY_SIZE(reg));
+> +	if (ret)
+> +		return ret;
 > +
-> +	boardinfo->pid = ((u64)reg[1] << 32) | reg[2];
+> +	boardinfo = devm_kzalloc_obj(dev, *boardinfo);
+> +	if (!boardinfo)
+> +		return -ENOMEM;
 > +
-> +	/* For SETAASA devices, validate the static address instead of PID */
-> +	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
-> +		if (!boardinfo->static_addr)
-> +			return -EINVAL;
-> +	} else {
-> +		if (!I3C_PID_MANUF_ID(boardinfo->pid) ||
-> +		    (boardinfo->pid & GENMASK_ULL(63, 48)) ||
-> +		    I3C_PID_RND_LOWER_32BITS(boardinfo->pid))
-> +			return -EINVAL;
-> +	}
-> +
-> +	boardinfo->init_dyn_addr = init_dyn_addr;
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(i3c_master_parse_i3c_boardinfo);
-> +
->  static void i3c_master_put_boardinfo_fwnode(void *data)
->  {
->  	struct i3c_dev_boardinfo *boardinfo = data;
-> @@ -3259,70 +3358,40 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
->  	struct i3c_dev_boardinfo *boardinfo;
->  	struct device *dev = &master->dev;
->  	enum i3c_addr_slot_status addrstatus;
-> -	u32 init_dyn_addr = 0, static_addr_method = 0;
-> +	u32 assigned_addr = U32_MAX;
->  	int ret;
->
->  	boardinfo = devm_kzalloc_obj(dev, *boardinfo);
->  	if (!boardinfo)
->  		return -ENOMEM;
->
-> -	if (reg[0]) {
-> -		if (reg[0] > I3C_MAX_ADDR)
-> -			return -EINVAL;
 > +	ret = i3c_master_parse_i3c_boardinfo(fwnode, reg, boardinfo,
 > +					     &assigned_addr);
 > +	if (ret)
-> +		return ret;
->
+> +		goto err_free_boardinfo;
+> +
 > +	/*
-> +	 * The bus is still being brought up, so every address firmware
-> +	 * describes has to be free. "assigned-address" is checked as firmware
-> +	 * wrote it, so address 0 is not read as "no address requested".
+> +	 * Only an address the protocol keeps is an error here. It is examined
+> +	 * as firmware wrote it, so an explicit 0 is rejected rather than read
+> +	 * as "no address requested".
 > +	 */
-> +	if (boardinfo->static_addr) {
->  		addrstatus = i3c_bus_get_addr_slot_status(&master->bus,
-> -							  reg[0]);
-> +							  boardinfo->static_addr);
->  		if (addrstatus != I3C_ADDR_SLOT_FREE)
->  			return -EINVAL;
->  	}
+> +	if (assigned_addr != U32_MAX &&
+> +	    i3c_bus_addr_is_reserved(assigned_addr)) {
+> +		dev_err(dev, "%pfwP: assigned-address %#x is reserved\n",
+> +			fwnode, assigned_addr);
+> +		ret = -EINVAL;
+> +		goto err_free_boardinfo;
+> +	}
+> +
+> +	if (boardinfo->static_addr &&
+> +	    i3c_bus_addr_is_reserved(boardinfo->static_addr)) {
+> +		dev_err(dev, "%pfwP: static address %#x is reserved\n",
+> +			fwnode, boardinfo->static_addr);
+> +		ret = -EINVAL;
+> +		goto err_free_boardinfo;
+> +	}
+> +
+> +	/*
+> +	 * Mirror the core's own choice of assignment method: a device is only
+> +	 * found by ENTDAA when it is not configured with SETAASA, and not
+> +	 * configured with SETDASA either, which needs both a static address
+> +	 * and an address to move it to (see i3c_master_bus_init()).
+> +	 */
+> +	if ((boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) ||
+> +	    (boardinfo->static_addr && boardinfo->init_dyn_addr)) {
+> +		ret = -EINVAL;
+> +		goto err_free_boardinfo;
+> +	}
+> +
+> +	list_for_each_entry(existing, &master->boardinfo.i3c, node) {
+> +		if (existing->pid == boardinfo->pid) {
+> +			dev_err(dev,
+> +				"%pfwP: PID %llx is already described by %pfwP\n",
+> +				fwnode, boardinfo->pid, existing->fwnode);
+> +			ret = -EEXIST;
+> +			goto err_free_boardinfo;
+> +		}
+> +	}
+> +
+> +	ret = i3c_master_publish_i3c_boardinfo(master, boardinfo, fwnode);
+> +	if (ret)
+> +		goto err_free_boardinfo;
+> +
+> +	return 0;
+> +
+> +err_free_boardinfo:
+> +	devm_kfree(dev, boardinfo);
+
+
+suppose call from probe, so need call devm_kfree(), other wise use
+clean kzalloc_obj() + no_free_ptr at your case.
+
+Frank
+
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(i3c_master_add_entdaa_boardinfo_locked);
+> +
+>  static int i3c_master_add_of_dev(struct i3c_master_controller *master,
+>  				 struct fwnode_handle *fwnode)
+>  {
+> diff --git a/include/linux/i3c/master.h b/include/linux/i3c/master.h
+> index 81ea4be996b0..fc8b0bf8c435 100644
+> --- a/include/linux/i3c/master.h
+> +++ b/include/linux/i3c/master.h
+> @@ -651,6 +651,8 @@ int i3c_master_get_free_addr(struct i3c_master_controller *master,
+>  			     u8 start_addr);
 >
-> -	boardinfo->static_addr = reg[0];
-> -
-> -	if (!fwnode_property_read_u32(fwnode, "mipi-i3c-static-method", &static_addr_method))
-> -		boardinfo->static_addr_method = static_addr_method &
-> -					(I3C_ADDR_METHOD_SETDASA | I3C_ADDR_METHOD_SETAASA);
-> -
-> -	if (!fwnode_property_read_u32(fwnode, "assigned-address", &init_dyn_addr)) {
-> -		/*
-> -		 * When a device advertises both SETDASA and SETAASA, an explicit
-> -		 * dynamic address selects SETDASA (MIPI DISCO prefers it); drop
-> -		 * SETAASA so it is not used for this device.
-> -		 */
-> -		if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETDASA)
-> -			boardinfo->static_addr_method &= ~I3C_ADDR_METHOD_SETAASA;
-> -
-> -		if (init_dyn_addr > I3C_MAX_ADDR)
-> -			return -EINVAL;
-> -
-> +	if (assigned_addr != U32_MAX) {
->  		addrstatus = i3c_bus_get_addr_slot_status(&master->bus,
-> -							  init_dyn_addr);
-> +							  assigned_addr);
->  		if (addrstatus != I3C_ADDR_SLOT_FREE)
->  			return -EINVAL;
->  	}
->
-> -	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
-> -		/* For SETAASA, static address is taken as the dynamic address. */
-> -		init_dyn_addr = boardinfo->static_addr;
-> -	}
-> -
->  	/* Update the address methods required for device discovery */
->  	master->addr_method |= boardinfo->static_addr_method;
->
-> -	boardinfo->pid = ((u64)reg[1] << 32) | reg[2];
-> -
-> -	/* For SETAASA devices, validate the static address instead of PID */
-> -	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
-> -		if (!boardinfo->static_addr)
-> -			return -EINVAL;
-> -	} else {
-> -		if (!I3C_PID_MANUF_ID(boardinfo->pid) ||
-> -		    (boardinfo->pid & GENMASK_ULL(63, 48)) ||
-> -		    I3C_PID_RND_LOWER_32BITS(boardinfo->pid))
-> -			return -EINVAL;
-> -	}
-> -
-> -	boardinfo->init_dyn_addr = init_dyn_addr;
-> -
->  	ret = i3c_master_publish_i3c_boardinfo(master, boardinfo, fwnode);
->  	if (ret) {
->  		devm_kfree(dev, boardinfo);
+>  void i3c_master_add_i3c_dev_locked(struct i3c_master_controller *master, u8 addr);
+> +int i3c_master_add_entdaa_boardinfo_locked(struct i3c_master_controller *master,
+> +					   struct fwnode_handle *fwnode);
+>  int i3c_master_do_daa(struct i3c_master_controller *master);
+>  int i3c_master_do_daa_ext(struct i3c_master_controller *master, bool rstdaa);
+>  struct i3c_dma *i3c_master_dma_map_single(struct device *dev, void *ptr,
 > --
 > 2.25.1
 >
