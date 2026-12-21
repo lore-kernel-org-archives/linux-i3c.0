@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B2D606A334
-	for <linux-i3c@archiver.kernel.org>; Mon, 21 Dec 2026 20:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70797606A699
+	for <linux-i3c@archiver.kernel.org>; Mon, 21 Dec 2026 21:11:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sm9VzGI+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K8vDWQg1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Avv+9dCo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LpRGen3b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,71 +14,74 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=8mK8ZVBhOfwdIkYBnACepP4NayuNzv/QPjkd/fqGeoc=; b=sm9VzGI+YxnrUrxIMgjRTKX+Rp
-	up2Vbwr1VZvJVwyf77F8SvGYMfzBjq28QwDbHAGJrxWQ7U3c4xPIOnzHfd5o7sfMB1EU8Sk/9czHZ
-	HyKE6UPBGLY2X9zW8rAwGRMJ1FJo+3x+ZTzjp+jmFGzwu8ko93jTrzJsey1/EgWMXL33/uVEXrCjG
-	Tm85tEmjn36RTonEUPy6Mq9piRz0FlxdvKCbdUxpQUaOlWP8AMDsCSWGSlj8ovIJNn/R+1TOHx+tm
-	8Afxinild/xWQhTgoTbgb0O4JGOC+isrJjID4nxRlCQl2JC+Zr/PlrxcWD6hZWqLH4OZGlqXEUY+h
-	H2jWsnLg==;
+	bh=2Y8DEYRT30HEtAh74Wi7K3GN1qF6jiXheIs02yurIk4=; b=Avv+9dCo86++VvM6oeUgvW6hvu
+	zzR8eW//JjjcYVhbfWA2UugvoP2LSzHoIvPj2xaxzaf6QKsRggP1zoXkhHP5m4b1unCGB7PTlQsjM
+	BMljkl4P6bfQa66Nl54Wllsxt8piFfBs8CEsYKbec4llBF/o8vCH58olHF2CSLHssiKkO4CHkIxTj
+	y/OWz4qUpD4ngIgPSsV68Zg0g3WvppeNBgAmaI7WFQWC2a3Um+bgimseCTYpkZ2//9SSQo3c6SXuO
+	9vS0ZeJp2isxNq2vZy0ccr+gANNTaIOL4MoQXD25F1I/X7pXvy2HkYLpExbDUPa4dw+LMIGQchm41
+	W1PmV03Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfkEs-00000009Cqe-1arL;
-	Mon, 21 Dec 2026 20:44:10 +0000
-Received: from mail-dy1-x1346.google.com ([2607:f8b0:4864:20::1346])
+	id 1xfkfH-00000009DnM-0oaa;
+	Mon, 21 Dec 2026 21:11:27 +0000
+Received: from mail-dy1-x1345.google.com ([2607:f8b0:4864:20::1345])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfkEp-00000009Cpl-27qG
+	id 1xfkfE-00000009Dm1-4842
 	for linux-i3c@lists.infradead.org;
-	Mon, 21 Dec 2026 20:44:08 +0000
-Received: by mail-dy1-x1346.google.com with SMTP id 5a478bee46e88-30bcb065bfdso154030eec.0
-        for <linux-i3c@lists.infradead.org>; Mon, 21 Dec 2026 12:44:06 -0800 (PST)
+	Mon, 21 Dec 2026 21:11:26 +0000
+Received: by mail-dy1-x1345.google.com with SMTP id 5a478bee46e88-383ec96a7deso202596eec.1
+        for <linux-i3c@lists.infradead.org>; Mon, 21 Dec 2026 13:11:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797885846; x=1798490646; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797887483; x=1798492283; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dTiVwDH2UbjWsBp/okMgFnyu7gQjDipZNvibbtWaQZM=;
-        b=K8vDWQg1Fw6B3AibDSXeXBs2h8oLc2SamPU0+0jsL0WI1Te27+T1roqqSdnOg3SJGC
-         K+plupeWbrwGXtsoHWQxcndsVnfXh9wqi2LO2Ubd3m2V6UG3Z5p7P/iIz/5mh6vDAVSv
-         OEs4Z7IR04rQAyreXtKm50EXi2U7r0H+yVky1jR/VYuOy9N9Z1cehTIrEqHgk5lt7/E+
-         WmditTmXXrHGftxm5B/AFNSeFDvtpPJGWyiJnsZB9dSQz3AkaicfCptYlTAXQGwoUjoJ
-         mxguLDS326KqEzYTSuCpjHSRlzdfzxdGnT/03f2sQ6CSHmjm5LT9TtwZgtFeKP1RPxns
-         bQlQ==
+        bh=fVHHo5aFoV/R9u1GDIAYhVvwaAdNBqcee6jVWXUxvZg=;
+        b=LpRGen3bdhb1KEJsN0wyjs058U9yNUWziKVV+vsila2AEwvaiCJAsL2FhPxwGPvtu1
+         0iwI7QfEOm4WdygZIxsSWX2xY5Y1m+9CsE4olPSiYrFoVHLZbtQQF4WOWkzA5n+5Syw8
+         PVt0oa4hmVYE4Ni96ibwpGfcLuMnfCO4/sHN4Hh+T5OnWLZJt2lYot+/uX7mmPoNg1c3
+         LXsfHwA1SotQDdQnFQyIkcY4ddSVpw/H0ImL/8kcvWlFAikJOV55b1ZDnMZcMXgnBdUJ
+         HP3GzUGzNzyBKNYp8I+6QKEuaLCBFb05WQIuI561m6cYASnPOwvm2x8mVG60pHMHsPX4
+         xYKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797885846; x=1798490646;
+        d=1e100.net; s=20260707; t=1797887483; x=1798492283;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dTiVwDH2UbjWsBp/okMgFnyu7gQjDipZNvibbtWaQZM=;
-        b=TpVb3znikacjt8nBRJpu3VD506gFOZuGWRSBAj3TgsqTNl/HQtu20mz209vBgN/df/
-         cnq767i3oOWXXOrhVoe+Sc8dbnIwZL+tMptvgKJGHwsxT1+NGiZpixOZmWO1+Qm1jG0N
-         8B3lDD98qmE0wyb+4cD+zueryROAko3/lqTcinXV3+/aZ4m3vuo5Dxup+EOiEbTiMWJy
-         XgB9jxoOtuQbN7rzZQGvKBz1iC1uZ0Jy9k+kPGWA5uDj5sLS8nSA9I6UWfrHag4yEy1K
-         4v7Qnx8yzt7G9vFr+ofq+reQXBmCPzJHCASr4ZkcBvWVKzxu9edi7zA4QkJEmt6VNTOG
-         PwUQ==
-X-Forwarded-Encrypted: i=1; AL+hErHTEkIrWI3gltEBhG753t3LCeQfDpcgRfTQRY+Tz2dL3o2MJBFdvSAF3hHJXm+H0dTsAIcTgYB7/W0=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFUE1IYXBsHZc2o6+JqodRBmxiDmxl1rbmkL4fLpt8wLPq1J+57
-	Fmq4hFch/qBfZNPmFgsYA2Muac/zWta0s/sem5q8+ldlL42Yioi4k2twx/meo+RmuwSx6XB8hgb
-	cvWuN4x4tlfCe4n2yJvXfzJWHcAPGbg==
-X-Received: from dldz10-n2.prod.google.com ([2002:a05:701b:418a:20b0:1b9:56c:17f9])
+        bh=fVHHo5aFoV/R9u1GDIAYhVvwaAdNBqcee6jVWXUxvZg=;
+        b=F9fmGZR3gR2/AmAS2EaOcn+SChDbBAgUDPfklHKrnR5FicLX+FDpXv1FAr2WEg5Id0
+         +oMdgesU4sl4DVnRvfqljIok2Q/hkPTROjAnpQa39ccBjAg7V5MElGNo0Zf0/spWocVW
+         U9tcVbmJDTJkTsGohiCY6wNUrhAjCaGeO3vqB2uCtsa12fHSPhiIigy0Y860TCDIPLE7
+         HZ9FAQOmaq0SIP+ZyQckHNWRPW+jU+fPDC2/RABw53cjjen0sYNRixM7lsK24yNg2ItS
+         259heCjPNUPuT8QTZR2HHhW2O3QPTEzR+FmTNwuk8u2HlS7Ab9ukADlnstxfdTd825kA
+         lWSQ==
+X-Forwarded-Encrypted: i=1; AL+hErGJ611fkf/u+YN/uemKzABt0xIcq0bQo5MM30bb3M9rXgTehJCu/KsD+BvaqvQtFteIhuKxUVl2cZg=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEwksWCpdH0sd2z6UlsjxMCj9X05Y8jD5ZvxHTw67vwOBYZtlah
+	jUSapYyvKPuEl+e504Wmv1TM88Gr6VtboA4WIax5jqnNhs91BwXyZ6bgmO4knZRa9zUZhXtq5rS
+	W1PEugUIw6Yi3sMCI6jFKvqsb7rAX8A==
+X-Received: from dybtr3.prod.google.com ([2002:a05:7300:f543:b0:387:6d09:a4ae])
  (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:2f9b:b0:38a:4b1b:1b3 with SMTP id 5a478bee46e88-38a9a4dbeaamr11557423eec.20.1797885845588;
- Mon, 21 Dec 2026 12:44:05 -0800 (PST)
-Date: Mon, 21 Dec 2026 20:44:00 +0000
-In-Reply-To: <20261221204400.3701054-1-samagazaryan@google.com>
+ 2002:a05:7300:6145:b0:386:959c:11ac with SMTP id 5a478bee46e88-38a9cf5b122mr12404963eec.6.1797887483108;
+ Mon, 21 Dec 2026 13:11:23 -0800 (PST)
+Date: Mon, 21 Dec 2026 21:11:17 +0000
+In-Reply-To: <20261221211120.3778774-1-samagazaryan@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261221204400.3701054-1-samagazaryan@google.com>
+References: <20261221211120.3778774-1-samagazaryan@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261221204400.3701054-3-samagazaryan@google.com>
-Subject: [PATCH 2/2] i3c: master: Guard against NULL cur_master in sysfs
+Message-ID: <20261221211120.3778774-2-samagazaryan@google.com>
+Subject: [PATCH v3 1/4] i3c: dw: Fix IBI slot leak on oversized payload
 From: Sam Agazaryan <samagazaryan@google.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
-Cc: Frank Li <Frank.Li@nxp.com>, Lakshay Piplani <lakshay.piplani@nxp.com>, 
+Cc: Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	Miquel Raynal <miquel.raynal@bootlin.com>, Jeremy Kerr <jk@codeconstruct.com.au>, 
+	Joel Stanley <joel@jms.id.au>, Zbigniew Lukwinski <zbigniew.lukwinski@linux.intel.com>, 
+	Ravindra Yashvant Shinde <ravindra.yashvant.shinde@nxp.com>, Felix Marti <felixmarti@microsoft.com>, 
 	Bart Van Assche <bvanassche@acm.org>, linux-kernel@vger.kernel.org, 
 	Sam Agazaryan <samagazaryan@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_124407_549370_3630C961 
-X-CRM114-Status: GOOD (  11.52  )
+X-CRM114-CacheID: sfid-20261221_131125_020708_2C74E417 
+X-CRM114-Status: GOOD (  12.52  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,90 +103,62 @@ X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-current_master_show() and hotjoin_show() dereference i3cbus->cur_master
-unconditionally, while hotjoin_store() reads i3cbus->cur_master without
-holding the bus lock. In addition, i3c_master_bus_init() only verifies
-master->this after ->bus_init(), which allows a controller that sets
-master->this directly without calling i3c_master_set_info() to register
-a bus with cur_master == NULL.
+dw_i3c_master_handle_ibi_sir() takes a slot from the generic IBI pool
+before it checks the payload length. When the payload is longer than
+the device driver asked for, it drains the IBI and returns without
+giving the slot back. Each such IBI leaks a slot. Once the pool is
+empty, every later IBI from that device is dropped, and freeing the
+IBI makes i3c_generic_ibi_free_pool() warn about the missing slots.
 
-Return -ENODEV from current_master_show() and hotjoin_show() when
-i3cbus->cur_master is NULL, read i3cbus->cur_master under
-i3c_bus_normaluse_lock() in hotjoin_store(), and require
-master->bus.cur_master to be set alongside master->this after
-->bus_init().
+Check the payload length before taking a slot, so this path never holds
+one. An oversized IBI is then also reported as such when the pool is
+empty, instead of as "No IBI slots available".
 
-Fixes: 3a379bbcea0a ("i3c: Add core I3C infrastructure")
-Fixes: 317bacf960a4 ("i3c: master: add enable(disable) hot join in sys entry")
+Fixes: e389b1d72a62 ("i3c: dw: Add support for in-band interrupts")
 Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
 ---
- drivers/i3c/master.c | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-index 409545a6eda3..a4fbdbaef83f 100644
---- a/drivers/i3c/master.c
-+++ b/drivers/i3c/master.c
-@@ -630,8 +630,11 @@ static ssize_t current_master_show(struct device *dev,
- 	ssize_t ret;
+Notes:
+    Changes in v3:
+    - Check the payload length before taking the slot instead of returning
+      the slot afterwards, as suggested by Sashiko and Frank.
+    
+    New in v2. Patch 3 frees a pool only once all its slots are back, so
+    without this fix the leaked slot would keep the pool allocated.
+
+ drivers/i3c/master/dw-i3c-master.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
+index 9e65268948af..835cd36422a2 100644
+--- a/drivers/i3c/master/dw-i3c-master.c
++++ b/drivers/i3c/master/dw-i3c-master.c
+@@ -1474,18 +1474,18 @@ static void dw_i3c_master_handle_ibi_sir(struct dw_i3c_master *master,
+ 		goto err_drain;
+ 	}
  
- 	i3c_bus_normaluse_lock(i3cbus);
--	ret = sysfs_emit(buf, "%d-%llx\n", i3cbus->id,
--		      i3cbus->cur_master->info.pid);
-+	if (i3cbus->cur_master)
-+		ret = sysfs_emit(buf, "%d-%llx\n", i3cbus->id,
-+				 i3cbus->cur_master->info.pid);
-+	else
-+		ret = -ENODEV;
- 	i3c_bus_normaluse_unlock(i3cbus);
+-	data = i3c_dev_get_master_data(dev);
+-	slot = i3c_generic_ibi_get_free_slot(data->ibi_pool);
+-	if (!slot) {
++	if (dev->ibi->max_payload_len < len) {
+ 		dev_dbg_ratelimited(&master->base.dev,
+-				    "No IBI slots available\n");
++				    "IBI payload len %d greater than max %d\n",
++				    len, dev->ibi->max_payload_len);
+ 		goto err_drain;
+ 	}
  
- 	return ret;
-@@ -716,16 +719,20 @@ static ssize_t hotjoin_store(struct device *dev, struct device_attribute *attr,
- 			     const char *buf, size_t count)
- {
- 	struct i3c_bus *i3cbus = dev_to_i3cbus(dev);
-+	struct i3c_master_controller *master;
- 	int ret;
- 	bool res;
+-	if (dev->ibi->max_payload_len < len) {
++	data = i3c_dev_get_master_data(dev);
++	slot = i3c_generic_ibi_get_free_slot(data->ibi_pool);
++	if (!slot) {
+ 		dev_dbg_ratelimited(&master->base.dev,
+-				    "IBI payload len %d greater than max %d\n",
+-				    len, dev->ibi->max_payload_len);
++				    "No IBI slots available\n");
+ 		goto err_drain;
+ 	}
  
--	if (!i3cbus->cur_master)
-+	if (kstrtobool(buf, &res))
- 		return -EINVAL;
- 
--	if (kstrtobool(buf, &res))
-+	i3c_bus_normaluse_lock(i3cbus);
-+	master = i3cbus->cur_master ? i3cbus->cur_master->common.master : NULL;
-+	i3c_bus_normaluse_unlock(i3cbus);
-+	if (!master)
- 		return -EINVAL;
- 
--	ret = i3c_set_hotjoin(i3cbus->cur_master->common.master, res);
-+	ret = i3c_set_hotjoin(master, res);
- 	if (ret)
- 		return ret;
- 
-@@ -774,7 +781,11 @@ static ssize_t hotjoin_show(struct device *dev, struct device_attribute *da, cha
- 	ssize_t ret;
- 
- 	i3c_bus_normaluse_lock(i3cbus);
--	ret = sysfs_emit(buf, "%d\n", i3cbus->cur_master->common.master->hotjoin);
-+	if (i3cbus->cur_master)
-+		ret = sysfs_emit(buf, "%d\n",
-+				 i3cbus->cur_master->common.master->hotjoin);
-+	else
-+		ret = -ENODEV;
- 	i3c_bus_normaluse_unlock(i3cbus);
- 
- 	return ret;
-@@ -2566,7 +2577,7 @@ static int i3c_master_bus_init(struct i3c_master_controller *master)
- 	 * The master device should have been instantiated in ->bus_init(),
- 	 * complain if this was not the case.
- 	 */
--	if (!master->this) {
-+	if (!master->this || !master->bus.cur_master) {
- 		dev_err(&master->dev,
- 			"master_set_info() was not called in ->bus_init()\n");
- 		ret = -EINVAL;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
