@@ -2,87 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9032F606A31A
-	for <linux-i3c@archiver.kernel.org>; Mon, 21 Dec 2026 21:11:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBB1606A31A
+	for <linux-i3c@archiver.kernel.org>; Mon, 21 Dec 2026 21:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nj2yuqDe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KulcY2OZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nQwwNcjh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7CvcXsp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
-	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=NBgLR4HAltTMVqtQ/GSDvruJo5CuD63x6GX7OQmAVqg=; b=nj2yuqDeCxiSoEq7uYZoRTcmPD
-	dfokwjTespHmWGUv196Wm7muIg/dyqWn7yedMenueC61cS17Mvj1RwsKzEuW1PtBfwwZV9D2SIna/
-	udZXfOF79uYwOqw9zpYhnLbopROZATvtc5bZhho9K6vNcFmYGMoxCM5NEvxZA0l20pUhjXqo4mJXw
-	XLSSi5xI93ea2XWefupk9o4FyqyG4Ycdfz4g7QMTclGLM1EjRBuPSg80VnQpq09vDNRNoG1kZAS7H
-	kGQMy2/Kv6BgllVT80FsSJKmC/zhlshGLwWgSwQQffHlXVHSufQeRTC9V+LiwHmRHAoeDAyz07CKw
-	dyLEwU7w==;
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Q+zDQs7pJ337Z4tVoBuNFzF+JDDZ04WwVXgojCmzh1E=; b=nQwwNcjhhEuFyHLWBm4zMsDH6B
+	1A3fW5ul0YxW2URaGqWm+SGejxmvVLHmoqpCq4NBOk4gTI8K+XYcNZ/4mXApfXMnxnSJVDAdiCwPn
+	9WN1ndv164/onz0QhF+10paUsFPWPgLofKS9fVbR8rBkDDMLi+lX61tzFM6XHa/4Puz3hI65tMPZC
+	/ueYOl7De9OsTiT4/hZMPfF5nyzJQ7VfGsDrXWnqWXgeBHAJqXlLP3lZsDNghai5DR6RowJ70T3Dv
+	fP0CYlUj2QYTBkHJAwg92QRccx9QNM6TwK44G/VQYtMhwrl60YZWMI8I0F9CbvUjZrX7KPAmkR2HJ
+	Aa6i4rYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfkfL-00000009DpK-1N3m;
-	Mon, 21 Dec 2026 21:11:31 +0000
-Received: from mail-dy1-x1347.google.com ([2607:f8b0:4864:20::1347])
+	id 1xfkw9-00000009Ewo-26Ia;
+	Mon, 21 Dec 2026 21:28:53 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfkfG-00000009Dmn-3ROD
+	id 1xfkw8-00000009EwY-3ZIT
 	for linux-i3c@lists.infradead.org;
-	Mon, 21 Dec 2026 21:11:27 +0000
-Received: by mail-dy1-x1347.google.com with SMTP id 5a478bee46e88-38abcd4209eso190536eec.0
-        for <linux-i3c@lists.infradead.org>; Mon, 21 Dec 2026 13:11:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797887486; x=1798492286; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AR5LbIR91iLUHKRQXZww0prJMtjuaW0+fG2WhHEgpC4=;
-        b=KulcY2OZAcEBq/l+wztfOrn47p1J6Q/iSHSVMSRXK2E6E6oi2Dec6Nal+bkPpOEYxh
-         04ngiUOmJRLHzwu3lJl34ipQ1cQOGSaBbWitRHK5fxWXCjOJaiPzU2DZn9ZDoBfHv1j3
-         PSjfU7Y8/PoIjkxPHvIGMUGYPV33AfS7CcF1ptDJa2k2sXfcJ41yVbChzsBdNL6Nt5Wt
-         nt+LV00yybPE0nwbdz8JMtf8g6kvQdYrmLE6ehUxIl3qyq8o0g4IfoGu0TtpdqbB9TYi
-         RDvFeSYUi+u3hhKXfr0WERpEgHc+2pBhBFbrVlLRNGWAkRzuPuq0NnJtQO01qPJAfWSZ
-         51rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797887486; x=1798492286;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AR5LbIR91iLUHKRQXZww0prJMtjuaW0+fG2WhHEgpC4=;
-        b=lMmZkcWmXmAvX+hJYbQQWIO9WyI6IJl/4ODYqbQe1KDzGXqQgXol4iWFUHqDa5SXCP
-         k/FJ9vaiqk+W6tF45MUkHy065OS407b4QesWeMl7wnfgfxJlS2AkYzhZzmKTKqEi2UFC
-         SBnDqtz3P3MI5JlESDvXypDeS7q9gCJsveqohV/e02uRDQ4xzUceYrGxqgbGX1dA0Khc
-         S/occzbMZs8H5CgL3Z9+3cUrpXXv43O2Ejq8yJxUTHgalB338M8cGw08U5CC3xqRiAtK
-         TS8CyCi+r1+jV3eF5bEK4J5oQFQFLUy1U9bm8xHeVi0SY3ULUMPulHiosfKlI4Ep/Hqp
-         NCjg==
-X-Forwarded-Encrypted: i=1; AL+hErEyDcR1sbxmIcWiR+488Baz9ezy4Nrz2IdvlrL2Sq9ZfQJq2pPRMTByZgHkoNqU6mtJTFY/9iBXd/A=@lists.infradead.org
-X-Gm-Message-State: AB4q+uF7wfU+TfqUMnUf/40PZSonedF1ECbOZa6NJz8sY/Z0vUFLtDMH
-	38aCvpLQTCn1+aq0m13AJpqkrAcpCtYzHs3YORHkN/wFKUoE9GO1chufEIb1ishylLD7w1j0Um0
-	TDkcBEKHgF9Y9/3+d9Ei2p+vKJE2x/w==
-X-Received: from dlgz11-n2.prod.google.com ([2002:a05:7023:d20b:20b0:1b6:2d7f:3c34])
- (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701b:4660:20b0:1b2:4e79:bfb0 with SMTP id a92af1059eb24-1c1c351d065mr7264827c88.23.1797887485277;
- Mon, 21 Dec 2026 13:11:25 -0800 (PST)
-Date: Mon, 21 Dec 2026 21:11:19 +0000
-In-Reply-To: <20261221211120.3778774-1-samagazaryan@google.com>
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+	Mon, 21 Dec 2026 21:28:52 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 51CE840D6F;
+	Mon, 21 Dec 2026 21:28:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1C41F000D9;
+	Mon, 21 Dec 2026 21:28:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797888532;
+	bh=N/50oagt15oijUJic7uwKMqXjyXWQcfNavFzlmWv8sM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y7CvcXspCJQPpsPlAY8tceXfVMq6EHgrFHBZPeuXDULnjkr3LFbmR5ZC2SqW/uWrz
+	 LDLGZ22UGnxghz4vMnEI7Z5s582W+PW+zEtdmgYERsy0YKjK8vJ/8as7NjVw0hK1f0
+	 gJEC7h9rfM1R3HUBkd+L4BzZ9lUs6r3DehQuLd5KvLPaZZ2Q7aFsvSJ4wlyJs6gToz
+	 quj0GrGMLepFhwIWBNGpJRHnGPJigCLvPG4UUAvUVyhELkL7F+6tNSDBTCABtc50qJ
+	 lhT0Qj6v9Ox3Q3LU+z18bF7BWSuczlcA4hEaLoIVVcvQ+HQOaf/d+Mw+8KOQjnjo79
+	 CXYT5GZtD8ljQ==
+Message-ID: <sashiko-outbox-283343@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/4] i3c: master: Drain IBI slot pool before freeing
+To: "Sam Agazaryan" <samagazaryan@google.com>, linux-i3c@lists.infradead.org
+Cc: Frank.Li@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261221211120.3778774-4-samagazaryan@google.com>
 References: <20261221211120.3778774-1-samagazaryan@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261221211120.3778774-4-samagazaryan@google.com>
-Subject: [PATCH v3 3/4] i3c: master: Drain IBI slot pool before freeing
-From: Sam Agazaryan <samagazaryan@google.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
-Cc: Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>, Jeremy Kerr <jk@codeconstruct.com.au>, 
-	Joel Stanley <joel@jms.id.au>, Zbigniew Lukwinski <zbigniew.lukwinski@linux.intel.com>, 
-	Ravindra Yashvant Shinde <ravindra.yashvant.shinde@nxp.com>, Felix Marti <felixmarti@microsoft.com>, 
-	Bart Van Assche <bvanassche@acm.org>, linux-kernel@vger.kernel.org, 
-	Sam Agazaryan <samagazaryan@google.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_131126_870359_A09A8411 
-X-CRM114-Status: GOOD (  32.55  )
-X-Spam-Score: -9.5 (---------)
+ <20261221211120.3778774-4-samagazaryan@google.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Mon, 21 Dec 2026 21:28:51 +0000
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,398 +64,110 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When DAA re-adds a device that is already known, as on a Hot-Join after
-a target reset, __i3c_master_add_i3c_dev_locked() clears
-olddev->ibi->enabled before calling i3c_dev_free_ibi_locked(). That
-skips the wait for pending IBIs, so the controller frees its IBI pool
-while slot work is still queued or running on dev->ibi->wq. The handler
-then recycles its slot through the controller, whose per-device IBI
-data is already gone:
-
-  Internal error: Oops: 0000000096000004 [#1] SMP
-  Workqueue: 10-20a0168000f i3c_master_handle_ibi
-  pc : hci_dma_recycle_ibi_slot+0x1c/0x38
-  lr : i3c_hci_recycle_ibi_slot+0x2c/0x40
-  Call trace:
-   hci_dma_recycle_ibi_slot+0x1c/0x38 (P)
-   i3c_hci_recycle_ibi_slot+0x2c/0x40
-   i3c_master_handle_ibi+0x78/0xe0
-   process_one_work+0x154/0x3b0
-   worker_thread+0x28c/0x3a0
-
-A controller can also free the pool while it still holds a slot it has
-not queued yet. mipi-i3c-hci in PIO mode, for example, keeps a slot
-across interrupts until the whole IBI payload has arrived.
-
-Make the pool safe to free while slots are in use. Each slot now records
-its pool, and i3c_master_queue_ibi() records the IBI info and device the
-handler needs, so i3c_master_handle_ibi() no longer uses slot->dev and
-returns the slot straight to its pool. The pool counts the slots it has
-handed out. i3c_generic_ibi_free_pool() stops handing out slots and
-cancels IBI work that has not started, and the pool is freed when its
-last slot comes back: in i3c_generic_ibi_free_pool() itself, when the
-controller returns a slot it still held, or when a running handler
-finishes.
-
-This assumes every slot passed to i3c_master_queue_ibi() comes from a
-generic IBI pool, which is true for all in-tree drivers. A slot that a
-controller never returns now keeps its pool allocated, where
-i3c_generic_ibi_free_pool() used to warn and free the pool anyway.
-
-Fixes: 9fd00df05e81 ("i3c: master: handle IBIs in order they came")
-Fixes: 36faa04ce3d9 ("i3c: master: Remove i3c_dev_disable_ibi_locked(olddev) on device hotjoin")
-Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
----
-
-Notes:
-    Changes in v3:
-    - No code changes; collected Frank's Reviewed-by. Removing the now-unused
-      ->recycle_ibi_slot() hook and its check_ops() requirement will follow
-      as a separate cleanup series.
-    
-    Changes in v2:
-    - Count slots in use and free the pool when the last one comes back,
-      instead of from a work item on the IBI workqueue. This also covers a
-      slot the controller has taken but not queued yet.
-    - Use guard() and scoped_guard() for the pool lock.
-    - Track queued slots on the existing pool->pending list.
-    - Document the pool and slot structures, including what the lock
-      protects.
-    - Update the IBI slot API documentation now that the core returns slots
-      to their generic pool itself.
-
- drivers/i3c/master.c       | 178 +++++++++++++++++++++++++++++--------
- include/linux/i3c/master.h |  12 +--
- 2 files changed, 149 insertions(+), 41 deletions(-)
-
-diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-index 458063798acc..bfc55a74f396 100644
---- a/drivers/i3c/master.c
-+++ b/drivers/i3c/master.c
-@@ -3691,14 +3691,41 @@ static void i3c_master_unregister_i3c_devs(struct i3c_master_controller *master)
- /* Approximate time for IBI handler to run */
- #define I3C_WAKEUP_PROCESSING_TIME_MS 100
- 
-+/**
-+ * struct i3c_generic_ibi_slot - slot of a generic IBI pool
-+ * @node: entry in the free_slots or pending list of @pool
-+ * @base: the slot handed to the controller driver
-+ * @pool: the pool this slot belongs to
-+ * @ibi: IBI info of the device the queued IBI came from
-+ * @i3cdev: device passed to the IBI handler
-+ */
- struct i3c_generic_ibi_slot {
- 	struct list_head node;
- 	struct i3c_ibi_slot base;
-+	struct i3c_generic_ibi_pool *pool;
-+	struct i3c_device_ibi_info *ibi;
-+	struct i3c_device *i3cdev;
- };
- 
-+/**
-+ * struct i3c_generic_ibi_pool - generic IBI slot pool
-+ * @lock: protects @num_in_use, @stopping, both slot lists, and the @ibi and
-+ *	  @i3cdev members of each slot
-+ * @num_slots: number of entries in @slots
-+ * @num_in_use: slots handed out and not returned yet
-+ * @stopping: set by i3c_generic_ibi_free_pool(). The pool is freed once
-+ *	      @num_in_use drops to 0
-+ * @payload_buf: payload storage shared by all slots
-+ * @free_slots: slots available to the controller driver
-+ * @pending: slots queued to the device IBI workqueue whose handler has not
-+ *	     started yet
-+ * @slots: the slots
-+ */
- struct i3c_generic_ibi_pool {
- 	spinlock_t lock;
- 	unsigned int num_slots;
-+	unsigned int num_in_use;
-+	bool stopping;
- 	void *payload_buf;
- 	struct list_head free_slots;
- 	struct list_head pending;
-@@ -3715,14 +3742,32 @@ struct i3c_generic_ibi_pool {
-  */
- void i3c_master_queue_ibi(struct i3c_dev_desc *dev, struct i3c_ibi_slot *slot)
- {
--	if (!dev->ibi || !slot)
-+	struct i3c_generic_ibi_slot *gslot;
-+	struct i3c_generic_ibi_pool *pool;
-+
-+	if (!slot)
- 		return;
- 
--	if (device_may_wakeup(&dev->dev->dev))
--		pm_wakeup_event(&dev->dev->dev, I3C_WAKEUP_PROCESSING_TIME_MS);
-+	gslot = container_of(slot, struct i3c_generic_ibi_slot, base);
-+	pool = gslot->pool;
-+
-+	scoped_guard(spinlock_irqsave, &pool->lock) {
-+		if (!pool->stopping && dev->ibi && dev->ibi->wq) {
-+			if (device_may_wakeup(&dev->dev->dev))
-+				pm_wakeup_event(&dev->dev->dev,
-+						I3C_WAKEUP_PROCESSING_TIME_MS);
-+
-+			gslot->ibi = dev->ibi;
-+			gslot->i3cdev = READ_ONCE(dev->dev);
-+			list_add_tail(&gslot->node, &pool->pending);
-+			atomic_inc(&dev->ibi->pending_ibis);
-+			queue_work(dev->ibi->wq, &slot->work);
-+			return;
-+		}
-+	}
- 
--	atomic_inc(&dev->ibi->pending_ibis);
--	queue_work(dev->ibi->wq, &slot->work);
-+	/* The pool or the device IBI is being torn down, drop this IBI. */
-+	i3c_generic_ibi_recycle_slot(pool, slot);
- }
- EXPORT_SYMBOL_GPL(i3c_master_queue_ibi);
- 
-@@ -3730,18 +3775,35 @@ static void i3c_master_handle_ibi(struct work_struct *work)
- {
- 	struct i3c_ibi_slot *slot = container_of(work, struct i3c_ibi_slot,
- 						 work);
--	struct i3c_dev_desc *dev = slot->dev;
-+	struct i3c_generic_ibi_slot *gslot =
-+		container_of(slot, struct i3c_generic_ibi_slot, base);
-+	struct i3c_generic_ibi_pool *pool = gslot->pool;
-+	struct i3c_device_ibi_info *ibi;
-+	struct i3c_device *i3cdev;
- 	struct i3c_ibi_payload payload;
- 
-+	scoped_guard(spinlock_irqsave, &pool->lock) {
-+		list_del(&gslot->node);
-+		ibi = gslot->ibi;
-+		i3cdev = gslot->i3cdev;
-+	}
-+
- 	payload.data = slot->data;
- 	payload.len = slot->len;
- 
--	if (dev->dev)
--		dev->ibi->handler(dev->dev, &payload);
-+	if (i3cdev)
-+		ibi->handler(i3cdev, &payload);
-+
-+	/*
-+	 * Recycle the slot directly into its pool rather than through
-+	 * i3c_dev_recycle_ibi_slot_controller(slot->dev, slot), as slot->dev
-+	 * may have been detached and freed during DAA while the handler slept.
-+	 * This can free the pool, so the slot must not be used afterwards.
-+	 */
-+	i3c_generic_ibi_recycle_slot(pool, slot);
- 
--	i3c_dev_recycle_ibi_slot_controller(dev, slot);
--	if (atomic_dec_and_test(&dev->ibi->pending_ibis))
--		complete(&dev->ibi->all_ibis_handled);
-+	if (atomic_dec_and_test(&ibi->pending_ibis))
-+		complete(&ibi->all_ibis_handled);
- }
- 
- static void i3c_master_init_ibi_slot(struct i3c_dev_desc *dev,
-@@ -3751,13 +3813,7 @@ static void i3c_master_init_ibi_slot(struct i3c_dev_desc *dev,
- 	INIT_WORK(&slot->work, i3c_master_handle_ibi);
- }
- 
--/**
-- * i3c_generic_ibi_free_pool() - Free a generic IBI pool
-- * @pool: the IBI pool to free
-- *
-- * Free all IBI slots allated by a generic IBI pool.
-- */
--void i3c_generic_ibi_free_pool(struct i3c_generic_ibi_pool *pool)
-+static void i3c_generic_ibi_destroy_pool(struct i3c_generic_ibi_pool *pool)
- {
- 	struct i3c_generic_ibi_slot *slot;
- 	unsigned int nslots = 0;
-@@ -3778,6 +3834,42 @@ void i3c_generic_ibi_free_pool(struct i3c_generic_ibi_pool *pool)
- 	kfree(pool->payload_buf);
- 	kfree(pool);
- }
-+
-+/**
-+ * i3c_generic_ibi_free_pool() - Free a generic IBI pool
-+ * @pool: the IBI pool to free
-+ *
-+ * Stop handing out slots from a generic IBI pool and cancel IBI work that
-+ * has not started yet. The pool is freed once all its slots are back: right
-+ * away if none is in use, otherwise when the controller or a running IBI
-+ * handler returns the last one.
-+ */
-+void i3c_generic_ibi_free_pool(struct i3c_generic_ibi_pool *pool)
-+{
-+	struct i3c_generic_ibi_slot *slot, *tmp;
-+	struct i3c_device_ibi_info *ibi;
-+	bool destroy;
-+
-+	scoped_guard(spinlock_irqsave, &pool->lock) {
-+		pool->stopping = true;
-+		list_for_each_entry_safe(slot, tmp, &pool->pending, node) {
-+			/* A handler that has started returns its own slot. */
-+			if (!cancel_work(&slot->base.work))
-+				continue;
-+
-+			ibi = slot->ibi;
-+			slot->ibi = NULL;
-+			list_move_tail(&slot->node, &pool->free_slots);
-+			pool->num_in_use--;
-+			if (atomic_dec_and_test(&ibi->pending_ibis))
-+				complete(&ibi->all_ibis_handled);
-+		}
-+		destroy = !pool->num_in_use;
-+	}
-+
-+	if (destroy)
-+		i3c_generic_ibi_destroy_pool(pool);
-+}
- EXPORT_SYMBOL_GPL(i3c_generic_ibi_free_pool);
- 
- /**
-@@ -3819,6 +3911,7 @@ i3c_generic_ibi_alloc_pool(struct i3c_dev_desc *dev,
- 
- 	for (i = 0; i < req->num_slots; i++) {
- 		slot = &pool->slots[i];
-+		slot->pool = pool;
- 		i3c_master_init_ibi_slot(dev, &slot->base);
- 
- 		if (req->max_payload_len)
-@@ -3844,10 +3937,10 @@ EXPORT_SYMBOL_GPL(i3c_generic_ibi_alloc_pool);
-  *
-  * Invoke the current controller's IBI slot recycling callback.
-  *
-- * Context: Called from the generic IBI work handler in workqueue context.
-- * No bus lock is taken here: the controller owns its IBI pool and is
-- * responsible for synchronizing access to it. The generic pool
-- * implementation uses its own spinlock.
-+ * Context: The generic IBI work handler no longer calls this, it returns
-+ * slots to their generic pool directly. No bus lock is taken here: the
-+ * controller owns its IBI pool and is responsible for synchronizing access to
-+ * it. The generic pool implementation uses its own spinlock.
-  */
- void i3c_dev_recycle_ibi_slot_controller(struct i3c_dev_desc *dev,
- 					 struct i3c_ibi_slot *slot)
-@@ -3867,22 +3960,27 @@ EXPORT_SYMBOL_GPL(i3c_dev_recycle_ibi_slot_controller);
-  * The slot should be returned to the pool using i3c_generic_ibi_recycle_slot()
-  * when it's no longer needed.
-  *
-- * Return: a pointer to a free slot, or NULL if there's no free slot available.
-+ * Return: a pointer to a free slot, or NULL if there's no free slot available
-+ * or the pool is being freed.
-  */
- struct i3c_ibi_slot *
- i3c_generic_ibi_get_free_slot(struct i3c_generic_ibi_pool *pool)
- {
- 	struct i3c_generic_ibi_slot *slot;
--	unsigned long flags;
- 
--	spin_lock_irqsave(&pool->lock, flags);
-+	guard(spinlock_irqsave)(&pool->lock);
-+	if (pool->stopping)
-+		return NULL;
-+
- 	slot = list_first_entry_or_null(&pool->free_slots,
- 					struct i3c_generic_ibi_slot, node);
--	if (slot)
--		list_del(&slot->node);
--	spin_unlock_irqrestore(&pool->lock, flags);
-+	if (!slot)
-+		return NULL;
-+
-+	list_del(&slot->node);
-+	pool->num_in_use++;
- 
--	return slot ? &slot->base : NULL;
-+	return &slot->base;
- }
- EXPORT_SYMBOL_GPL(i3c_generic_ibi_get_free_slot);
- 
-@@ -3891,22 +3989,32 @@ EXPORT_SYMBOL_GPL(i3c_generic_ibi_get_free_slot);
-  * @pool: the pool to return the IBI slot to
-  * @s: IBI slot to recycle
-  *
-- * Add an IBI slot back to its generic IBI pool. Should be called from the
-- * master driver struct_master_controller_ops->recycle_ibi() method.
-+ * Add an IBI slot back to its generic IBI pool. The core calls this once the
-+ * IBI handler has run. A controller driver calls it to return a slot it took
-+ * with i3c_generic_ibi_get_free_slot() but did not queue. If
-+ * i3c_generic_ibi_free_pool() has been called and this was the last slot in
-+ * use, the pool is freed.
-  */
- void i3c_generic_ibi_recycle_slot(struct i3c_generic_ibi_pool *pool,
- 				  struct i3c_ibi_slot *s)
- {
- 	struct i3c_generic_ibi_slot *slot;
--	unsigned long flags;
-+	bool destroy;
- 
- 	if (!s)
- 		return;
- 
- 	slot = container_of(s, struct i3c_generic_ibi_slot, base);
--	spin_lock_irqsave(&pool->lock, flags);
--	list_add_tail(&slot->node, &pool->free_slots);
--	spin_unlock_irqrestore(&pool->lock, flags);
-+	scoped_guard(spinlock_irqsave, &pool->lock) {
-+		slot->ibi = NULL;
-+		list_add_tail(&slot->node, &pool->free_slots);
-+		pool->num_in_use--;
-+		destroy = pool->stopping && !pool->num_in_use;
-+	}
-+
-+	/* The last slot is back after i3c_generic_ibi_free_pool(). */
-+	if (destroy)
-+		i3c_generic_ibi_destroy_pool(pool);
- }
- EXPORT_SYMBOL_GPL(i3c_generic_ibi_recycle_slot);
- 
-diff --git a/include/linux/i3c/master.h b/include/linux/i3c/master.h
-index b04fdadbbe69..f0b8fe89a3cc 100644
---- a/include/linux/i3c/master.h
-+++ b/include/linux/i3c/master.h
-@@ -111,8 +111,9 @@ struct i2c_dev_desc {
-  * slot in its IBI slot pool, retrieve the IBI payload and queue the IBI using
-  * i3c_master_queue_ibi().
-  *
-- * How IBI slots are allocated is left to the I3C master driver, though, for
-- * simple kmalloc-based allocation, the generic IBI slot pool can be used.
-+ * IBI slots must come from a generic IBI slot pool, see
-+ * i3c_generic_ibi_alloc_pool(). Once the IBI handler has run, the core returns
-+ * the slot to its pool.
-  */
- struct i3c_ibi_slot {
- 	struct work_struct work;
-@@ -467,10 +468,9 @@ struct i3c_bus {
-  *		 flag set and then deactivate the hardware IRQ on the
-  *		 controller end.
-  *		 This method is mandatory only if ->request_ibi is not NULL.
-- * @recycle_ibi_slot: recycle an IBI slot. Called every time an IBI has been
-- *		      processed by its handler. The IBI slot should be put back
-- *		      in the IBI slot pool so that the controller can re-use it
-- *		      for a future IBI
-+ * @recycle_ibi_slot: recycle an IBI slot. The core no longer calls this: it
-+ *		      returns IBI slots to their generic pool itself once the
-+ *		      IBI handler has run.
-  *		      This method is mandatory only if ->request_ibi is not
-  *		      NULL.
-  * @enable_hotjoin: enable hot join event detect.
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
-
--- 
-linux-i3c mailing list
-linux-i3c@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-i3c
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIGkzYzogZG91YmxlZCBw
+b29sLT5sb2NrIGFjcXVpc2l0aW9ucyBhbmQgZXhwYW5kZWQgaGFyZGlycQogIGxvY2sgc2NvcGUK
+LSBbTWVkaXVtXSBpM2M6IG1pcGktaTNjLWhjaTogbGVha2VkIElCSSBwb29sIHdoZW4gcGlvLT5p
+Ymkuc2xvdCBpcyBub3QKICByZWN5Y2xlZAotLQoKY29tbWl0IDQ1YWY3N2ZkMWQ3MTM0NWMyMDY4
+ZDU5NmUyNTQ5MjFjMTU3ZGYzZDUKQXV0aG9yOiBTYW0gQWdhemFyeWFuIDxzYW1hZ2F6YXJ5YW5A
+Z29vZ2xlLmNvbT4KCmkzYzogbWFzdGVyOiBEcmFpbiBJQkkgc2xvdCBwb29sIGJlZm9yZSBmcmVl
+aW5nCgpUaGlzIGNvbW1pdCB0cmFja3MgaW4tdXNlIGFuZCBwZW5kaW5nIHNsb3RzIGluIHRoZSBn
+ZW5lcmljIElCSSBwb29sIGFuZApkZWZlcnMgZnJlZWluZyB0aGUgcG9vbCB1bnRpbCBhbGwgc2xv
+dHMgaGF2ZSBiZWVuIHJldHVybmVkLiAgSXQgYWxzbyBoYXMKaTNjX21hc3Rlcl9oYW5kbGVfaWJp
+KCkgcmVjeWNsZSBzbG90cyBkaXJlY3RseSB0byB0aGVpciBwb29sIGluc3RlYWQgb2YKdGhyb3Vn
+aCB0aGUgY29udHJvbGxlciBjYWxsYmFjay4KCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvaTNjL21h
+c3Rlci5jIGIvZHJpdmVycy9pM2MvbWFzdGVyLmMKPiBpbmRleCA0NTgwNjM3OThhY2MzLi5iZmM1
+NWE3NGYzOTY4IDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvaTNjL21hc3Rlci5jCj4gKysrIGIvZHJp
+dmVycy9pM2MvbWFzdGVyLmMKClsgLi4uIF0KCj4gQEAgLTM3MTUsMTQgKzM3NDIsMzIgQEAgc3Ry
+dWN0IGkzY19nZW5lcmljX2liaV9wb29sIHsKPiAgICovCj4gIHZvaWQgaTNjX21hc3Rlcl9xdWV1
+ZV9pYmkoc3RydWN0IGkzY19kZXZfZGVzYyAqZGV2LCBzdHJ1Y3QgaTNjX2liaV9zbG90ICpzbG90
+KQo+ICB7Cj4gLQlpZiAoIWRldi0+aWJpIHx8ICFzbG90KQo+ICsJc3RydWN0IGkzY19nZW5lcmlj
+X2liaV9zbG90ICpnc2xvdDsKPiArCXN0cnVjdCBpM2NfZ2VuZXJpY19pYmlfcG9vbCAqcG9vbDsK
+PiArCj4gKwlpZiAoIXNsb3QpCj4gIAkJcmV0dXJuOwo+ICAKPiAtCWlmIChkZXZpY2VfbWF5X3dh
+a2V1cCgmZGV2LT5kZXYtPmRldikpCj4gLQkJcG1fd2FrZXVwX2V2ZW50KCZkZXYtPmRldi0+ZGV2
+LCBJM0NfV0FLRVVQX1BST0NFU1NJTkdfVElNRV9NUyk7Cj4gKwlnc2xvdCA9IGNvbnRhaW5lcl9v
+ZihzbG90LCBzdHJ1Y3QgaTNjX2dlbmVyaWNfaWJpX3Nsb3QsIGJhc2UpOwo+ICsJcG9vbCA9IGdz
+bG90LT5wb29sOwo+ICsKPiArCXNjb3BlZF9ndWFyZChzcGlubG9ja19pcnFzYXZlLCAmcG9vbC0+
+bG9jaykgewo+ICsJCWlmICghcG9vbC0+c3RvcHBpbmcgJiYgZGV2LT5pYmkgJiYgZGV2LT5pYmkt
+PndxKSB7Cj4gKwkJCWlmIChkZXZpY2VfbWF5X3dha2V1cCgmZGV2LT5kZXYtPmRldikpCj4gKwkJ
+CQlwbV93YWtldXBfZXZlbnQoJmRldi0+ZGV2LT5kZXYsCj4gKwkJCQkJCUkzQ19XQUtFVVBfUFJP
+Q0VTU0lOR19USU1FX01TKTsKPiArCj4gKwkJCWdzbG90LT5pYmkgPSBkZXYtPmliaTsKPiArCQkJ
+Z3Nsb3QtPmkzY2RldiA9IFJFQURfT05DRShkZXYtPmRldik7Cj4gKwkJCWxpc3RfYWRkX3RhaWwo
+JmdzbG90LT5ub2RlLCAmcG9vbC0+cGVuZGluZyk7Cj4gKwkJCWF0b21pY19pbmMoJmRldi0+aWJp
+LT5wZW5kaW5nX2liaXMpOwo+ICsJCQlxdWV1ZV93b3JrKGRldi0+aWJpLT53cSwgJnNsb3QtPndv
+cmspOwo+ICsJCQlyZXR1cm47Cj4gKwkJfQo+ICsJfQo+ICAKPiAtCWF0b21pY19pbmMoJmRldi0+
+aWJpLT5wZW5kaW5nX2liaXMpOwo+IC0JcXVldWVfd29yayhkZXYtPmliaS0+d3EsICZzbG90LT53
+b3JrKTsKPiArCS8qIFRoZSBwb29sIG9yIHRoZSBkZXZpY2UgSUJJIGlzIGJlaW5nIHRvcm4gZG93
+biwgZHJvcCB0aGlzIElCSS4gKi8KPiArCWkzY19nZW5lcmljX2liaV9yZWN5Y2xlX3Nsb3QocG9v
+bCwgc2xvdCk7Cj4gIH0KPiAgRVhQT1JUX1NZTUJPTF9HUEwoaTNjX21hc3Rlcl9xdWV1ZV9pYmkp
+Owo+ICAKPiBAQCAtMzczMCwxOCArMzc3NSwzNSBAQCBzdGF0aWMgdm9pZCBpM2NfbWFzdGVyX2hh
+bmRsZV9pYmkoc3RydWN0IHdvcmtfc3RydWN0ICp3b3JrKQo+ICB7Cj4gIAlzdHJ1Y3QgaTNjX2li
+aV9zbG90ICpzbG90ID0gY29udGFpbmVyX29mKHdvcmssIHN0cnVjdCBpM2NfaWJpX3Nsb3QsCj4g
+IAkJCQkJCSB3b3JrKTsKPiAtCXN0cnVjdCBpM2NfZGV2X2Rlc2MgKmRldiA9IHNsb3QtPmRldjsK
+PiArCXN0cnVjdCBpM2NfZ2VuZXJpY19pYmlfc2xvdCAqZ3Nsb3QgPQo+ICsJCWNvbnRhaW5lcl9v
+ZihzbG90LCBzdHJ1Y3QgaTNjX2dlbmVyaWNfaWJpX3Nsb3QsIGJhc2UpOwo+ICsJc3RydWN0IGkz
+Y19nZW5lcmljX2liaV9wb29sICpwb29sID0gZ3Nsb3QtPnBvb2w7Cj4gKwlzdHJ1Y3QgaTNjX2Rl
+dmljZV9pYmlfaW5mbyAqaWJpOwo+ICsJc3RydWN0IGkzY19kZXZpY2UgKmkzY2RldjsKPiAgCXN0
+cnVjdCBpM2NfaWJpX3BheWxvYWQgcGF5bG9hZDsKPiAgCj4gKwlzY29wZWRfZ3VhcmQoc3Bpbmxv
+Y2tfaXJxc2F2ZSwgJnBvb2wtPmxvY2spIHsKPiArCQlsaXN0X2RlbCgmZ3Nsb3QtPm5vZGUpOwo+
+ICsJCWliaSA9IGdzbG90LT5pYmk7Cj4gKwkJaTNjZGV2ID0gZ3Nsb3QtPmkzY2RldjsKPiArCX0K
+CltTZXZlcml0eTogTWVkaXVtXQpEb2VzIGFjcXVpcmluZyBwb29sLT5sb2NrIGluIGkzY19tYXN0
+ZXJfcXVldWVfaWJpKCkgYW5kCmkzY19tYXN0ZXJfaGFuZGxlX2liaSgpIHJlZ3Jlc3MgSUJJIGhh
+cmRpcnEgbGF0ZW5jeSBhbmQgbG9jayBjb250ZW50aW9uPwoKVGhpcyBkb3VibGVzIHBvb2wtPmxv
+Y2sgYWNxdWlzaXRpb25zIGZyb20gdHdvIHRvIGZvdXIgcGVyIElCSSBhbmQgaG9sZHMKcG9vbC0+
+bG9jayBhY3Jvc3MgcG1fd2FrZXVwX2V2ZW50KCkgYW5kIHF1ZXVlX3dvcmsoKSBpbiBoYXJkaXJx
+IGNvbnRleHQsCmluY2x1ZGluZyB1bmRlciBtYXN0ZXItPmliaS5sb2NrIGluIGNkbnNfaTNjX21h
+c3Rlcl9oYW5kbGVfaWJpKCkgYW5kCmFkaV9pM2NfbWFzdGVyX2hhbmRsZV9pYmkoKS4KCldha2lu
+ZyB0aGUgSUJJIHdvcmtlciB2aWEgcXVldWVfd29yaygpIHdoaWxlIHN0aWxsIGhvbGRpbmcgcG9v
+bC0+bG9jawphbHNvIGNhdXNlcyBpM2NfbWFzdGVyX2hhbmRsZV9pYmkoKSBvbiBhbm90aGVyIENQ
+VSB0byBpbW1lZGlhdGVseSBzcGluIG9uCnBvb2wtPmxvY2sgd2hpbGUgdGhlIGhhcmRpcnEgaXMg
+c3RpbGwgdW53aW5kaW5nIHF1ZXVlX3dvcmsoKS4KClsgLi4uIF0KCj4gQEAgLTM3NzgsNiArMzgz
+NCw0MiBAQCB2b2lkIGkzY19nZW5lcmljX2liaV9mcmVlX3Bvb2woc3RydWN0IGkzY19nZW5lcmlj
+X2liaV9wb29sICpwb29sKQo+ICAJa2ZyZWUocG9vbC0+cGF5bG9hZF9idWYpOwo+ICAJa2ZyZWUo
+cG9vbCk7Cj4gIH0KPiArCj4gKy8qKgo+ICsgKiBpM2NfZ2VuZXJpY19pYmlfZnJlZV9wb29sKCkg
+LSBGcmVlIGEgZ2VuZXJpYyBJQkkgcG9vbAo+ICsgKiBAcG9vbDogdGhlIElCSSBwb29sIHRvIGZy
+ZWUKPiArICoKPiArICogU3RvcCBoYW5kaW5nIG91dCBzbG90cyBmcm9tIGEgZ2VuZXJpYyBJQkkg
+cG9vbCBhbmQgY2FuY2VsIElCSSB3b3JrIHRoYXQKPiArICogaGFzIG5vdCBzdGFydGVkIHlldC4g
+VGhlIHBvb2wgaXMgZnJlZWQgb25jZSBhbGwgaXRzIHNsb3RzIGFyZSBiYWNrOiByaWdodAo+ICsg
+KiBhd2F5IGlmIG5vbmUgaXMgaW4gdXNlLCBvdGhlcndpc2Ugd2hlbiB0aGUgY29udHJvbGxlciBv
+ciBhIHJ1bm5pbmcgSUJJCj4gKyAqIGhhbmRsZXIgcmV0dXJucyB0aGUgbGFzdCBvbmUuCj4gKyAq
+Lwo+ICt2b2lkIGkzY19nZW5lcmljX2liaV9mcmVlX3Bvb2woc3RydWN0IGkzY19nZW5lcmljX2li
+aV9wb29sICpwb29sKQo+ICt7Cj4gKwlzdHJ1Y3QgaTNjX2dlbmVyaWNfaWJpX3Nsb3QgKnNsb3Qs
+ICp0bXA7Cj4gKwlzdHJ1Y3QgaTNjX2RldmljZV9pYmlfaW5mbyAqaWJpOwo+ICsJYm9vbCBkZXN0
+cm95Owo+ICsKPiArCXNjb3BlZF9ndWFyZChzcGlubG9ja19pcnFzYXZlLCAmcG9vbC0+bG9jaykg
+ewo+ICsJCXBvb2wtPnN0b3BwaW5nID0gdHJ1ZTsKPiArCQlsaXN0X2Zvcl9lYWNoX2VudHJ5X3Nh
+ZmUoc2xvdCwgdG1wLCAmcG9vbC0+cGVuZGluZywgbm9kZSkgewo+ICsJCQkvKiBBIGhhbmRsZXIg
+dGhhdCBoYXMgc3RhcnRlZCByZXR1cm5zIGl0cyBvd24gc2xvdC4gKi8KPiArCQkJaWYgKCFjYW5j
+ZWxfd29yaygmc2xvdC0+YmFzZS53b3JrKSkKPiArCQkJCWNvbnRpbnVlOwo+ICsKPiArCQkJaWJp
+ID0gc2xvdC0+aWJpOwo+ICsJCQlzbG90LT5pYmkgPSBOVUxMOwo+ICsJCQlsaXN0X21vdmVfdGFp
+bCgmc2xvdC0+bm9kZSwgJnBvb2wtPmZyZWVfc2xvdHMpOwo+ICsJCQlwb29sLT5udW1faW5fdXNl
+LS07Cj4gKwkJCWlmIChhdG9taWNfZGVjX2FuZF90ZXN0KCZpYmktPnBlbmRpbmdfaWJpcykpCj4g
+KwkJCQljb21wbGV0ZSgmaWJpLT5hbGxfaWJpc19oYW5kbGVkKTsKPiArCQl9Cj4gKwkJZGVzdHJv
+eSA9ICFwb29sLT5udW1faW5fdXNlOwo+ICsJfQo+ICsKPiArCWlmIChkZXN0cm95KQo+ICsJCWkz
+Y19nZW5lcmljX2liaV9kZXN0cm95X3Bvb2wocG9vbCk7Cj4gK30KCltTZXZlcml0eTogTWVkaXVt
+XQpDYW4gZGVmZXJyaW5nIHBvb2wgZGVzdHJ1Y3Rpb24gaGVyZSBwZXJtYW5lbnRseSBsZWFrIHBv
+b2wgYW5kCnBvb2wtPnBheWxvYWRfYnVmIGZvciBtaXBpLWkzYy1oY2kgaW4gUElPIG1vZGU/CgpJ
+biBkcml2ZXJzL2kzYy9tYXN0ZXIvbWlwaS1pM2MtaGNpL3Bpby5jLCBoY2lfcGlvX3ByZXBfbmV3
+X2liaSgpIGhvbGRzIGEKc2xvdCBmcm9tIGkzY19nZW5lcmljX2liaV9nZXRfZnJlZV9zbG90KCkg
+aW4gcGlvLT5pYmkuc2xvdCBhY3Jvc3MKaW50ZXJydXB0cyBmb3IgbXVsdGktc2VnbWVudCBJQklz
+LCBhbmQgbmVpdGhlciBoY2lfcGlvX2ZyZWVfaWJpKCkgbm9yCmhjaV9waW9fY2xlYW51cCgpIHJl
+Y3ljbGVzIGl0LgoKSWYgdGhlIGNvbnRyb2xsZXIgaXMgdW5ib3VuZCB2aWEgaTNjX21hc3Rlcl91
+bnJlZ2lzdGVyKCkgLT4KaTNjX2hjaV9idXNfY2xlYW51cCgpIC0+IGhjaV9waW9fY2xlYW51cCgp
+ICh3aGljaCBtYXNrcyBQSU8gaW50ZXJydXB0cykKd2hpbGUgcGlvLT5pYmkuc2xvdCBpcyBub24t
+TlVMTCwgbm8gZnVydGhlciBJUlEgY2FuIHJldHVybiB0aGUgc2xvdCwgc28KcG9vbC0+bnVtX2lu
+X3VzZSBuZXZlciBkcm9wcyB0byB6ZXJvIGFuZCB0aGUgcG9vbCBsZWFrcyBzaWxlbnRseS4KCi0t
+IApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAy
+NjEyMjEyMTExMjAuMzc3ODc3NC0xLXNhbWFnYXphcnlhbkBnb29nbGUuY29tP3BhcnQ9MwoKLS0g
+CmxpbnV4LWkzYyBtYWlsaW5nIGxpc3QKbGludXgtaTNjQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0
+cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1pM2MK
