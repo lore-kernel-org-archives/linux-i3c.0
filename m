@@ -2,59 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBB1606A31A
-	for <linux-i3c@archiver.kernel.org>; Mon, 21 Dec 2026 21:28:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DC960A2602
+	for <linux-i3c@archiver.kernel.org>; Mon, 21 Dec 2026 21:36:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nQwwNcjh;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7CvcXsp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KTWLfGDt;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cFdsb8Z3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Q+zDQs7pJ337Z4tVoBuNFzF+JDDZ04WwVXgojCmzh1E=; b=nQwwNcjhhEuFyHLWBm4zMsDH6B
-	1A3fW5ul0YxW2URaGqWm+SGejxmvVLHmoqpCq4NBOk4gTI8K+XYcNZ/4mXApfXMnxnSJVDAdiCwPn
-	9WN1ndv164/onz0QhF+10paUsFPWPgLofKS9fVbR8rBkDDMLi+lX61tzFM6XHa/4Puz3hI65tMPZC
-	/ueYOl7De9OsTiT4/hZMPfF5nyzJQ7VfGsDrXWnqWXgeBHAJqXlLP3lZsDNghai5DR6RowJ70T3Dv
-	fP0CYlUj2QYTBkHJAwg92QRccx9QNM6TwK44G/VQYtMhwrl60YZWMI8I0F9CbvUjZrX7KPAmkR2HJ
-	Aa6i4rYA==;
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
+	Mime-Version:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Unsubscribe-Post:List-Owner;
+	bh=r1wLnDSVv/vb6dCJLGrKlMzZ7gtW8UlQpsVdSMD4QA8=; b=KTWLfGDte3fmcYOfXPlPDlaKm6
+	j1A4DWUbT3S5gyw/oKILCy2rPjCANqOLK+e5Hw0WE/uaAFQ9dfc9Hg8X+CZHmp6bFxZem+xePwfQO
+	hsDAaiDtpOIb593NOvjpRQ9olFoUjaoYIfEymNf08FplLb3Trj+zPogl8Plec8Olu+jCrp6NrG2UW
+	ecEO3I3FYtxcP06KZu7wkDSfL+grd/XdWSdABTB8GGpOPKG+qM6DTGa35J7Lv0SzXpKl2IZZdLkGp
+	kx8Dxw659Sw6CtpeBEz0wJUH7mWtijt0hHTnO+hlwkl/VlXSNugtzXH1W0jSNoRu0dShIUZw3fRK2
+	PHReGulA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfkw9-00000009Ewo-26Ia;
-	Mon, 21 Dec 2026 21:28:53 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfl32-00000009FUk-1l0V;
+	Mon, 21 Dec 2026 21:36:00 +0000
+Received: from mail-dl1-x1245.google.com ([2607:f8b0:4864:20::1245])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfkw8-00000009EwY-3ZIT
+	id 1xfl2z-00000009FTw-44Q4
 	for linux-i3c@lists.infradead.org;
-	Mon, 21 Dec 2026 21:28:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 51CE840D6F;
-	Mon, 21 Dec 2026 21:28:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1C41F000D9;
-	Mon, 21 Dec 2026 21:28:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797888532;
-	bh=N/50oagt15oijUJic7uwKMqXjyXWQcfNavFzlmWv8sM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y7CvcXspCJQPpsPlAY8tceXfVMq6EHgrFHBZPeuXDULnjkr3LFbmR5ZC2SqW/uWrz
-	 LDLGZ22UGnxghz4vMnEI7Z5s582W+PW+zEtdmgYERsy0YKjK8vJ/8as7NjVw0hK1f0
-	 gJEC7h9rfM1R3HUBkd+L4BzZ9lUs6r3DehQuLd5KvLPaZZ2Q7aFsvSJ4wlyJs6gToz
-	 quj0GrGMLepFhwIWBNGpJRHnGPJigCLvPG4UUAvUVyhELkL7F+6tNSDBTCABtc50qJ
-	 lhT0Qj6v9Ox3Q3LU+z18bF7BWSuczlcA4hEaLoIVVcvQ+HQOaf/d+Mw+8KOQjnjo79
-	 CXYT5GZtD8ljQ==
-Message-ID: <sashiko-outbox-283343@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/4] i3c: master: Drain IBI slot pool before freeing
-To: "Sam Agazaryan" <samagazaryan@google.com>, linux-i3c@lists.infradead.org
-Cc: Frank.Li@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261221211120.3778774-4-samagazaryan@google.com>
-References: <20261221211120.3778774-1-samagazaryan@google.com>
- <20261221211120.3778774-4-samagazaryan@google.com>
+	Mon, 21 Dec 2026 21:35:59 +0000
+Received: by mail-dl1-x1245.google.com with SMTP id a92af1059eb24-1b608b74904so131666c88.0
+        for <linux-i3c@lists.infradead.org>; Mon, 21 Dec 2026 13:35:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797888956; x=1798493756; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v8BWAdFkhG04R4Vx4ozZzcxBq2eG/8q1TTY7BNbuyfY=;
+        b=cFdsb8Z3hzR5ComutKyj9GYsSJVsFbGeI88NAyj2Ln/1S5t/WMeqy9GQDARDmQEtTT
+         chz+v/YNZwPQOaRp9tTGB78i4xHkO5qARJlxnndJKDunWYKHfA4ToDkQlu0wERMgdMHo
+         h5jhazDTDM6Die1dqnaBN/ktoXnU6oLCuufW7Hua2FDpSbUNWkIOV9mXqw9KVAhayONX
+         RvMgAoQvrroM/DlOj897Z/Saj/g63CE8UJLLlPFt318hl+wvRrV+G7la2n9zaLomNZrL
+         H+dGEqBfXFhk0UD8iQ7h/yV7wy3WoUwL4pklAjwO4QHMITs0sqvFBIHPe0X4VjsMkgxo
+         al2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797888956; x=1798493756;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v8BWAdFkhG04R4Vx4ozZzcxBq2eG/8q1TTY7BNbuyfY=;
+        b=t7pIBcMi5MpoebF9vRaLd3kH+B20uwJslnj044BM1PJTfCMhaKdWmR/QvE90bOVqsO
+         2fKCWyMwUvDadeYElZ2HbL46PvQuYKhCW2RkRrYLzwvHGOvR/n6KIuCSlWrDogbKYPxO
+         MYW2MSC3iHBPeEPDGFoFmD/LJeo2rK/OZDrNnHtbWxg4ZpKPBEP/8Iug6900ZrC6tARj
+         BhgIM5g9Zj47oim2VT/Xc6lRU0zhIndwXVoWvg8Bmj2+1IdTSYn6hIvj7pSEOzU9BaCQ
+         OxwuWberLGfexRc0JfxzCj6+TrhWM//fFVPCPPi37YeH6mKg5yM7gFdyVJtCEzLWakus
+         k2SQ==
+X-Forwarded-Encrypted: i=1; AL+hErFz0iWZgOjDXojFid5+a5Xvv9e9Mr+ICscAcoFhZNpMSXcnsruMMqCrYiwmbZkbPmpzPi8PJCRDDOU=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEcnOLdCMwZNC/AcYT/Nqzq1dYtDgCPmVxXTuPVqK/4gyfhVy3X
+	FD0GU8d29GUCzHaFvmSWNSkcyyKZVnzvMUEA5BlrTQ17Fp5OrPl7xMh9JLzAyHFqCqJR0c5M87s
+	THOncOcUkwiJd5R1gr5Fcg4fZ5MgcbQ==
+X-Received: from dlgn31-n2.prod.google.com ([2002:a05:7022:b19f:20b0:1b5:9bda:4c97])
+ (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7023:e41:20b0:1c4:35ab:565 with SMTP id a92af1059eb24-1c435ab0b88mr4686492c88.16.1797888956003;
+ Mon, 21 Dec 2026 13:35:56 -0800 (PST)
+Date: Mon, 21 Dec 2026 21:35:52 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 21:28:51 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261221213552.3823273-1-samagazaryan@google.com>
+Subject: i3c: IBI handlers and system suspend
+From: Sam Agazaryan <samagazaryan@google.com>
+To: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
+	Bart Van Assche <bvanassche@acm.org>, linux-i3c@lists.infradead.org, 
+	Sam Agazaryan <samagazaryan@google.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_133558_014486_5AAD89AB 
+X-CRM114-Status: GOOD (  10.18  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,110 +86,67 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIGkzYzogZG91YmxlZCBw
-b29sLT5sb2NrIGFjcXVpc2l0aW9ucyBhbmQgZXhwYW5kZWQgaGFyZGlycQogIGxvY2sgc2NvcGUK
-LSBbTWVkaXVtXSBpM2M6IG1pcGktaTNjLWhjaTogbGVha2VkIElCSSBwb29sIHdoZW4gcGlvLT5p
-Ymkuc2xvdCBpcyBub3QKICByZWN5Y2xlZAotLQoKY29tbWl0IDQ1YWY3N2ZkMWQ3MTM0NWMyMDY4
-ZDU5NmUyNTQ5MjFjMTU3ZGYzZDUKQXV0aG9yOiBTYW0gQWdhemFyeWFuIDxzYW1hZ2F6YXJ5YW5A
-Z29vZ2xlLmNvbT4KCmkzYzogbWFzdGVyOiBEcmFpbiBJQkkgc2xvdCBwb29sIGJlZm9yZSBmcmVl
-aW5nCgpUaGlzIGNvbW1pdCB0cmFja3MgaW4tdXNlIGFuZCBwZW5kaW5nIHNsb3RzIGluIHRoZSBn
-ZW5lcmljIElCSSBwb29sIGFuZApkZWZlcnMgZnJlZWluZyB0aGUgcG9vbCB1bnRpbCBhbGwgc2xv
-dHMgaGF2ZSBiZWVuIHJldHVybmVkLiAgSXQgYWxzbyBoYXMKaTNjX21hc3Rlcl9oYW5kbGVfaWJp
-KCkgcmVjeWNsZSBzbG90cyBkaXJlY3RseSB0byB0aGVpciBwb29sIGluc3RlYWQgb2YKdGhyb3Vn
-aCB0aGUgY29udHJvbGxlciBjYWxsYmFjay4KCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvaTNjL21h
-c3Rlci5jIGIvZHJpdmVycy9pM2MvbWFzdGVyLmMKPiBpbmRleCA0NTgwNjM3OThhY2MzLi5iZmM1
-NWE3NGYzOTY4IDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvaTNjL21hc3Rlci5jCj4gKysrIGIvZHJp
-dmVycy9pM2MvbWFzdGVyLmMKClsgLi4uIF0KCj4gQEAgLTM3MTUsMTQgKzM3NDIsMzIgQEAgc3Ry
-dWN0IGkzY19nZW5lcmljX2liaV9wb29sIHsKPiAgICovCj4gIHZvaWQgaTNjX21hc3Rlcl9xdWV1
-ZV9pYmkoc3RydWN0IGkzY19kZXZfZGVzYyAqZGV2LCBzdHJ1Y3QgaTNjX2liaV9zbG90ICpzbG90
-KQo+ICB7Cj4gLQlpZiAoIWRldi0+aWJpIHx8ICFzbG90KQo+ICsJc3RydWN0IGkzY19nZW5lcmlj
-X2liaV9zbG90ICpnc2xvdDsKPiArCXN0cnVjdCBpM2NfZ2VuZXJpY19pYmlfcG9vbCAqcG9vbDsK
-PiArCj4gKwlpZiAoIXNsb3QpCj4gIAkJcmV0dXJuOwo+ICAKPiAtCWlmIChkZXZpY2VfbWF5X3dh
-a2V1cCgmZGV2LT5kZXYtPmRldikpCj4gLQkJcG1fd2FrZXVwX2V2ZW50KCZkZXYtPmRldi0+ZGV2
-LCBJM0NfV0FLRVVQX1BST0NFU1NJTkdfVElNRV9NUyk7Cj4gKwlnc2xvdCA9IGNvbnRhaW5lcl9v
-ZihzbG90LCBzdHJ1Y3QgaTNjX2dlbmVyaWNfaWJpX3Nsb3QsIGJhc2UpOwo+ICsJcG9vbCA9IGdz
-bG90LT5wb29sOwo+ICsKPiArCXNjb3BlZF9ndWFyZChzcGlubG9ja19pcnFzYXZlLCAmcG9vbC0+
-bG9jaykgewo+ICsJCWlmICghcG9vbC0+c3RvcHBpbmcgJiYgZGV2LT5pYmkgJiYgZGV2LT5pYmkt
-PndxKSB7Cj4gKwkJCWlmIChkZXZpY2VfbWF5X3dha2V1cCgmZGV2LT5kZXYtPmRldikpCj4gKwkJ
-CQlwbV93YWtldXBfZXZlbnQoJmRldi0+ZGV2LT5kZXYsCj4gKwkJCQkJCUkzQ19XQUtFVVBfUFJP
-Q0VTU0lOR19USU1FX01TKTsKPiArCj4gKwkJCWdzbG90LT5pYmkgPSBkZXYtPmliaTsKPiArCQkJ
-Z3Nsb3QtPmkzY2RldiA9IFJFQURfT05DRShkZXYtPmRldik7Cj4gKwkJCWxpc3RfYWRkX3RhaWwo
-JmdzbG90LT5ub2RlLCAmcG9vbC0+cGVuZGluZyk7Cj4gKwkJCWF0b21pY19pbmMoJmRldi0+aWJp
-LT5wZW5kaW5nX2liaXMpOwo+ICsJCQlxdWV1ZV93b3JrKGRldi0+aWJpLT53cSwgJnNsb3QtPndv
-cmspOwo+ICsJCQlyZXR1cm47Cj4gKwkJfQo+ICsJfQo+ICAKPiAtCWF0b21pY19pbmMoJmRldi0+
-aWJpLT5wZW5kaW5nX2liaXMpOwo+IC0JcXVldWVfd29yayhkZXYtPmliaS0+d3EsICZzbG90LT53
-b3JrKTsKPiArCS8qIFRoZSBwb29sIG9yIHRoZSBkZXZpY2UgSUJJIGlzIGJlaW5nIHRvcm4gZG93
-biwgZHJvcCB0aGlzIElCSS4gKi8KPiArCWkzY19nZW5lcmljX2liaV9yZWN5Y2xlX3Nsb3QocG9v
-bCwgc2xvdCk7Cj4gIH0KPiAgRVhQT1JUX1NZTUJPTF9HUEwoaTNjX21hc3Rlcl9xdWV1ZV9pYmkp
-Owo+ICAKPiBAQCAtMzczMCwxOCArMzc3NSwzNSBAQCBzdGF0aWMgdm9pZCBpM2NfbWFzdGVyX2hh
-bmRsZV9pYmkoc3RydWN0IHdvcmtfc3RydWN0ICp3b3JrKQo+ICB7Cj4gIAlzdHJ1Y3QgaTNjX2li
-aV9zbG90ICpzbG90ID0gY29udGFpbmVyX29mKHdvcmssIHN0cnVjdCBpM2NfaWJpX3Nsb3QsCj4g
-IAkJCQkJCSB3b3JrKTsKPiAtCXN0cnVjdCBpM2NfZGV2X2Rlc2MgKmRldiA9IHNsb3QtPmRldjsK
-PiArCXN0cnVjdCBpM2NfZ2VuZXJpY19pYmlfc2xvdCAqZ3Nsb3QgPQo+ICsJCWNvbnRhaW5lcl9v
-ZihzbG90LCBzdHJ1Y3QgaTNjX2dlbmVyaWNfaWJpX3Nsb3QsIGJhc2UpOwo+ICsJc3RydWN0IGkz
-Y19nZW5lcmljX2liaV9wb29sICpwb29sID0gZ3Nsb3QtPnBvb2w7Cj4gKwlzdHJ1Y3QgaTNjX2Rl
-dmljZV9pYmlfaW5mbyAqaWJpOwo+ICsJc3RydWN0IGkzY19kZXZpY2UgKmkzY2RldjsKPiAgCXN0
-cnVjdCBpM2NfaWJpX3BheWxvYWQgcGF5bG9hZDsKPiAgCj4gKwlzY29wZWRfZ3VhcmQoc3Bpbmxv
-Y2tfaXJxc2F2ZSwgJnBvb2wtPmxvY2spIHsKPiArCQlsaXN0X2RlbCgmZ3Nsb3QtPm5vZGUpOwo+
-ICsJCWliaSA9IGdzbG90LT5pYmk7Cj4gKwkJaTNjZGV2ID0gZ3Nsb3QtPmkzY2RldjsKPiArCX0K
-CltTZXZlcml0eTogTWVkaXVtXQpEb2VzIGFjcXVpcmluZyBwb29sLT5sb2NrIGluIGkzY19tYXN0
-ZXJfcXVldWVfaWJpKCkgYW5kCmkzY19tYXN0ZXJfaGFuZGxlX2liaSgpIHJlZ3Jlc3MgSUJJIGhh
-cmRpcnEgbGF0ZW5jeSBhbmQgbG9jayBjb250ZW50aW9uPwoKVGhpcyBkb3VibGVzIHBvb2wtPmxv
-Y2sgYWNxdWlzaXRpb25zIGZyb20gdHdvIHRvIGZvdXIgcGVyIElCSSBhbmQgaG9sZHMKcG9vbC0+
-bG9jayBhY3Jvc3MgcG1fd2FrZXVwX2V2ZW50KCkgYW5kIHF1ZXVlX3dvcmsoKSBpbiBoYXJkaXJx
-IGNvbnRleHQsCmluY2x1ZGluZyB1bmRlciBtYXN0ZXItPmliaS5sb2NrIGluIGNkbnNfaTNjX21h
-c3Rlcl9oYW5kbGVfaWJpKCkgYW5kCmFkaV9pM2NfbWFzdGVyX2hhbmRsZV9pYmkoKS4KCldha2lu
-ZyB0aGUgSUJJIHdvcmtlciB2aWEgcXVldWVfd29yaygpIHdoaWxlIHN0aWxsIGhvbGRpbmcgcG9v
-bC0+bG9jawphbHNvIGNhdXNlcyBpM2NfbWFzdGVyX2hhbmRsZV9pYmkoKSBvbiBhbm90aGVyIENQ
-VSB0byBpbW1lZGlhdGVseSBzcGluIG9uCnBvb2wtPmxvY2sgd2hpbGUgdGhlIGhhcmRpcnEgaXMg
-c3RpbGwgdW53aW5kaW5nIHF1ZXVlX3dvcmsoKS4KClsgLi4uIF0KCj4gQEAgLTM3NzgsNiArMzgz
-NCw0MiBAQCB2b2lkIGkzY19nZW5lcmljX2liaV9mcmVlX3Bvb2woc3RydWN0IGkzY19nZW5lcmlj
-X2liaV9wb29sICpwb29sKQo+ICAJa2ZyZWUocG9vbC0+cGF5bG9hZF9idWYpOwo+ICAJa2ZyZWUo
-cG9vbCk7Cj4gIH0KPiArCj4gKy8qKgo+ICsgKiBpM2NfZ2VuZXJpY19pYmlfZnJlZV9wb29sKCkg
-LSBGcmVlIGEgZ2VuZXJpYyBJQkkgcG9vbAo+ICsgKiBAcG9vbDogdGhlIElCSSBwb29sIHRvIGZy
-ZWUKPiArICoKPiArICogU3RvcCBoYW5kaW5nIG91dCBzbG90cyBmcm9tIGEgZ2VuZXJpYyBJQkkg
-cG9vbCBhbmQgY2FuY2VsIElCSSB3b3JrIHRoYXQKPiArICogaGFzIG5vdCBzdGFydGVkIHlldC4g
-VGhlIHBvb2wgaXMgZnJlZWQgb25jZSBhbGwgaXRzIHNsb3RzIGFyZSBiYWNrOiByaWdodAo+ICsg
-KiBhd2F5IGlmIG5vbmUgaXMgaW4gdXNlLCBvdGhlcndpc2Ugd2hlbiB0aGUgY29udHJvbGxlciBv
-ciBhIHJ1bm5pbmcgSUJJCj4gKyAqIGhhbmRsZXIgcmV0dXJucyB0aGUgbGFzdCBvbmUuCj4gKyAq
-Lwo+ICt2b2lkIGkzY19nZW5lcmljX2liaV9mcmVlX3Bvb2woc3RydWN0IGkzY19nZW5lcmljX2li
-aV9wb29sICpwb29sKQo+ICt7Cj4gKwlzdHJ1Y3QgaTNjX2dlbmVyaWNfaWJpX3Nsb3QgKnNsb3Qs
-ICp0bXA7Cj4gKwlzdHJ1Y3QgaTNjX2RldmljZV9pYmlfaW5mbyAqaWJpOwo+ICsJYm9vbCBkZXN0
-cm95Owo+ICsKPiArCXNjb3BlZF9ndWFyZChzcGlubG9ja19pcnFzYXZlLCAmcG9vbC0+bG9jaykg
-ewo+ICsJCXBvb2wtPnN0b3BwaW5nID0gdHJ1ZTsKPiArCQlsaXN0X2Zvcl9lYWNoX2VudHJ5X3Nh
-ZmUoc2xvdCwgdG1wLCAmcG9vbC0+cGVuZGluZywgbm9kZSkgewo+ICsJCQkvKiBBIGhhbmRsZXIg
-dGhhdCBoYXMgc3RhcnRlZCByZXR1cm5zIGl0cyBvd24gc2xvdC4gKi8KPiArCQkJaWYgKCFjYW5j
-ZWxfd29yaygmc2xvdC0+YmFzZS53b3JrKSkKPiArCQkJCWNvbnRpbnVlOwo+ICsKPiArCQkJaWJp
-ID0gc2xvdC0+aWJpOwo+ICsJCQlzbG90LT5pYmkgPSBOVUxMOwo+ICsJCQlsaXN0X21vdmVfdGFp
-bCgmc2xvdC0+bm9kZSwgJnBvb2wtPmZyZWVfc2xvdHMpOwo+ICsJCQlwb29sLT5udW1faW5fdXNl
-LS07Cj4gKwkJCWlmIChhdG9taWNfZGVjX2FuZF90ZXN0KCZpYmktPnBlbmRpbmdfaWJpcykpCj4g
-KwkJCQljb21wbGV0ZSgmaWJpLT5hbGxfaWJpc19oYW5kbGVkKTsKPiArCQl9Cj4gKwkJZGVzdHJv
-eSA9ICFwb29sLT5udW1faW5fdXNlOwo+ICsJfQo+ICsKPiArCWlmIChkZXN0cm95KQo+ICsJCWkz
-Y19nZW5lcmljX2liaV9kZXN0cm95X3Bvb2wocG9vbCk7Cj4gK30KCltTZXZlcml0eTogTWVkaXVt
-XQpDYW4gZGVmZXJyaW5nIHBvb2wgZGVzdHJ1Y3Rpb24gaGVyZSBwZXJtYW5lbnRseSBsZWFrIHBv
-b2wgYW5kCnBvb2wtPnBheWxvYWRfYnVmIGZvciBtaXBpLWkzYy1oY2kgaW4gUElPIG1vZGU/CgpJ
-biBkcml2ZXJzL2kzYy9tYXN0ZXIvbWlwaS1pM2MtaGNpL3Bpby5jLCBoY2lfcGlvX3ByZXBfbmV3
-X2liaSgpIGhvbGRzIGEKc2xvdCBmcm9tIGkzY19nZW5lcmljX2liaV9nZXRfZnJlZV9zbG90KCkg
-aW4gcGlvLT5pYmkuc2xvdCBhY3Jvc3MKaW50ZXJydXB0cyBmb3IgbXVsdGktc2VnbWVudCBJQklz
-LCBhbmQgbmVpdGhlciBoY2lfcGlvX2ZyZWVfaWJpKCkgbm9yCmhjaV9waW9fY2xlYW51cCgpIHJl
-Y3ljbGVzIGl0LgoKSWYgdGhlIGNvbnRyb2xsZXIgaXMgdW5ib3VuZCB2aWEgaTNjX21hc3Rlcl91
-bnJlZ2lzdGVyKCkgLT4KaTNjX2hjaV9idXNfY2xlYW51cCgpIC0+IGhjaV9waW9fY2xlYW51cCgp
-ICh3aGljaCBtYXNrcyBQSU8gaW50ZXJydXB0cykKd2hpbGUgcGlvLT5pYmkuc2xvdCBpcyBub24t
-TlVMTCwgbm8gZnVydGhlciBJUlEgY2FuIHJldHVybiB0aGUgc2xvdCwgc28KcG9vbC0+bnVtX2lu
-X3VzZSBuZXZlciBkcm9wcyB0byB6ZXJvIGFuZCB0aGUgcG9vbCBsZWFrcyBzaWxlbnRseS4KCi0t
-IApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAy
-NjEyMjEyMTExMjAuMzc3ODc3NC0xLXNhbWFnYXphcnlhbkBnb29nbGUuY29tP3BhcnQ9MwoKLS0g
-CmxpbnV4LWkzYyBtYWlsaW5nIGxpc3QKbGludXgtaTNjQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0
-cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1pM2MK
+Hi Adrian,
+
+While reviewing my IBI teardown series [1], Sashiko pointed out that
+IBI handlers run on a per-device workqueue that is not freezable, so a
+handler queued just before system suspend can still run after its
+controller has suspended. Before I write anything, I'd like your view,
+since you made master->wq freezable for Hot-Join in commit 527756cb9ebb
+("i3c: master: Make hot-join workqueue freezable to block hot-join
+during suspend").
+
+What can go wrong: a target raises an IBI while the system suspends.
+The controller queues it on the device's IBI workqueue, and the handler
+runs while devices are suspending, or on resume before its controller
+has resumed. If the handler starts a transfer, as mctp-i3c does, the
+transfer reaches a suspended controller. With runtime PM in the
+controller driver that probably just fails, but a controller without
+it may touch powered-down hardware.
+
+Making the IBI workqueues WQ_FREEZABLE, like master->wq, would hold
+queued handlers until the system has resumed, which also seems right
+for wakeup IBIs on mipi-i3c-hci-pci. Two things worry me:
+
+- i3c_dev_disable_ibi_locked() waits for queued IBIs to be handled. A
+  driver that disables IBIs from a system PM callback would wait
+  forever on a frozen workqueue. No in-tree driver does that today, as
+  far as I can see, but nothing prevents it.
+- Without my series, DAA on resume, which mipi-i3c-hci does, destroys
+  the IBI workqueue of a re-added device, and that would hang on a
+  frozen workqueue with queued work. With the series, DAA moves the
+  workqueue to the new descriptor and cancels queued work instead.
+
+The options I can see:
+
+1. WQ_FREEZABLE, and document that IBIs must not be disabled or freed
+   from system PM callbacks.
+2. A core helper that controller drivers call from their suspend
+   callback to stop IBI delivery and flush the IBI workqueues before
+   the hardware goes down.
+3. Keep the workqueues as they are and have controller drivers reject
+   transfers while suspended.
+
+Do you have a preference, or was there a reason to leave the IBI
+workqueues out of 527756cb9ebb? I'm happy to send a follow-up patch once
+we agree on the approach.
+
+Thanks,
+Sam
+
+[1] https://lore.kernel.org/all/20261221211120.3778774-1-samagazaryan@google.com/
+
+-- 
+linux-i3c mailing list
+linux-i3c@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-i3c
