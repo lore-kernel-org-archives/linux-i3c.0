@@ -2,70 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF12A606A31A
-	for <linux-i3c@archiver.kernel.org>; Sat, 26 Dec 2026 16:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A4FE606A31A
+	for <linux-i3c@archiver.kernel.org>; Sun, 27 Dec 2026 07:34:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ofVFNyu1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Vq37nXwh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v3jtc8rx;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=icbYB4U2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1DaLYQu4yd0/49YCMVskxcm257oXskw02jdj47KpJPo=; b=ofVFNyu1PotLqedfR3iP+kdvfW
-	543OW+um6hYi05hfRGSds8JbHkMqSTnduXvBdPk4sFzqO0TWQF7C4TZiQ319s/lOmrU59Veyr0q50
-	/A2cfAXToHR6RuODwYPNP49o0uvCvcgDiTI/12NZD1PMyxxtj9fO0PFzvpAdgt6QbPdNr6z2SvaTh
-	QAxZr/pa1inDPxMkZnfebFphBoS9dhfRvaKK2sAQc2wi9qkVuO8+0cp3bLt0xhcfdu8iGqKP6xNIr
-	Z5fIIULY+oExqlavzvyWfe1I2+XJPvnoMJFoGWrssqJAvemeYz8L6yufHWh0qWP6outcuCgWrRPgU
-	PgAqKVVw==;
+	bh=/s+f5ejpmjDnZ2Fe0XKIGMR1zWPcYR7McCny5zwIkXw=; b=v3jtc8rxU038zQ/O3nOyRzNVZS
+	COHnIZtrwrSuthI8RzYOWnt0z6/OwwchdkJ4g/gf0E6+9QUOVzs49fUwVd80mzfWrY7iVlVCjDOOD
+	xyNUUx/ufaa5l0NyO4MmxHcwov4A9brPd4/k3frdN4miZhdSJ9SiKW/ywFzItNp0XDxpBhqL5uMmE
+	E1mUQrMnhBiH1OKqUOeVvmmrC1kdR2ABVcpHZ3OlAgT7f1K591K6L2Zofv0nLVByBgnqwGrnGo8Kt
+	zkCJKL33PH9AzMNhdgChwZZrIQBjn+n0mWwOTUbafadOzG9qhIhkT/kEbHUZlBF5p0qi+dBzIZBDW
+	SUM9PaOA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhUfk-0000000HaXw-17M8;
-	Sat, 26 Dec 2026 16:31:08 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhUfe-0000000HaXS-0h4b
+	id 1xhimC-00000000X0X-2hOk;
+	Sun, 27 Dec 2026 07:34:44 +0000
+Received: from linux.microsoft.com ([13.77.154.182])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xhim9-00000000X09-11OB
 	for linux-i3c@lists.infradead.org;
-	Sat, 26 Dec 2026 16:31:03 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 959A51A1C43;
-	Sat, 26 Dec 2026 16:30:59 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 69F0E608A6;
-	Sat, 26 Dec 2026 16:30:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CFE1A11550051;
-	Sat, 26 Dec 2026 17:30:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798302658; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=TaRzLh1Q+PA/evDWU/uu0fDF8VB3pjfBAUbAXi0R60M=;
-	b=Vq37nXwhbUsVKVU7YGQQmDM7di5kv/6Mah7jMwdHTxpxH7JwMpkev4P+Gb3QKbpghi1FDB
-	TJzeUaMppjFCfrEwgDs2luAQX7Qjc+DCZw9xCJjeEotbVwIZNpbzAKqnohyU8J5ZzxIHLc
-	ylooscM9PCvZC5NDQM062ZAFUubTI24OciY/z4TQB0cfYZBFJdRu0tlWxLDMPYh8u8qkJR
-	1ZmSn1FAAN4FGkCndlRNttxRZC4yi1EqTDiis5zZiBXMpM36ftE53kXrB54J8L/JCJzj5E
-	evza1h4OSGqKrLBMlOozGdx28CYKh+1Yc6xIhaMVKolDE/kowVV0YlmevU266Q==
-Date: Sat, 26 Dec 2026 17:30:56 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Frank Li <Frank.Li@nxp.com>, Geert Uytterhoeven <geert@kernel.org>
-Cc: linux-i3c@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH] i3c: Make bus rate constants unsigned long
-Message-ID: <179830265020.2445761.16379632490390755905.b4-ty@b4>
-References: <7218b03901dea6ddb0a3258c38e9f68efeee938e.1797258421.git.geert+renesas@glider.be>
+	Sun, 27 Dec 2026 07:34:42 +0000
+Received: from CPC-chunc-XHYUH.localdomain (unknown [20.24.150.112])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 679A520B7169;
+	Sat, 26 Dec 2026 23:34:32 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 679A520B7169
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798356876;
+	bh=AbGD2+ZybYOyQ9pWgRnoMWId0G5d4g/cyhXOkH9UClI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=icbYB4U2LPtCsQzyoZFMbzNfPBw+MTAo0BmFfmVdwtGtK8cemxYJpk6V1mpkooMv+
+	 BQl57YjeqZt9ZwOgP7t6sxdlrvwS1HfKv2DZTC+KM+Te4grJIufkdn+ASe6kffR5lq
+	 F4b/90C0OHgaDOdPqFRa8AZgktGi82EtOCsU9DzI=
+From: Jimmy Chen <chunchichen@linux.microsoft.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	linux-i3c@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jeremy Kerr <jk@codeconstruct.com.au>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Shubham Patil <shubhamsanjay.patil@amd.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>,
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] i3c: dw: Do not complete a transfer on an IBI-only interrupt
+Date: Sun, 27 Dec 2026 15:34:32 +0800
+Message-Id: <20261227073432.963147-1-chunchichen@linux.microsoft.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <202612261630003f449448@mail.local>
+References: <202612261630003f449448@mail.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <7218b03901dea6ddb0a3258c38e9f68efeee938e.1797258421.git.geert+renesas@glider.be>
-X-Last-TLS-Session-Version: TLSv1.3
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_083102_485549_C5891FD0 
-X-CRM114-Status: UNSURE (   5.73  )
+X-CRM114-CacheID: sfid-20261226_233441_340791_9A250778 
+X-CRM114-Status: UNSURE (   5.71  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,34 +84,22 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 15:30:13 +0100, Geert Uytterhoeven wrote:
-> Generic clock rates, i3c_bus.scl_rate.i3c, and i3c_bus.scl_rate.i2c all
-> have type "unsigned long".  Hence add "UL"-suffixes to all definitions
-> denoting I3C bus rate constants, to make them "unsigned long", too.
-> 
-> Replace the related unneeded use of min_t(unsigned long, ...) by min().
-> 
-> 
-> [...]
+Hi Alexandre,
 
-Applied, thanks!
+On 26/12/2026 17:30:00+0100, Alexandre Belloni wrote:
+> This doesn't apply cleanly on my tree, please rebase.
 
-[1/1] i3c: Make bus rate constants unsigned long
-      https://git.kernel.org/i3c/c/8704e453a745
+Thanks for taking a look. While rebasing, I noticed that commit
+fa9dd321636f ("i3c: dw: Prevent premature transfer completion on IBI")
+from Rui Wang, already in i3c/next, fixes the same issue in the same
+way. So there is nothing left for this patch to add on top of your tree.
 
-Best regards,
+Since the bug ends in an interrupt storm and a soft lockup, it would be
+great if fa9dd321636f could also go to stable.
 
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Thanks,
+Jimmy
 
 -- 
 linux-i3c mailing list
