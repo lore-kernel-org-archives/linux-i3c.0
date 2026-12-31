@@ -2,120 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 515BB606A68A
-	for <linux-i3c@archiver.kernel.org>; Thu, 31 Dec 2026 06:04:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704E9606A31F
+	for <linux-i3c@archiver.kernel.org>; Thu, 31 Dec 2026 06:19:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q+RY27HF;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=t8EsJjnZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZBk6DczM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEulTtrz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References:Message-ID
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XTPdEkYj7hHkIiWGQRCmf81pRMmR+c2ZNAs2xb17ZZ8=; b=Q+RY27HFV6sD5/SemupTLPSWj1
-	cBc/vWnCwIAPT6fil9Dwakalm0ni6GO79zhAgXmZbMMeuXO3/hLbZlhb3wKZdJ//p+irTX9DC4Y5G
-	+YlzoocMZLwoC7QnvSXxhYtqh2OITnmARFWmOawCw59l+F/jejIuPO9WsX9GNusVO+qvmZzoEfW5q
-	vlhhCRtm4eBjvX4QzLD885dfv2FlWwDmA3RumPG+HdtdxcZCrchUThYMxQXYruvHH/SHjEf0Rol8u
-	8JuaXiYiOhJ7b+gOSpjQWZbGh4hAkjYHMTQL7Iho6Rm0Wpr9dn3A5cxH0gorbv3o2Ep/e/sHR2+jo
-	D8oiF6dw==;
+	bh=CKjZHMTXGUcJ/bJbG9JitcI2hH81LSzeuOgTFrf4bCw=; b=ZBk6DczMzx6Z1hbxdOEV9kMV79
+	Da3XFVTH/WbAxV417CjIS7upVRw8b77HvZwg5AHneqEG6c+DG1vkjVRkoS0sMqNGYb4pB0CLLsrGm
+	H9vls4dbpPYa6eq1SAQPcnmCfmG1XBdGJRigDjQOh3F0yU6Fsebp7CYgNGVK+5Jruccq0swpwYPl5
+	yKeOzBbO/li67GO5u1TGL15P5giENO3tEYA7I7t2waKJ8Riowx65ks0cuslQhmOLPsyTiW0zIcion
+	hXaa+a+dzMT369jUUEpgqDdjslzc2/fu8Xwwjhdke0dEsW6rm1B7OmuGqxTuHeVJ0kMoTpL3zZQAV
+	mhUSeIuA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj9H5-00000006wII-0Cp3;
-	Thu, 31 Dec 2026 06:04:31 +0000
-Received: from mail-centralusazlp170110009.outbound.protection.outlook.com ([2a01:111:f403:c111::9] helo=DM5PR21CU001.outbound.protection.outlook.com)
+	id 1xj9VO-00000006wh5-0j8o;
+	Thu, 31 Dec 2026 06:19:18 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj9H2-00000006wHF-2SGu
+	id 1xj9VM-00000006wgz-2saD
 	for linux-i3c@lists.infradead.org;
-	Thu, 31 Dec 2026 06:04:29 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZI0LuAJQhrZFZArPRSETheZjkjszUuhsH2aAnGUTy7xUFgudS4iwef6Kn9pLMawQ6SWj9fe6hsFdKti/S2VDSDLdI4w+qnSK9qfunZ1tJvjiAuGjnisK9+Wr0XG1M3G6cduJBwb6dlWWPXFVvq7jW3fZCp4EAKNAnC7HRXgX5JtJyj2vFu3XaUX8s4AFn9lYi4D8v1jMK+PscCt77cD820Lg5rysTTFkQBi4T+LAmkqqK2QyxLzaKuSZPmrsBDIh4Md49s770726tsQwufvmUhDMzxW3eiiF9A8TkCyfJOTLHGrvzk3pwxZKBekUpbW6D9tiHSNg3HkkAn/Xl2Mj8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TOrohN472UGk0kzP66nwditGcaWmMD93Omur2nVrKKM=;
- b=H5PbplG6a/dMi/agfrOW2rZNWlVNsfy1yIrkibY7M4SXledUYTgK1o+wz/8tZCAVwFMDK34GLufBEA4XRK229ZPRa8WTqRQC/AaAKcbv+cJAx0zEgGkWgY71/VAQQQUgpE5hbRn0cuNR4W/IvDeXvRhMVGgPucwxx8iMeJpFQMP4izRyY1bs9sdOpw3NIl4m45zxNlTfGEzl1m9SO1L4DVlBfRiucPUvco4ap0KxH5vCn9J502rl3yo4rj0SfeBBlEz5AFxWyAZnOMw6zcrJtu1x2zBiZLjBHrQcqXCQYclXNxs+iVKtf5IPpyvpzWUmEzxi4paGQ32XkYW9KGeJjw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=nxp.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TOrohN472UGk0kzP66nwditGcaWmMD93Omur2nVrKKM=;
- b=t8EsJjnZd2eFvE+CgsuT4ha+uUH4wcy/hmPoVhI8uk+4iOjC4AnvBrmuhmSZpc5/22fLwZYx9FNbQk8j2L5KrKi7l9asnnH9dq7KjX56FGq+umvUtPafDleCsSMlGz2HyiMQB4CPwpPZtpwJy+tWgfiCkepHnquZruVzlNCddko=
-Received: from BN0PR02CA0037.namprd02.prod.outlook.com (2603:10b6:408:e5::12)
- by DS4PR12MB599680.namprd12.prod.outlook.com (2603:10b6:8:507::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
- 2026 06:04:19 +0000
-Received: from BN3PEPF00022BD5.namprd03.prod.outlook.com
- (2603:10b6:408:e5:cafe::79) by BN0PR02CA0037.outlook.office365.com
- (2603:10b6:408:e5::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
- Dec 2026 06:04:18 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BN3PEPF00022BD5.mail.protection.outlook.com (10.167.248.100) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.9 via Frontend Transport; Thu, 31 Dec 2026 06:04:18 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 31 Dec
- 2026 00:04:16 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 30 Dec
- 2026 22:04:16 -0800
-Received: from xhdshubhraj40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 31 Dec 2026 00:04:13 -0600
-From: Shubham Patil <shubhamsanjay.patil@amd.com>
-Date: Thu, 31 Dec 2026 11:34:05 +0530
-Subject: [PATCH v2 2/2] i3c: dw: discard stale responses left by an
+	Thu, 31 Dec 2026 06:19:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2626540FE7;
+	Thu, 31 Dec 2026 06:19:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45E41F000DA;
+	Thu, 31 Dec 2026 06:19:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798697956;
+	bh=hvj0ck77qQrTrLRnaDy1/LKLV/UXs3pl5n5udNCQ7MY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WEulTtrzLKvVhrj+FFWcZGY4Ww8ROeFqa1zfqh1rWtBy/JXilgbGFrTsx+FiWCZsE
+	 fa9YdOOrQf6zfHo90d+w4V9hlOvbkHGJqxhWVe+IVSO71T9tQ5pPx5cxUMMt7T8z9j
+	 +bvO7Qh8MSKArZHjjyxsTEg8V2GwicvKmvrLAmauHP1DBeUMP9+QuZeRLuIAFIwB/1
+	 1fbv0T7QZ9WjGTKjCI3G0qrpeO/KfjocYKHkcx1+5KaNrVteDZNxEuqdXPKXoIA5NS
+	 gWymaLGV4QtsVZ8v5zlUo9pVmbLsUuZ3dnE57cGS5aM5cbBZ8ti/mN2Kb2NasIEjWp
+	 ioLuH+jiwBeJg==
+Message-ID: <sashiko-outbox-293626@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] i3c: dw: discard stale responses left by an
  abandoned transfer
+To: "Shubham Patil" <shubhamsanjay.patil@amd.com>
+Cc: linux-i3c@lists.infradead.org, Frank.Li@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261231-msft_tid_crash-v2-2-4c8d21d81b7d@amd.com>
+References: <20261231-msft_tid_crash-v2-0-4c8d21d81b7d@amd.com>
+ <20261231-msft_tid_crash-v2-2-4c8d21d81b7d@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID: <20261231-msft_tid_crash-v2-2-4c8d21d81b7d@amd.com>
-References: <20261231-msft_tid_crash-v2-0-4c8d21d81b7d@amd.com>
-In-Reply-To: <20261231-msft_tid_crash-v2-0-4c8d21d81b7d@amd.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
-	<Frank.Li@nxp.com>
-CC: <linux-i3c@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>, Maoyi Xie <maoyixie.tju@gmail.com>,
-	<meaganlloyd@linux.microsoft.com>, <git@amd.com>, Shubham Patil
-	<shubhamsanjay.patil@amd.com>
-X-Mailer: b4 0.14.2
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD5:EE_|DS4PR12MB599680:EE_
-X-MS-Office365-Filtering-Correlation-Id: e035e575-c615-43a7-6bcf-08df6703e822
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|376014|1800799024|23010399003|82310400026|261223233116899003|18002099003|22082099003|10067099003|261102123227099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261009223327099003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|261026140227099003|261028144727099003|261026121527099003|261022113327099003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: f+FJ9rSwaTvU/IL/GlK9gae0Qn/fiOhtlsNYvdfA7w4DzK9PKbkoEC8zW+ZNeAP9Cpy/XNDlN8yjJMT9KdY31R61yxQ5hwcR7eVdWLXgaHVstx6hhfhulPbjHHOr8nhx+yXQqp3zj7qTaNxFJw3k/+1sygvLNEn4Oix+s3lQjbau0DdpgE0tzPMmmdJMG2QUNiVLFTbCIj0sGHLfc7a4uV1hjpuwqQXzRpI5Eh1YBW+lhmFHjjPCJ1sO3L27F9YaK47ZSp8oZHXd7mNUV0oHznjyMmyRHtyF0231U7IiLL57tDb4RAMSmePnIRlhi5RF1Uw7oM9oTv4AWxCa3dzvSPg2c+JIxmon+fXCb4dA1Gk/AgJUYsqy8kftFz3YWt74mzyh3zK9CtpfIERo8j6SBcmVrn4GAcOoBsgXIDkhRZL0kN/tSm6khQQYvstVCFJ8AICMw3HeSq3y8ppJRf3kBhZzfl87a8dfxdi8g7nwZrnaZ5iTKuy0Zts4PC25tnkjEp8pYfTpNNG6z7rCxIoy4PsjZUy+nz2xD1VVgkfoV+FAryJ28dSYOrKXB/ysVeczR0noP+GwNmID0SyzeUEstyoP6HWH1EYnw6YHd93dzVn++Dq7Ud16P5wvDFAmR33pgX8PVkCv4jaZeiEYvVyHNf2HEDqe0BdHa/Zw1LD2PZGk2r4nFR9vyTBZu1w7UOmN0SkPu0z6JqaMOFsZhJ9QVw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(1800799024)(23010399003)(82310400026)(261223233116899003)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261009223327099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022113327099003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: NEXsK+hSHO9yKqbGHy4LaBI5ud/5iiKrKhbzXEJPDsVYpT8uYkT4YY/4yXl8vUUyOMlOXCxF2d9sq9WhFN28GjVLll52Y+n6PHPktil4Un6mZddpdEgt897C3b2YmCfbYggD3GW5/lzYAuBFFrzxl1tXrQJT5LOkJTa9ARPcvhF7OSRZb9Eeo+oAoSrYxzn2OzEfJrQm4ojH7HeLKDkZwSXXKslyVsBXhhbCh7nFsRClEr/cJrz68D19EgubYfcKwhXj1yOZOKGDQLWJCLxWD96w3v52HKpmbl+eJp7AcCjIPPjvVsCQxzHRuteba7qcN+IFtHDy28xYYuQ0Cb9wOWMOg5K2c3lR0I7Bp5uFdUqDjWlkrD0aJTo25x+46YGNPxY3HqzeZzKfeatq85mJkKxxRkk4xQ5hkmOyk0bs14UW6OOkAXvQbcyVvH+6sC/1
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 06:04:18.6634
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e035e575-c615-43a7-6bcf-08df6703e822
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BD5.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB599680
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_220428_634608_097B6D19 
-X-CRM114-Status: GOOD (  21.89  )
-X-Spam-Score: -2.9 (--)
+Date: Thu, 31 Dec 2026 06:19:15 +0000
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,197 +65,127 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A command already fetched by the controller can finish after its
-transfer times out and the queues are reset. Its response can be
-mistaken for a response to the next transfer, which reuses the same
-TIDs. If it arrives with no active transfer, it can leave the
-response-ready interrupt asserted.
-
-After an active transfer times out, wait for the controller to go idle
-before submitting new commands. Fail pending transfers with -ETIMEDOUT
-if the controller stays busy. Reset the RX FIFO and response queue when
-stale responses are found before submission or with no active transfer.
-
-Read INTR_STATUS under xferqueue.lock to serialize it with stale
-response cleanup. Log stale responses against the platform device that
-owns the IRQ. Move DEV_CTRL_RESUME into the common queue-reset path
-so both timeout and interrupt error recovery resume the controller.
-
-Fixes: 1dd728f5d4d4 ("i3c: master: Add driver for Synopsys DesignWare IP")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shubham Patil <shubhamsanjay.patil@amd.com>
----
- drivers/i3c/master/dw-i3c-master.c | 62 +++++++++++++++++++++++++++++++++-----
- drivers/i3c/master/dw-i3c-master.h |  1 +
- 2 files changed, 56 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
-index 3904e7824efd29240d8fa3b0ca2296cea400c8f3..2c067028685bc6024a494aba6ec6f68d3141e68e 100644
---- a/drivers/i3c/master/dw-i3c-master.c
-+++ b/drivers/i3c/master/dw-i3c-master.c
-@@ -161,6 +161,7 @@
- #define DATA_BUFFER_STATUS_LEVEL_TX(x)	((x) & GENMASK(7, 0))
- 
- #define PRESENT_STATE			0x54
-+#define PRESENT_STATE_CONTROLLER_IDLE	BIT(28)
- #define CCC_DEVICE_STATUS		0x58
- #define DEVICE_ADDR_TABLE_POINTER	0x5c
- #define DEVICE_ADDR_TABLE_DEPTH(x)	FIELD_GET(GENMASK(31, 16), (x))
-@@ -236,6 +237,7 @@
- #define I3C_BUS_THIGH_MAX_NS		41
- 
- #define XFER_TIMEOUT (msecs_to_jiffies(1000))
-+#define XFER_IDLE_TIMEOUT_US 1000 /* 1 ms */
- #define RPM_AUTOSUSPEND_TIMEOUT 1000 /* ms */
- 
- /* Timing values to configure 12.5MHz frequency */
-@@ -400,15 +402,53 @@ dw_i3c_master_alloc_xfer(struct dw_i3c_master *master, unsigned int ncmds)
- 	return xfer;
- }
- 
-+static void dw_i3c_master_drain_resp_queue(struct dw_i3c_master *master)
-+{
-+	u32 nresp, status;
-+
-+	nresp = QUEUE_STATUS_LEVEL_RESP(readl(master->regs +
-+					      QUEUE_STATUS_LEVEL));
-+	if (!nresp)
-+		return;
-+
-+	dev_warn_ratelimited(master->dev,
-+			     "discarding %u stale response(s) left by an earlier transfer\n",
-+			     nresp);
-+
-+	writel(RESET_CTRL_RX_FIFO | RESET_CTRL_RESP_QUEUE,
-+	       master->regs + RESET_CTRL);
-+	readl_poll_timeout_atomic(master->regs + RESET_CTRL, status,
-+				  !status, 10, 1000000);
-+}
-+
- static void dw_i3c_master_start_xfer_locked(struct dw_i3c_master *master)
- {
- 	struct dw_i3c_xfer *xfer = master->xferqueue.cur;
-+	u32 thld_ctrl, status;
- 	unsigned int i;
--	u32 thld_ctrl;
- 
- 	if (!xfer)
- 		return;
- 
-+	/* The old command may still be running after the queue reset. */
-+	if (master->xferqueue.wait_for_idle &&
-+	    readl_poll_timeout_atomic(master->regs + PRESENT_STATE, status,
-+				      status & PRESENT_STATE_CONTROLLER_IDLE,
-+				      10, XFER_IDLE_TIMEOUT_US)) {
-+		master->xferqueue.cur = NULL;
-+		while (xfer) {
-+			list_del_init(&xfer->node);
-+			xfer->ret = -ETIMEDOUT;
-+			complete(&xfer->comp);
-+			xfer = list_first_entry_or_null(&master->xferqueue.list,
-+							struct dw_i3c_xfer, node);
-+		}
-+		return;
-+	}
-+	master->xferqueue.wait_for_idle = false;
-+
-+	dw_i3c_master_drain_resp_queue(master);
-+
- 	for (i = 0; i < xfer->ncmds; i++) {
- 		struct dw_i3c_cmd *cmd = &xfer->cmds[i];
- 
-@@ -455,6 +495,9 @@ static void dw_i3c_master_dequeue_xfer_locked(struct dw_i3c_master *master,
- 
- 		readl_poll_timeout_atomic(master->regs + RESET_CTRL, status,
- 					  !status, 10, 1000000);
-+
-+		writel(readl(master->regs + DEVICE_CTRL) | DEV_CTRL_RESUME,
-+		       master->regs + DEVICE_CTRL);
- 	} else {
- 		list_del_init(&xfer->node);
- 	}
-@@ -464,6 +507,11 @@ static void dw_i3c_master_dequeue_xfer(struct dw_i3c_master *master,
- 				       struct dw_i3c_xfer *xfer)
- {
- 	guard(spinlock_irqsave)(&master->xferqueue.lock);
-+
-+	/* Only an active transfer timed out by its caller needs this check. */
-+	if (master->xferqueue.cur == xfer)
-+		master->xferqueue.wait_for_idle = true;
-+
- 	dw_i3c_master_dequeue_xfer_locked(master, xfer);
- }
- 
-@@ -473,8 +521,10 @@ static void dw_i3c_master_end_xfer_locked(struct dw_i3c_master *master, u32 isr)
- 	int i, ret = 0;
- 	u32 nresp;
- 
--	if (!xfer)
-+	if (!xfer) {
-+		dw_i3c_master_drain_resp_queue(master);
- 		return;
-+	}
- 
- 	nresp = readl(master->regs + QUEUE_STATUS_LEVEL);
- 	nresp = QUEUE_STATUS_LEVEL_RESP(nresp);
-@@ -537,11 +587,8 @@ static void dw_i3c_master_end_xfer_locked(struct dw_i3c_master *master, u32 isr)
- 	xfer->ret = ret;
- 	complete(&xfer->comp);
- 
--	if (ret < 0) {
-+	if (ret < 0)
- 		dw_i3c_master_dequeue_xfer_locked(master, xfer);
--		writel(readl(master->regs + DEVICE_CTRL) | DEV_CTRL_RESUME,
--		       master->regs + DEVICE_CTRL);
--	}
- 
- 	xfer = list_first_entry_or_null(&master->xferqueue.list,
- 					struct dw_i3c_xfer,
-@@ -1541,14 +1588,15 @@ static irqreturn_t dw_i3c_master_irq_handler(int irq, void *dev_id)
- 	struct dw_i3c_master *master = dev_id;
- 	u32 status;
- 
-+	spin_lock(&master->xferqueue.lock);
- 	status = readl(master->regs + INTR_STATUS);
- 
- 	if (!(status & readl(master->regs + INTR_STATUS_EN))) {
- 		writel(INTR_ALL, master->regs + INTR_STATUS);
-+		spin_unlock(&master->xferqueue.lock);
- 		return IRQ_NONE;
- 	}
- 
--	spin_lock(&master->xferqueue.lock);
- 	if (status & INTR_MASTER_MASK)
- 		dw_i3c_master_end_xfer_locked(master, status);
- 	if (status & INTR_TRANSFER_ERR_STAT)
-diff --git a/drivers/i3c/master/dw-i3c-master.h b/drivers/i3c/master/dw-i3c-master.h
-index e23554bfc5e4945ae98396d8744a927ea9bbbf90..e7c28506a5cd88030c6dcc0b484630e619cfd838 100644
---- a/drivers/i3c/master/dw-i3c-master.h
-+++ b/drivers/i3c/master/dw-i3c-master.h
-@@ -34,6 +34,7 @@ struct dw_i3c_master {
- 		struct list_head list;
- 		struct dw_i3c_xfer *cur;
- 		spinlock_t lock;
-+		bool wait_for_idle;
- 	} xferqueue;
- 	struct dw_i3c_master_caps caps;
- 	void __iomem *regs;
-
--- 
-2.34.1
-
-
--- 
-linux-i3c mailing list
-linux-i3c@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-i3c
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBpM2M6IGR3OiBtaXNzaW5n
+IGVycm9yIGNsZWFyIGFuZCByZXN1bWUgZHVyaW5nIHN0YWxlLXJlc3BvbnNlCiAgY2xlYW51cAot
+IFtNZWRpdW1dIGkzYzogZHc6IGlnbm9yZWQgUkVTRVRfQ1RSTCB0aW1lb3V0IGFuZCAxcyBhdG9t
+aWMgcG9sbCBpbgogIGRyYWluX3Jlc3BfcXVldWUoKQotIFtNZWRpdW1dIGkzYzogZHc6IHJlcGVh
+dGVkIDEgbXMgSVJRLW9mZiBidXN5LXdhaXQgaW4KICBkd19pM2NfbWFzdGVyX3N0YXJ0X3hmZXJf
+bG9ja2VkKCkKLS0KCmNvbW1pdCBlZmE2YWJkMzE3ZWM0NDg3ODVhNTdmMDMzOGNhYjIyYzUwOGI1
+OWY2CkF1dGhvcjogU2h1YmhhbSBQYXRpbCA8c2h1YmhhbXNhbmpheS5wYXRpbEBhbWQuY29tPgoK
+aTNjOiBkdzogZGlzY2FyZCBzdGFsZSByZXNwb25zZXMgbGVmdCBieSBhbiBhYmFuZG9uZWQgdHJh
+bnNmZXIKClRoaXMgY29tbWl0IHdhaXRzIGZvciB0aGUgY29udHJvbGxlciB0byBiZWNvbWUgaWRs
+ZSBiZWZvcmUgc3RhcnRpbmcgYSBuZXcKdHJhbnNmZXIgYWZ0ZXIgYSB0aW1lb3V0LCBkcmFpbnMg
+c3RhbGUgcmVzcG9uc2VzIGJlZm9yZSBzdWJtaXNzaW9uIG9yIHdoZW4Kbm8gdHJhbnNmZXIgaXMg
+YWN0aXZlLCBtb3ZlcyBERVZfQ1RSTF9SRVNVTUUgaW50byB0aGUgY29tbW9uIHF1ZXVlLXJlc2V0
+CnBhdGgsIGFuZCBzZXJpYWxpemVzIElOVFJfU1RBVFVTIHJlYWRzIHVuZGVyIHhmZXJxdWV1ZS5s
+b2NrLgoKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9pM2MvbWFzdGVyL2R3LWkzYy1tYXN0ZXIuYyBi
+L2RyaXZlcnMvaTNjL21hc3Rlci9kdy1pM2MtbWFzdGVyLmMKPiBpbmRleCAzOTA0ZTc4MjRlZmQy
+Li4yYzA2NzAyODY4NWJjIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvaTNjL21hc3Rlci9kdy1pM2Mt
+bWFzdGVyLmMKPiArKysgYi9kcml2ZXJzL2kzYy9tYXN0ZXIvZHctaTNjLW1hc3Rlci5jCgpbIC4u
+LiBdCgo+IEBAIC00MDAsMTUgKzQwMiw1MyBAQCBkd19pM2NfbWFzdGVyX2FsbG9jX3hmZXIoc3Ry
+dWN0IGR3X2kzY19tYXN0ZXIgKm1hc3RlciwgdW5zaWduZWQgaW50IG5jbWRzKQo+ICAJcmV0dXJu
+IHhmZXI7Cj4gIH0KPiAgCj4gK3N0YXRpYyB2b2lkIGR3X2kzY19tYXN0ZXJfZHJhaW5fcmVzcF9x
+dWV1ZShzdHJ1Y3QgZHdfaTNjX21hc3RlciAqbWFzdGVyKQo+ICt7Cj4gKwl1MzIgbnJlc3AsIHN0
+YXR1czsKPiArCj4gKwlucmVzcCA9IFFVRVVFX1NUQVRVU19MRVZFTF9SRVNQKHJlYWRsKG1hc3Rl
+ci0+cmVncyArCj4gKwkJCQkJICAgICAgUVVFVUVfU1RBVFVTX0xFVkVMKSk7Cj4gKwlpZiAoIW5y
+ZXNwKQo+ICsJCXJldHVybjsKPiArCj4gKwlkZXZfd2Fybl9yYXRlbGltaXRlZChtYXN0ZXItPmRl
+diwKPiArCQkJICAgICAiZGlzY2FyZGluZyAldSBzdGFsZSByZXNwb25zZShzKSBsZWZ0IGJ5IGFu
+IGVhcmxpZXIgdHJhbnNmZXJcbiIsCj4gKwkJCSAgICAgbnJlc3ApOwo+ICsKPiArCXdyaXRlbChS
+RVNFVF9DVFJMX1JYX0ZJRk8gfCBSRVNFVF9DVFJMX1JFU1BfUVVFVUUsCj4gKwkgICAgICAgbWFz
+dGVyLT5yZWdzICsgUkVTRVRfQ1RSTCk7Cj4gKwlyZWFkbF9wb2xsX3RpbWVvdXRfYXRvbWljKG1h
+c3Rlci0+cmVncyArIFJFU0VUX0NUUkwsIHN0YXR1cywKPiArCQkJCSAgIXN0YXR1cywgMTAsIDEw
+MDAwMDApOwo+ICt9CgpbU2V2ZXJpdHk6IE1lZGl1bV0KQ2FuIHRoaXMgMS1zZWNvbmQgYXRvbWlj
+IHBvbGwgc3RhbGwgYSBDUFUgaW4gaGFyZGlycSBjb250ZXh0IGFuZCBzaWxlbnRseQppZ25vcmUg
+YSByZXNldCB0aW1lb3V0PwoKZHdfaTNjX21hc3Rlcl9kcmFpbl9yZXNwX3F1ZXVlKCkgcnVucyB1
+bmRlciB4ZmVycXVldWUubG9jayBmcm9tIGhhcmRpcnEKY29udGV4dCBpbiBkd19pM2NfbWFzdGVy
+X2VuZF94ZmVyX2xvY2tlZCgpIGFzIHdlbGwgYXMgdW5kZXIKc3Bpbl9sb2NrX2lycXNhdmUgaW4g
+ZHdfaTNjX21hc3Rlcl9lbnF1ZXVlX3hmZXIoKS4gIElmIFJFU0VUX0NUUkwgZmFpbHMgdG8KY2xl
+YXIsIGl0IGJ1c3ktd2FpdHMgZm9yIHVwIHRvIDEgc2Vjb25kIHdpdGggSVJRcyBkaXNhYmxlZCAo
+Y29tcG91bmRpbmcgdG8KMiBzZWNvbmRzIGluIG9uZSBoYXJkaXJxIGFmdGVyIGR3X2kzY19tYXN0
+ZXJfZGVxdWV1ZV94ZmVyX2xvY2tlZCgpKSwgYW5kCnBvbGxpbmcgIXN0YXR1cyB3YWl0cyBvbiB0
+aGUgZW50aXJlIFJFU0VUX0NUUkwgcmVnaXN0ZXIgcmF0aGVyIHRoYW4gb25seQpSRVNFVF9DVFJM
+X1JYX0ZJRk8gfCBSRVNFVF9DVFJMX1JFU1BfUVVFVUUuCgpCZWNhdXNlIHRoZSByZXR1cm4gdmFs
+dWUgb2YgcmVhZGxfcG9sbF90aW1lb3V0X2F0b21pYygpIGlzIGlnbm9yZWQsCmR3X2kzY19tYXN0
+ZXJfc3RhcnRfeGZlcl9sb2NrZWQoKSBzdGlsbCBzdWJtaXRzIG5ldyBjb21tYW5kcyBvbiB0b3Ag
+b2YKc3RhbGUgcmVzcG9uc2VzLCBhbmQgb24gdGhlICF4ZmVyIGhhcmRpcnEgcGF0aCBhbiB1bnJl
+c2V0IHJlc3BvbnNlIHF1ZXVlCmtlZXBzIElOVFJfUkVTUF9SRUFEWV9TVEFUIGFzc2VydGVkIGFu
+ZCByZS1lbnRlcnMgdGhlIElSUSBoYW5kbGVyIGluCnJlcGVhdGVkIDEtc2Vjb25kIGJ1c3ktd2Fp
+dHMuCgo+ICBzdGF0aWMgdm9pZCBkd19pM2NfbWFzdGVyX3N0YXJ0X3hmZXJfbG9ja2VkKHN0cnVj
+dCBkd19pM2NfbWFzdGVyICptYXN0ZXIpCj4gIHsKPiAgCXN0cnVjdCBkd19pM2NfeGZlciAqeGZl
+ciA9IG1hc3Rlci0+eGZlcnF1ZXVlLmN1cjsKPiArCXUzMiB0aGxkX2N0cmwsIHN0YXR1czsKPiAg
+CXVuc2lnbmVkIGludCBpOwo+IC0JdTMyIHRobGRfY3RybDsKPiAgCj4gIAlpZiAoIXhmZXIpCj4g
+IAkJcmV0dXJuOwo+ICAKPiArCS8qIFRoZSBvbGQgY29tbWFuZCBtYXkgc3RpbGwgYmUgcnVubmlu
+ZyBhZnRlciB0aGUgcXVldWUgcmVzZXQuICovCj4gKwlpZiAobWFzdGVyLT54ZmVycXVldWUud2Fp
+dF9mb3JfaWRsZSAmJgo+ICsJICAgIHJlYWRsX3BvbGxfdGltZW91dF9hdG9taWMobWFzdGVyLT5y
+ZWdzICsgUFJFU0VOVF9TVEFURSwgc3RhdHVzLAo+ICsJCQkJICAgICAgc3RhdHVzICYgUFJFU0VO
+VF9TVEFURV9DT05UUk9MTEVSX0lETEUsCj4gKwkJCQkgICAgICAxMCwgWEZFUl9JRExFX1RJTUVP
+VVRfVVMpKSB7Cj4gKwkJbWFzdGVyLT54ZmVycXVldWUuY3VyID0gTlVMTDsKPiArCQl3aGlsZSAo
+eGZlcikgewo+ICsJCQlsaXN0X2RlbF9pbml0KCZ4ZmVyLT5ub2RlKTsKPiArCQkJeGZlci0+cmV0
+ID0gLUVUSU1FRE9VVDsKPiArCQkJY29tcGxldGUoJnhmZXItPmNvbXApOwo+ICsJCQl4ZmVyID0g
+bGlzdF9maXJzdF9lbnRyeV9vcl9udWxsKCZtYXN0ZXItPnhmZXJxdWV1ZS5saXN0LAo+ICsJCQkJ
+CQkJc3RydWN0IGR3X2kzY194ZmVyLCBub2RlKTsKPiArCQl9Cj4gKwkJcmV0dXJuOwo+ICsJfQo+
+ICsJbWFzdGVyLT54ZmVycXVldWUud2FpdF9mb3JfaWRsZSA9IGZhbHNlOwo+ICsKPiArCWR3X2kz
+Y19tYXN0ZXJfZHJhaW5fcmVzcF9xdWV1ZShtYXN0ZXIpOwoKW1NldmVyaXR5OiBNZWRpdW1dCkRv
+ZXMgdGhpcyByZXBlYXQgYSAxIG1zIElSUS1kaXNhYmxlZCBidXN5LXdhaXQgdW5kZXIgeGZlcnF1
+ZXVlLmxvY2sgb24KZXZlcnkgdHJhbnNmZXIgd2hpbGUgdGhlIGNvbnRyb2xsZXIgc3RheXMgYnVz
+eT8KCk9uIHRpbWVvdXQsIHRoaXMgcmV0dXJucyB3aXRob3V0IGNsZWFyaW5nIG1hc3Rlci0+eGZl
+cnF1ZXVlLndhaXRfZm9yX2lkbGUsCnNvIGV2ZXJ5IHN1YnNlcXVlbnQgdHJhbnNmZXIgYXR0ZW1w
+dCBzcGlucyBmb3IgYW5vdGhlciAxIG1zIHdpdGggSVJRcwpkaXNhYmxlZC4gIFNpbmNlIHRoaXMg
+cGF0Y2ggYWxzbyBtb3ZlcyBzcGluX2xvY2soJm1hc3Rlci0+eGZlcnF1ZXVlLmxvY2spCnRvIHRo
+ZSB0b3Agb2YgZHdfaTNjX21hc3Rlcl9pcnFfaGFuZGxlcigpLCBvdGhlciBDUFVzIHNlcnZpY2lu
+ZyBpbnRlcnJ1cHRzCmFuZCBJQklzIG11c3Qgc3BpbiBvbiB4ZmVycXVldWUubG9jayBmb3IgdGhl
+IGZ1bGwgMSBtcy4KCkFsbCBjYWxsZXJzIG9mIGR3X2kzY19tYXN0ZXJfZW5xdWV1ZV94ZmVyKCkg
+ZXhlY3V0ZSBpbiBzbGVlcGFibGUgcHJvY2Vzcwpjb250ZXh0IGFuZCBpbW1lZGlhdGVseSBjYWxs
+IHdhaXRfZm9yX2NvbXBsZXRpb25fdGltZW91dCgpLCBzbyB0aGUgaWRsZQp3YWl0IGNvdWxkIHNs
+ZWVwIG91dHNpZGUgeGZlcnF1ZXVlLmxvY2sgaW5zdGVhZC4KClsgLi4uIF0KCj4gQEAgLTQ3Myw4
+ICs1MjEsMTAgQEAgc3RhdGljIHZvaWQgZHdfaTNjX21hc3Rlcl9lbmRfeGZlcl9sb2NrZWQoc3Ry
+dWN0IGR3X2kzY19tYXN0ZXIgKm1hc3RlciwgdTMyIGlzcikKPiAgCWludCBpLCByZXQgPSAwOwo+
+ICAJdTMyIG5yZXNwOwo+ICAKPiAtCWlmICgheGZlcikKPiArCWlmICgheGZlcikgewo+ICsJCWR3
+X2kzY19tYXN0ZXJfZHJhaW5fcmVzcF9xdWV1ZShtYXN0ZXIpOwo+ICAJCXJldHVybjsKPiArCX0K
+CltTZXZlcml0eTogSGlnaF0KU2hvdWxkIHN0YWxlLXJlc3BvbnNlIGNsZWFudXAgYWxzbyBjbGVh
+ciBJTlRSX1RSQU5TRkVSX0VSUl9TVEFUIGFuZCBpc3N1ZQpERVZfQ1RSTF9SRVNVTUU/CgpVbmxp
+a2UgSU5UUl9SRVNQX1JFQURZX1NUQVQsIElOVFJfVFJBTlNGRVJfRVJSX1NUQVQgaXMgYSBzdGlj
+a3kKd3JpdGUtMS10by1jbGVhciBiaXQgaW4gSU5UUl9TVEFUVVMgKHBhcnQgb2YgSU5UUl9NQVNU
+RVJfTUFTSykgdGhhdApSRVNFVF9DVFJMIGRvZXMgbm90IGNsZWFyLiAgTmVpdGhlciBkd19pM2Nf
+bWFzdGVyX2RlcXVldWVfeGZlcl9sb2NrZWQoKQpub3IgZHdfaTNjX21hc3Rlcl9kcmFpbl9yZXNw
+X3F1ZXVlKCkgY2xlYXJzIGl0OgoKZHdfaTNjX21hc3Rlcl9lbnF1ZXVlX3hmZXIoKQogIHNwaW5f
+bG9ja19pcnFzYXZlKCZ4ZmVycXVldWUubG9jaykKICBkd19pM2NfbWFzdGVyX3N0YXJ0X3hmZXJf
+bG9ja2VkKCkKICAgIHBvbGwgUFJFU0VOVF9TVEFURV9DT05UUk9MTEVSX0lETEUgIC8qIG9sZCBj
+bWQgbGF0Y2hlcyBlcnIgc3RhdHVzICovCiAgICBkd19pM2NfbWFzdGVyX2RyYWluX3Jlc3BfcXVl
+dWUoKSAgICAvKiBjbGVhcnMgUkVTUF9RVUVVRSBvbmx5ICovCiAgICBzdWJtaXQgdHJhbnNmZXIg
+QiAoY3VyID0gQikKICBzcGluX3VubG9ja19pcnFyZXN0b3JlKCZ4ZmVycXVldWUubG9jaykKICA8
+aGFyZGlycT4KICAgIGR3X2kzY19tYXN0ZXJfaXJxX2hhbmRsZXIoKSAgICAgICAgIC8qIHNlZXMg
+SU5UUl9UUkFOU0ZFUl9FUlJfU1RBVCAqLwogICAgICBkd19pM2NfbWFzdGVyX2VuZF94ZmVyX2xv
+Y2tlZCgpICAgPC0tIGNvbXBsZXRlcyBCIHdpdGggcmV0ID0gMAoKV2l0aCBucmVzcCA9PSAwLCBl
+dmVyeSBjbWQtPmVycm9yIHJlbWFpbnMgUkVTUE9OU0VfTk9fRVJST1IsIHNvIHRyYW5zZmVyIEIK
+Y29tcGxldGVzIHdpdGggcmV0ID0gMCBhbmQgdW53cml0dGVuIFJYIGJ1ZmZlcnMgd2hpbGUgaXRz
+IGNvbW1hbmRzIGFyZQpzdGlsbCBxdWV1ZWQgaW4gaGFyZHdhcmUuCgpJbiBhZGRpdGlvbiwgZHdf
+aTNjX21hc3Rlcl9kZXF1ZXVlX3hmZXJfbG9ja2VkKCkgd3JpdGVzIERFVl9DVFJMX1JFU1VNRQpp
+bW1lZGlhdGVseSBhdCB0aW1lb3V0IHRpbWUgd2hpbGUgYW4gYWxyZWFkeS1mZXRjaGVkIGNvbW1h
+bmQgY2FuIHN0aWxsIGJlCnJ1bm5pbmcuICBJZiB0aGF0IGFiYW5kb25lZCBjb21tYW5kIHRoZW4g
+aGl0cyBhIHRyYW5zZmVyIGVycm9yIGFuZCBoYWx0cwp0aGUgY29udHJvbGxlciwgbmVpdGhlciB0
+aGlzICF4ZmVyIHBhdGggbm9yCmR3X2kzY19tYXN0ZXJfZHJhaW5fcmVzcF9xdWV1ZSgpIHdyaXRl
+cyBERVZfQ1RSTF9SRVNVTUUuICBJZgpQUkVTRU5UX1NUQVRFX0NPTlRST0xMRVJfSURMRSByZWFk
+cyAwIHdoaWxlIGhhbHRlZCwgZXZlcnkgbGF0ZXIKZHdfaTNjX21hc3Rlcl9zdGFydF94ZmVyX2xv
+Y2tlZCgpIGNvbXBsZXRlcyB4ZmVyIHdpdGggLUVUSU1FRE9VVCBhbmQKbGVhdmVzIHdhaXRfZm9y
+X2lkbGUgc2V0LCBzbyBjYWxsZXJzIG5ldmVyIGNhbGwKZHdfaTNjX21hc3Rlcl9kZXF1ZXVlX3hm
+ZXIoKSBhZ2FpbiBhbmQgdGhlIGNvbnRyb2xsZXIgc3RheXMgd2VkZ2VkLgoKQ2xlYXJpbmcgSU5U
+Ul9UUkFOU0ZFUl9FUlJfU1RBVCBpbiBJTlRSX1NUQVRVUyBhbmQgd3JpdGluZyBERVZfQ1RSTF9S
+RVNVTUUKd2hlbiBkcmFpbmluZyBzdGFsZSByZXNwb25zZXMgb3IgaGFuZGxpbmcgYSBsYXRlIGVy
+cm9yIHdpdGggbm8gYWN0aXZlCnRyYW5zZmVyIHdvdWxkIHByZXZlbnQgYm90aCBzdGF0ZXMuCgot
+LSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIw
+MjYxMjMxLW1zZnRfdGlkX2NyYXNoLXYyLTAtNGM4ZDIxZDgxYjdkQGFtZC5jb20/cGFydD0yCgot
+LSAKbGludXgtaTNjIG1haWxpbmcgbGlzdApsaW51eC1pM2NAbGlzdHMuaW5mcmFkZWFkLm9yZwpo
+dHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LWkzYwo=
