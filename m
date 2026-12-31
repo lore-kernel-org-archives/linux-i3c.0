@@ -2,60 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704E9606A31F
-	for <linux-i3c@archiver.kernel.org>; Thu, 31 Dec 2026 06:19:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C784606A684
+	for <linux-i3c@archiver.kernel.org>; Thu, 31 Dec 2026 18:32:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZBk6DczM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEulTtrz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y+x1De6G;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=A7gi6pSa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CKjZHMTXGUcJ/bJbG9JitcI2hH81LSzeuOgTFrf4bCw=; b=ZBk6DczMzx6Z1hbxdOEV9kMV79
-	Da3XFVTH/WbAxV417CjIS7upVRw8b77HvZwg5AHneqEG6c+DG1vkjVRkoS0sMqNGYb4pB0CLLsrGm
-	H9vls4dbpPYa6eq1SAQPcnmCfmG1XBdGJRigDjQOh3F0yU6Fsebp7CYgNGVK+5Jruccq0swpwYPl5
-	yKeOzBbO/li67GO5u1TGL15P5giENO3tEYA7I7t2waKJ8Riowx65ks0cuslQhmOLPsyTiW0zIcion
-	hXaa+a+dzMT369jUUEpgqDdjslzc2/fu8Xwwjhdke0dEsW6rm1B7OmuGqxTuHeVJ0kMoTpL3zZQAV
-	mhUSeIuA==;
+	bh=154fZ99lNt1ovYbkjy/tlPqDn8JbkfUxZQZHWiz78Po=; b=y+x1De6GBrRJDkCIiaY+/LQ+Gd
+	9ftIZK4u+qIMHppHmV8i98vM+cORSdu1XzOIGhQKIBzINjRcSnK4qd6aMq0pZnjiZj63GQy+pBIkv
+	AdoFJoVKT867c8i7yrASmHWbEq+yIQKmBwNhmVEnNe1nRbOiHL8JAx0u55E4DpcENLjCol3UOrNbZ
+	ISP+GROBkjp3g2UfLb3kA7h/WoWITAqsyfLEcrlAekPpcZC/+NSH5pcfJy2PTpZKOYTOGyvrZuIcz
+	KSqdHF58El42Mw6FutnRVGkFG7s7nPH1eN8IVsNnJomQ397AAjwHD6cirnbtTwi6Yf6dLINXBJGiU
+	upzzn0GQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj9VO-00000006wh5-0j8o;
-	Thu, 31 Dec 2026 06:19:18 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj9VM-00000006wgz-2saD
+	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjKxM-00000000PnH-3GXM;
+	Thu, 31 Dec 2026 18:32:56 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
+	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjKxJ-00000000Pmt-1jRI
 	for linux-i3c@lists.infradead.org;
-	Thu, 31 Dec 2026 06:19:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2626540FE7;
-	Thu, 31 Dec 2026 06:19:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45E41F000DA;
-	Thu, 31 Dec 2026 06:19:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798697956;
-	bh=hvj0ck77qQrTrLRnaDy1/LKLV/UXs3pl5n5udNCQ7MY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WEulTtrzLKvVhrj+FFWcZGY4Ww8ROeFqa1zfqh1rWtBy/JXilgbGFrTsx+FiWCZsE
-	 fa9YdOOrQf6zfHo90d+w4V9hlOvbkHGJqxhWVe+IVSO71T9tQ5pPx5cxUMMt7T8z9j
-	 +bvO7Qh8MSKArZHjjyxsTEg8V2GwicvKmvrLAmauHP1DBeUMP9+QuZeRLuIAFIwB/1
-	 1fbv0T7QZ9WjGTKjCI3G0qrpeO/KfjocYKHkcx1+5KaNrVteDZNxEuqdXPKXoIA5NS
-	 gWymaLGV4QtsVZ8v5zlUo9pVmbLsUuZ3dnE57cGS5aM5cbBZ8ti/mN2Kb2NasIEjWp
-	 ioLuH+jiwBeJg==
-Message-ID: <sashiko-outbox-293626@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] i3c: dw: discard stale responses left by an
- abandoned transfer
-To: "Shubham Patil" <shubhamsanjay.patil@amd.com>
-Cc: linux-i3c@lists.infradead.org, Frank.Li@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261231-msft_tid_crash-v2-2-4c8d21d81b7d@amd.com>
-References: <20261231-msft_tid_crash-v2-0-4c8d21d81b7d@amd.com>
- <20261231-msft_tid_crash-v2-2-4c8d21d81b7d@amd.com>
+	Thu, 31 Dec 2026 18:32:55 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 73D601A021F;
+	Thu, 31 Dec 2026 18:32:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3AC5F608A6;
+	Thu, 31 Dec 2026 18:32:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4606F11550051;
+	Thu, 31 Dec 2026 19:32:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798741964; h=from:subject:date:message-id:to:cc:mime-version:content-type;
+	bh=9sOKNALeA3jOmq598usMqqzCFT/oImRd5QWPrAQ68+I=;
+	b=A7gi6pSaOliP4pa1X1abHOgVoXhI0bqhVJMU2gb40kW1sw8R4Cr44wrtleECXxCSq1qbKG
+	C1V7zbmFXycob6h2cQQZMXAWKfFZzMvdhZA4bqItJ+dh2VJzmM9jCAWVk2+3fo0rHoUU5k
+	zewfIUT/LsuTJpDZRd1Iu6ZxPC60KdvVe+IUd7+3e+8CFB6lkRahT2StLq5BzWLLuKZn5K
+	Ic9xCLEqC4SSycOpPgZuigu3Bcw8SLnQEsfHg8oOlaTBxoeWz2cE6ieI9/04nhM4KEZAdE
+	A20vMKr2QyGsLqjaZzedvBD1VW6jJ1D0ePGMxGBQZbHwBCZntp47IF1QlrBWhQ==
+Date: Thu, 31 Dec 2026 19:32:42 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] I3C changes for 7.5
+Message-ID: <202612311832425cafce36@mail.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 06:19:15 +0000
+Content-Disposition: inline
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_103253_593794_61626C75 
+X-CRM114-Status: GOOD (  10.73  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-i3c@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,127 +68,124 @@ List-Post: <mailto:linux-i3c@lists.infradead.org>
 List-Help: <mailto:linux-i3c-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-i3c>,
  <mailto:linux-i3c-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-i3c" <linux-i3c-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBpM2M6IGR3OiBtaXNzaW5n
-IGVycm9yIGNsZWFyIGFuZCByZXN1bWUgZHVyaW5nIHN0YWxlLXJlc3BvbnNlCiAgY2xlYW51cAot
-IFtNZWRpdW1dIGkzYzogZHc6IGlnbm9yZWQgUkVTRVRfQ1RSTCB0aW1lb3V0IGFuZCAxcyBhdG9t
-aWMgcG9sbCBpbgogIGRyYWluX3Jlc3BfcXVldWUoKQotIFtNZWRpdW1dIGkzYzogZHc6IHJlcGVh
-dGVkIDEgbXMgSVJRLW9mZiBidXN5LXdhaXQgaW4KICBkd19pM2NfbWFzdGVyX3N0YXJ0X3hmZXJf
-bG9ja2VkKCkKLS0KCmNvbW1pdCBlZmE2YWJkMzE3ZWM0NDg3ODVhNTdmMDMzOGNhYjIyYzUwOGI1
-OWY2CkF1dGhvcjogU2h1YmhhbSBQYXRpbCA8c2h1YmhhbXNhbmpheS5wYXRpbEBhbWQuY29tPgoK
-aTNjOiBkdzogZGlzY2FyZCBzdGFsZSByZXNwb25zZXMgbGVmdCBieSBhbiBhYmFuZG9uZWQgdHJh
-bnNmZXIKClRoaXMgY29tbWl0IHdhaXRzIGZvciB0aGUgY29udHJvbGxlciB0byBiZWNvbWUgaWRs
-ZSBiZWZvcmUgc3RhcnRpbmcgYSBuZXcKdHJhbnNmZXIgYWZ0ZXIgYSB0aW1lb3V0LCBkcmFpbnMg
-c3RhbGUgcmVzcG9uc2VzIGJlZm9yZSBzdWJtaXNzaW9uIG9yIHdoZW4Kbm8gdHJhbnNmZXIgaXMg
-YWN0aXZlLCBtb3ZlcyBERVZfQ1RSTF9SRVNVTUUgaW50byB0aGUgY29tbW9uIHF1ZXVlLXJlc2V0
-CnBhdGgsIGFuZCBzZXJpYWxpemVzIElOVFJfU1RBVFVTIHJlYWRzIHVuZGVyIHhmZXJxdWV1ZS5s
-b2NrLgoKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9pM2MvbWFzdGVyL2R3LWkzYy1tYXN0ZXIuYyBi
-L2RyaXZlcnMvaTNjL21hc3Rlci9kdy1pM2MtbWFzdGVyLmMKPiBpbmRleCAzOTA0ZTc4MjRlZmQy
-Li4yYzA2NzAyODY4NWJjIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvaTNjL21hc3Rlci9kdy1pM2Mt
-bWFzdGVyLmMKPiArKysgYi9kcml2ZXJzL2kzYy9tYXN0ZXIvZHctaTNjLW1hc3Rlci5jCgpbIC4u
-LiBdCgo+IEBAIC00MDAsMTUgKzQwMiw1MyBAQCBkd19pM2NfbWFzdGVyX2FsbG9jX3hmZXIoc3Ry
-dWN0IGR3X2kzY19tYXN0ZXIgKm1hc3RlciwgdW5zaWduZWQgaW50IG5jbWRzKQo+ICAJcmV0dXJu
-IHhmZXI7Cj4gIH0KPiAgCj4gK3N0YXRpYyB2b2lkIGR3X2kzY19tYXN0ZXJfZHJhaW5fcmVzcF9x
-dWV1ZShzdHJ1Y3QgZHdfaTNjX21hc3RlciAqbWFzdGVyKQo+ICt7Cj4gKwl1MzIgbnJlc3AsIHN0
-YXR1czsKPiArCj4gKwlucmVzcCA9IFFVRVVFX1NUQVRVU19MRVZFTF9SRVNQKHJlYWRsKG1hc3Rl
-ci0+cmVncyArCj4gKwkJCQkJICAgICAgUVVFVUVfU1RBVFVTX0xFVkVMKSk7Cj4gKwlpZiAoIW5y
-ZXNwKQo+ICsJCXJldHVybjsKPiArCj4gKwlkZXZfd2Fybl9yYXRlbGltaXRlZChtYXN0ZXItPmRl
-diwKPiArCQkJICAgICAiZGlzY2FyZGluZyAldSBzdGFsZSByZXNwb25zZShzKSBsZWZ0IGJ5IGFu
-IGVhcmxpZXIgdHJhbnNmZXJcbiIsCj4gKwkJCSAgICAgbnJlc3ApOwo+ICsKPiArCXdyaXRlbChS
-RVNFVF9DVFJMX1JYX0ZJRk8gfCBSRVNFVF9DVFJMX1JFU1BfUVVFVUUsCj4gKwkgICAgICAgbWFz
-dGVyLT5yZWdzICsgUkVTRVRfQ1RSTCk7Cj4gKwlyZWFkbF9wb2xsX3RpbWVvdXRfYXRvbWljKG1h
-c3Rlci0+cmVncyArIFJFU0VUX0NUUkwsIHN0YXR1cywKPiArCQkJCSAgIXN0YXR1cywgMTAsIDEw
-MDAwMDApOwo+ICt9CgpbU2V2ZXJpdHk6IE1lZGl1bV0KQ2FuIHRoaXMgMS1zZWNvbmQgYXRvbWlj
-IHBvbGwgc3RhbGwgYSBDUFUgaW4gaGFyZGlycSBjb250ZXh0IGFuZCBzaWxlbnRseQppZ25vcmUg
-YSByZXNldCB0aW1lb3V0PwoKZHdfaTNjX21hc3Rlcl9kcmFpbl9yZXNwX3F1ZXVlKCkgcnVucyB1
-bmRlciB4ZmVycXVldWUubG9jayBmcm9tIGhhcmRpcnEKY29udGV4dCBpbiBkd19pM2NfbWFzdGVy
-X2VuZF94ZmVyX2xvY2tlZCgpIGFzIHdlbGwgYXMgdW5kZXIKc3Bpbl9sb2NrX2lycXNhdmUgaW4g
-ZHdfaTNjX21hc3Rlcl9lbnF1ZXVlX3hmZXIoKS4gIElmIFJFU0VUX0NUUkwgZmFpbHMgdG8KY2xl
-YXIsIGl0IGJ1c3ktd2FpdHMgZm9yIHVwIHRvIDEgc2Vjb25kIHdpdGggSVJRcyBkaXNhYmxlZCAo
-Y29tcG91bmRpbmcgdG8KMiBzZWNvbmRzIGluIG9uZSBoYXJkaXJxIGFmdGVyIGR3X2kzY19tYXN0
-ZXJfZGVxdWV1ZV94ZmVyX2xvY2tlZCgpKSwgYW5kCnBvbGxpbmcgIXN0YXR1cyB3YWl0cyBvbiB0
-aGUgZW50aXJlIFJFU0VUX0NUUkwgcmVnaXN0ZXIgcmF0aGVyIHRoYW4gb25seQpSRVNFVF9DVFJM
-X1JYX0ZJRk8gfCBSRVNFVF9DVFJMX1JFU1BfUVVFVUUuCgpCZWNhdXNlIHRoZSByZXR1cm4gdmFs
-dWUgb2YgcmVhZGxfcG9sbF90aW1lb3V0X2F0b21pYygpIGlzIGlnbm9yZWQsCmR3X2kzY19tYXN0
-ZXJfc3RhcnRfeGZlcl9sb2NrZWQoKSBzdGlsbCBzdWJtaXRzIG5ldyBjb21tYW5kcyBvbiB0b3Ag
-b2YKc3RhbGUgcmVzcG9uc2VzLCBhbmQgb24gdGhlICF4ZmVyIGhhcmRpcnEgcGF0aCBhbiB1bnJl
-c2V0IHJlc3BvbnNlIHF1ZXVlCmtlZXBzIElOVFJfUkVTUF9SRUFEWV9TVEFUIGFzc2VydGVkIGFu
-ZCByZS1lbnRlcnMgdGhlIElSUSBoYW5kbGVyIGluCnJlcGVhdGVkIDEtc2Vjb25kIGJ1c3ktd2Fp
-dHMuCgo+ICBzdGF0aWMgdm9pZCBkd19pM2NfbWFzdGVyX3N0YXJ0X3hmZXJfbG9ja2VkKHN0cnVj
-dCBkd19pM2NfbWFzdGVyICptYXN0ZXIpCj4gIHsKPiAgCXN0cnVjdCBkd19pM2NfeGZlciAqeGZl
-ciA9IG1hc3Rlci0+eGZlcnF1ZXVlLmN1cjsKPiArCXUzMiB0aGxkX2N0cmwsIHN0YXR1czsKPiAg
-CXVuc2lnbmVkIGludCBpOwo+IC0JdTMyIHRobGRfY3RybDsKPiAgCj4gIAlpZiAoIXhmZXIpCj4g
-IAkJcmV0dXJuOwo+ICAKPiArCS8qIFRoZSBvbGQgY29tbWFuZCBtYXkgc3RpbGwgYmUgcnVubmlu
-ZyBhZnRlciB0aGUgcXVldWUgcmVzZXQuICovCj4gKwlpZiAobWFzdGVyLT54ZmVycXVldWUud2Fp
-dF9mb3JfaWRsZSAmJgo+ICsJICAgIHJlYWRsX3BvbGxfdGltZW91dF9hdG9taWMobWFzdGVyLT5y
-ZWdzICsgUFJFU0VOVF9TVEFURSwgc3RhdHVzLAo+ICsJCQkJICAgICAgc3RhdHVzICYgUFJFU0VO
-VF9TVEFURV9DT05UUk9MTEVSX0lETEUsCj4gKwkJCQkgICAgICAxMCwgWEZFUl9JRExFX1RJTUVP
-VVRfVVMpKSB7Cj4gKwkJbWFzdGVyLT54ZmVycXVldWUuY3VyID0gTlVMTDsKPiArCQl3aGlsZSAo
-eGZlcikgewo+ICsJCQlsaXN0X2RlbF9pbml0KCZ4ZmVyLT5ub2RlKTsKPiArCQkJeGZlci0+cmV0
-ID0gLUVUSU1FRE9VVDsKPiArCQkJY29tcGxldGUoJnhmZXItPmNvbXApOwo+ICsJCQl4ZmVyID0g
-bGlzdF9maXJzdF9lbnRyeV9vcl9udWxsKCZtYXN0ZXItPnhmZXJxdWV1ZS5saXN0LAo+ICsJCQkJ
-CQkJc3RydWN0IGR3X2kzY194ZmVyLCBub2RlKTsKPiArCQl9Cj4gKwkJcmV0dXJuOwo+ICsJfQo+
-ICsJbWFzdGVyLT54ZmVycXVldWUud2FpdF9mb3JfaWRsZSA9IGZhbHNlOwo+ICsKPiArCWR3X2kz
-Y19tYXN0ZXJfZHJhaW5fcmVzcF9xdWV1ZShtYXN0ZXIpOwoKW1NldmVyaXR5OiBNZWRpdW1dCkRv
-ZXMgdGhpcyByZXBlYXQgYSAxIG1zIElSUS1kaXNhYmxlZCBidXN5LXdhaXQgdW5kZXIgeGZlcnF1
-ZXVlLmxvY2sgb24KZXZlcnkgdHJhbnNmZXIgd2hpbGUgdGhlIGNvbnRyb2xsZXIgc3RheXMgYnVz
-eT8KCk9uIHRpbWVvdXQsIHRoaXMgcmV0dXJucyB3aXRob3V0IGNsZWFyaW5nIG1hc3Rlci0+eGZl
-cnF1ZXVlLndhaXRfZm9yX2lkbGUsCnNvIGV2ZXJ5IHN1YnNlcXVlbnQgdHJhbnNmZXIgYXR0ZW1w
-dCBzcGlucyBmb3IgYW5vdGhlciAxIG1zIHdpdGggSVJRcwpkaXNhYmxlZC4gIFNpbmNlIHRoaXMg
-cGF0Y2ggYWxzbyBtb3ZlcyBzcGluX2xvY2soJm1hc3Rlci0+eGZlcnF1ZXVlLmxvY2spCnRvIHRo
-ZSB0b3Agb2YgZHdfaTNjX21hc3Rlcl9pcnFfaGFuZGxlcigpLCBvdGhlciBDUFVzIHNlcnZpY2lu
-ZyBpbnRlcnJ1cHRzCmFuZCBJQklzIG11c3Qgc3BpbiBvbiB4ZmVycXVldWUubG9jayBmb3IgdGhl
-IGZ1bGwgMSBtcy4KCkFsbCBjYWxsZXJzIG9mIGR3X2kzY19tYXN0ZXJfZW5xdWV1ZV94ZmVyKCkg
-ZXhlY3V0ZSBpbiBzbGVlcGFibGUgcHJvY2Vzcwpjb250ZXh0IGFuZCBpbW1lZGlhdGVseSBjYWxs
-IHdhaXRfZm9yX2NvbXBsZXRpb25fdGltZW91dCgpLCBzbyB0aGUgaWRsZQp3YWl0IGNvdWxkIHNs
-ZWVwIG91dHNpZGUgeGZlcnF1ZXVlLmxvY2sgaW5zdGVhZC4KClsgLi4uIF0KCj4gQEAgLTQ3Myw4
-ICs1MjEsMTAgQEAgc3RhdGljIHZvaWQgZHdfaTNjX21hc3Rlcl9lbmRfeGZlcl9sb2NrZWQoc3Ry
-dWN0IGR3X2kzY19tYXN0ZXIgKm1hc3RlciwgdTMyIGlzcikKPiAgCWludCBpLCByZXQgPSAwOwo+
-ICAJdTMyIG5yZXNwOwo+ICAKPiAtCWlmICgheGZlcikKPiArCWlmICgheGZlcikgewo+ICsJCWR3
-X2kzY19tYXN0ZXJfZHJhaW5fcmVzcF9xdWV1ZShtYXN0ZXIpOwo+ICAJCXJldHVybjsKPiArCX0K
-CltTZXZlcml0eTogSGlnaF0KU2hvdWxkIHN0YWxlLXJlc3BvbnNlIGNsZWFudXAgYWxzbyBjbGVh
-ciBJTlRSX1RSQU5TRkVSX0VSUl9TVEFUIGFuZCBpc3N1ZQpERVZfQ1RSTF9SRVNVTUU/CgpVbmxp
-a2UgSU5UUl9SRVNQX1JFQURZX1NUQVQsIElOVFJfVFJBTlNGRVJfRVJSX1NUQVQgaXMgYSBzdGlj
-a3kKd3JpdGUtMS10by1jbGVhciBiaXQgaW4gSU5UUl9TVEFUVVMgKHBhcnQgb2YgSU5UUl9NQVNU
-RVJfTUFTSykgdGhhdApSRVNFVF9DVFJMIGRvZXMgbm90IGNsZWFyLiAgTmVpdGhlciBkd19pM2Nf
-bWFzdGVyX2RlcXVldWVfeGZlcl9sb2NrZWQoKQpub3IgZHdfaTNjX21hc3Rlcl9kcmFpbl9yZXNw
-X3F1ZXVlKCkgY2xlYXJzIGl0OgoKZHdfaTNjX21hc3Rlcl9lbnF1ZXVlX3hmZXIoKQogIHNwaW5f
-bG9ja19pcnFzYXZlKCZ4ZmVycXVldWUubG9jaykKICBkd19pM2NfbWFzdGVyX3N0YXJ0X3hmZXJf
-bG9ja2VkKCkKICAgIHBvbGwgUFJFU0VOVF9TVEFURV9DT05UUk9MTEVSX0lETEUgIC8qIG9sZCBj
-bWQgbGF0Y2hlcyBlcnIgc3RhdHVzICovCiAgICBkd19pM2NfbWFzdGVyX2RyYWluX3Jlc3BfcXVl
-dWUoKSAgICAvKiBjbGVhcnMgUkVTUF9RVUVVRSBvbmx5ICovCiAgICBzdWJtaXQgdHJhbnNmZXIg
-QiAoY3VyID0gQikKICBzcGluX3VubG9ja19pcnFyZXN0b3JlKCZ4ZmVycXVldWUubG9jaykKICA8
-aGFyZGlycT4KICAgIGR3X2kzY19tYXN0ZXJfaXJxX2hhbmRsZXIoKSAgICAgICAgIC8qIHNlZXMg
-SU5UUl9UUkFOU0ZFUl9FUlJfU1RBVCAqLwogICAgICBkd19pM2NfbWFzdGVyX2VuZF94ZmVyX2xv
-Y2tlZCgpICAgPC0tIGNvbXBsZXRlcyBCIHdpdGggcmV0ID0gMAoKV2l0aCBucmVzcCA9PSAwLCBl
-dmVyeSBjbWQtPmVycm9yIHJlbWFpbnMgUkVTUE9OU0VfTk9fRVJST1IsIHNvIHRyYW5zZmVyIEIK
-Y29tcGxldGVzIHdpdGggcmV0ID0gMCBhbmQgdW53cml0dGVuIFJYIGJ1ZmZlcnMgd2hpbGUgaXRz
-IGNvbW1hbmRzIGFyZQpzdGlsbCBxdWV1ZWQgaW4gaGFyZHdhcmUuCgpJbiBhZGRpdGlvbiwgZHdf
-aTNjX21hc3Rlcl9kZXF1ZXVlX3hmZXJfbG9ja2VkKCkgd3JpdGVzIERFVl9DVFJMX1JFU1VNRQpp
-bW1lZGlhdGVseSBhdCB0aW1lb3V0IHRpbWUgd2hpbGUgYW4gYWxyZWFkeS1mZXRjaGVkIGNvbW1h
-bmQgY2FuIHN0aWxsIGJlCnJ1bm5pbmcuICBJZiB0aGF0IGFiYW5kb25lZCBjb21tYW5kIHRoZW4g
-aGl0cyBhIHRyYW5zZmVyIGVycm9yIGFuZCBoYWx0cwp0aGUgY29udHJvbGxlciwgbmVpdGhlciB0
-aGlzICF4ZmVyIHBhdGggbm9yCmR3X2kzY19tYXN0ZXJfZHJhaW5fcmVzcF9xdWV1ZSgpIHdyaXRl
-cyBERVZfQ1RSTF9SRVNVTUUuICBJZgpQUkVTRU5UX1NUQVRFX0NPTlRST0xMRVJfSURMRSByZWFk
-cyAwIHdoaWxlIGhhbHRlZCwgZXZlcnkgbGF0ZXIKZHdfaTNjX21hc3Rlcl9zdGFydF94ZmVyX2xv
-Y2tlZCgpIGNvbXBsZXRlcyB4ZmVyIHdpdGggLUVUSU1FRE9VVCBhbmQKbGVhdmVzIHdhaXRfZm9y
-X2lkbGUgc2V0LCBzbyBjYWxsZXJzIG5ldmVyIGNhbGwKZHdfaTNjX21hc3Rlcl9kZXF1ZXVlX3hm
-ZXIoKSBhZ2FpbiBhbmQgdGhlIGNvbnRyb2xsZXIgc3RheXMgd2VkZ2VkLgoKQ2xlYXJpbmcgSU5U
-Ul9UUkFOU0ZFUl9FUlJfU1RBVCBpbiBJTlRSX1NUQVRVUyBhbmQgd3JpdGluZyBERVZfQ1RSTF9S
-RVNVTUUKd2hlbiBkcmFpbmluZyBzdGFsZSByZXNwb25zZXMgb3IgaGFuZGxpbmcgYSBsYXRlIGVy
-cm9yIHdpdGggbm8gYWN0aXZlCnRyYW5zZmVyIHdvdWxkIHByZXZlbnQgYm90aCBzdGF0ZXMuCgot
-LSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIw
-MjYxMjMxLW1zZnRfdGlkX2NyYXNoLXYyLTAtNGM4ZDIxZDgxYjdkQGFtZC5jb20/cGFydD0yCgot
-LSAKbGludXgtaTNjIG1haWxpbmcgbGlzdApsaW51eC1pM2NAbGlzdHMuaW5mcmFkZWFkLm9yZwpo
-dHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LWkzYwo=
+Hello Linus,
+
+Here is the i3c subsystem pull request for 7.5. On top of that usual
+fixes, we get support for two controllers in existing drivers.
+
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/i3c/linux.git tags/i3c/for-7.5
+
+for you to fetch changes up to 8704e453a7451fd290345f9f3e0f53cfbf638718:
+
+  i3c: Make bus rate constants unsigned long (2026-12-26 17:28:15 +0100)
+
+----------------------------------------------------------------
+I3C for 7.5
+
+Subsystem:
+ - Add helpers to get the maximum transfer size for a device so controllers
+   can report their transfer limits.
+
+Drivers:
+ - dw: limit the DAT depth to DW_I3C_MAX_DEVS, fixes
+ - renesas: RZ/G3L support, fixes
+ - mipi-i3c-hci-pci: skip Intel bus instance whose SCL is not muxed
+ - svc: Amlogic A9 support
+
+----------------------------------------------------------------
+Adrian Hunter (1):
+      i3c: mipi-i3c-hci-pci: Skip Intel bus instance whose SCL is not muxed
+
+Alexandre Belloni (2):
+      i3c: master: Release fwnode reference of I2C boardinfo at unregistration
+      i3c: master: Give I3C devices their own fwnode reference
+
+Billy Tsai (1):
+      i3c: master: mark OF bus child nodes OF_POPULATED to avoid legacy I2C rescan
+
+Defa Li (2):
+      i3c: master: Set I2C client for dynamically attached devices
+      i3c: master: Disable slave events before RSTDAA
+
+Diogo Ivo (4):
+      i3c: renesas: Fix MDYAD(x) field length
+      i3c: renesas: Fix zero I2C SCL rate on pure I3C buses
+      i3c: renesas: Drop comma after OF match table sentinel
+      dt-bindings: i3c: renesas,i3c: Add RZ/G3L support
+
+Geert Uytterhoeven (1):
+      i3c: Make bus rate constants unsigned long
+
+Joshua Crofts (2):
+      i3c: dw: remove redundant pm_runtime_dont_use_autosuspend() calls
+      i3c: master: svc: remove redundant pm_runtime_dont_use_autosuspend() calls
+
+Junyi Zhao (2):
+      dt-bindings: i3c: silvaco,i3c-master: Add Amlogic A9 support
+      i3c: master: svc: Add amlogic a9 support
+
+Karl Mehltretter (1):
+      i3c: master: Fix i2c_dev_get_master_data() reference in kernel-doc
+
+Maoyi Xie (3):
+      i3c: dw: check the response TID against the command count
+      i3c: dw: check the response data length against the receive buffer
+      i3c: dw: limit the DAT depth to DW_I3C_MAX_DEVS
+
+Rui Wang (1):
+      i3c: dw: Prevent premature transfer completion on IBI
+
+Shubham Patil (3):
+      i3c: Add helpers to get the maximum transfer size for a device
+      i3c: dw: Track the transmit and receive buffer depths separately
+      net: mctp i3c: clamp transfer lengths to the controller limits
+
+Wolfram Sang (1):
+      MAINTAINERS: add renesas-soc list for the Renesas I3C driver
+
+Zhang Yuwei (1):
+      i3c: master: Skip IDR cleanup if bus ID allocation fails
+
+ .../devicetree/bindings/i3c/renesas,i3c.yaml       |  31 ++-
+ .../bindings/i3c/silvaco,i3c-master.yaml           |  26 +-
+ MAINTAINERS                                        |   1 +
+ drivers/i3c/device.c                               |  49 ++++
+ drivers/i3c/master.c                               | 118 ++++++--
+ drivers/i3c/master/Kconfig                         |   1 +
+ drivers/i3c/master/dw-i3c-master.c                 |  60 ++--
+ drivers/i3c/master/dw-i3c-master.h                 |   3 +-
+ drivers/i3c/master/mipi-i3c-hci/mipi-i3c-hci-pci.c |  32 ++-
+ drivers/i3c/master/renesas-i3c.c                   |  17 +-
+ drivers/i3c/master/svc-i3c-master.c                | 309 +++++++++++++++++++--
+ drivers/net/mctp/mctp-i3c.c                        |   8 +-
+ include/linux/i3c/device.h                         |   3 +
+ include/linux/i3c/master.h                         |  23 +-
+ 14 files changed, 593 insertions(+), 88 deletions(-)
+
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+-- 
+linux-i3c mailing list
+linux-i3c@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-i3c
